@@ -73,6 +73,27 @@
   transform: translateY(-2px);
 }
 
+/* Auto-scrolling Hero Text Ticker */
+@keyframes hero-text-ticker {
+  0%, 42% {
+    transform: translateY(0%);
+  }
+  50%, 92% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.animate-hero-scroll {
+  animation: hero-text-ticker 11s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.animate-hero-scroll:hover {
+  animation-play-state: paused;
+}
+
 /* Continuous Orange Border Beam Animation */
 @keyframes border-beam-spin {
   0% {

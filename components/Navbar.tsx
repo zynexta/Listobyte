@@ -83,16 +83,16 @@ export default function Navbar() {
             <div className="hidden lg:block h-5 w-[1px] bg-white/20 ml-6 mr-1" />
           </div>
 
-          {/* ================= 2. CENTER: GLASS PILL CONTAINER ================= */}
-          <nav className="hidden lg:flex items-center rounded-full bg-[#080808]/80 backdrop-blur-2xl border border-white/10 p-1.5 gap-1.5 shadow-[0_4px_30px_rgba(0,0,0,0.6)]">
+          {/* ================= 2. CENTER: GLASS CONTAINER WITH SQUARED-ROUNDED CARDS ================= */}
+          <nav className="hidden lg:flex items-center rounded-2xl bg-[#080808]/80 backdrop-blur-2xl border border-white/10 p-1.5 gap-1.5 shadow-[0_4px_30px_rgba(0,0,0,0.6)]">
             
-            {/* Card 1: Home (Active state matching reference) */}
+            {/* Card 1: Home (Active state: exact border radius matching CTA buttons, NO underline) */}
             <Link
               href="/"
               onClick={() => setActiveSection("home")}
-              className={`relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 ${
+              className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 ${
                 activeSection === "home"
-                  ? "bg-[#FF7900]/12 text-[#FF7900] border border-[#FF7900]/70 shadow-[0_0_14px_rgba(255,121,0,0.25)] after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:bg-[#FF7900] active-nav-bottom-glow after:rounded-full"
+                  ? "bg-[#FF7900]/12 text-[#FF7900] border border-[#FF7900]/80 shadow-[0_0_15px_rgba(255,121,0,0.22)]"
                   : "bg-[#141414]/70 text-gray-300 hover:text-white border border-white/5 hover:border-white/20 hover:bg-[#1C1C1C] hover:-translate-y-0.5"
               }`}
             >
@@ -100,13 +100,13 @@ export default function Navbar() {
               <span>Home</span>
             </Link>
 
-            {/* Card 2: About Us */}
+            {/* Card 2: About Us (Matching rounded-xl border radius) */}
             <a
               href="#about"
               onClick={() => setActiveSection("about")}
-              className={`relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 group ${
+              className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 group ${
                 activeSection === "about"
-                  ? "bg-[#FF7900]/12 text-[#FF7900] border border-[#FF7900]/70 shadow-[0_0_14px_rgba(255,121,0,0.25)] after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:bg-[#FF7900] active-nav-bottom-glow after:rounded-full"
+                  ? "bg-[#FF7900]/12 text-[#FF7900] border border-[#FF7900]/80 shadow-[0_0_15px_rgba(255,121,0,0.22)]"
                   : "bg-[#141414]/70 text-white hover:text-white border border-white/5 hover:border-white/20 hover:border-[#FF7900]/40 hover:bg-[#1C1C1C] hover:-translate-y-0.5"
               }`}
             >
@@ -123,9 +123,9 @@ export default function Navbar() {
               <a
                 href="#services"
                 onClick={() => setActiveSection("services")}
-                className={`relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer ${
+                className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 cursor-pointer ${
                   activeSection === "services"
-                    ? "bg-[#FF7900]/12 text-[#FF7900] border border-[#FF7900]/70 shadow-[0_0_14px_rgba(255,121,0,0.25)] after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:bg-[#FF7900] active-nav-bottom-glow after:rounded-full"
+                    ? "bg-[#FF7900]/12 text-[#FF7900] border border-[#FF7900]/80 shadow-[0_0_15px_rgba(255,121,0,0.22)]"
                     : "bg-[#141414]/70 text-white hover:text-white border border-white/5 hover:border-white/20 hover:border-[#FF7900]/40 hover:bg-[#1C1C1C] hover:-translate-y-0.5"
                 }`}
               >
@@ -136,43 +136,43 @@ export default function Navbar() {
 
               {/* Glass Dropdown Menu */}
               <div 
-                className={`absolute top-full left-0 mt-2 w-64 p-2 bg-[#0C0C0C]/95 border border-white/10 rounded-2xl shadow-2xl backdrop-blur-2xl transition-all duration-200 ${
+                className={`absolute top-full left-0 mt-2 w-64 p-2 bg-[#0C0C0C]/95 border border-white/10 rounded-xl shadow-2xl backdrop-blur-2xl transition-all duration-200 ${
                   servicesOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-2 pointer-events-none"
                 }`}
               >
                 <a
                   href="#services"
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-xl transition-colors"
+                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   Crypto & Web3 Marketing
                 </a>
                 <a
                   href="#services"
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-xl transition-colors"
+                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   CEX & DEX Listing Support
                 </a>
                 <a
                   href="#services"
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-xl transition-colors"
+                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   Blockchain & Smart Contracts
                 </a>
                 <a
                   href="#services"
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-xl transition-colors"
+                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   Market Making & Liquidity
                 </a>
                 <a
                   href="#services"
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-xl transition-colors"
+                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   Token Development & Consulting
                 </a>
                 <a
                   href="#services"
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-xl transition-colors"
+                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   Web3 Branding & PR
                 </a>
@@ -183,9 +183,9 @@ export default function Navbar() {
             <a
               href="#portfolio"
               onClick={() => setActiveSection("portfolio")}
-              className={`relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 group ${
+              className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 group ${
                 activeSection === "portfolio"
-                  ? "bg-[#FF7900]/12 text-[#FF7900] border border-[#FF7900]/70 shadow-[0_0_14px_rgba(255,121,0,0.25)] after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:bg-[#FF7900] active-nav-bottom-glow after:rounded-full"
+                  ? "bg-[#FF7900]/12 text-[#FF7900] border border-[#FF7900]/80 shadow-[0_0_15px_rgba(255,121,0,0.22)]"
                   : "bg-[#141414]/70 text-white hover:text-white border border-white/5 hover:border-white/20 hover:border-[#FF7900]/40 hover:bg-[#1C1C1C] hover:-translate-y-0.5"
               }`}
             >
@@ -197,9 +197,9 @@ export default function Navbar() {
             <a
               href="#insights"
               onClick={() => setActiveSection("insights")}
-              className={`relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 group ${
+              className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 group ${
                 activeSection === "insights"
-                  ? "bg-[#FF7900]/12 text-[#FF7900] border border-[#FF7900]/70 shadow-[0_0_14px_rgba(255,121,0,0.25)] after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:bg-[#FF7900] active-nav-bottom-glow after:rounded-full"
+                  ? "bg-[#FF7900]/12 text-[#FF7900] border border-[#FF7900]/80 shadow-[0_0_15px_rgba(255,121,0,0.22)]"
                   : "bg-[#141414]/70 text-white hover:text-white border border-white/5 hover:border-white/20 hover:border-[#FF7900]/40 hover:bg-[#1C1C1C] hover:-translate-y-0.5"
               }`}
             >
@@ -209,58 +209,64 @@ export default function Navbar() {
 
           </nav>
 
-          {/* ================= 3. RIGHT: TWO ANIMATED CTA BUTTONS ================= */}
+          {/* ================= 3. RIGHT: CTA BUTTONS (Border Radius rounded-xl matching Hero CTA) ================= */}
           <div className="hidden lg:flex items-center gap-3">
             
-            {/* CTA Button 1: Explore Services (Continuous Orange Border Beam) */}
+            {/* CTA Button 1: Explore Services */}
             <a
               href="#services"
-              className="relative inline-flex items-center justify-center p-[1px] rounded-2xl overflow-hidden group transition-all duration-300 hover:scale-[1.02] shadow-[0_0_20px_rgba(255,121,0,0.18)] hover:shadow-[0_0_30px_rgba(255,121,0,0.45)]"
+              className="relative inline-flex items-center justify-center p-[1px] rounded-xl overflow-hidden group transition-all duration-300 hover:scale-[1.02] shadow-[0_0_20px_rgba(255,121,0,0.18)] hover:shadow-[0_0_30px_rgba(255,121,0,0.45)]"
             >
               {/* Continuous rotating orange border streak */}
               <div className="border-beam-streak opacity-90 group-hover:opacity-100 transition-opacity" />
 
               {/* Static subtle outline fallback */}
-              <div className="absolute inset-0 rounded-2xl border border-[#FF7900]/30 group-hover:border-[#FF7900]/70 transition-colors pointer-events-none" />
+              <div className="absolute inset-0 rounded-xl border border-[#FF7900]/30 group-hover:border-[#FF7900]/70 transition-colors pointer-events-none" />
 
-              {/* Inner Dark Glass Card */}
-              <div className="relative z-10 w-full h-full rounded-[15px] bg-[#0A0A0A]/90 hover:bg-[#111111]/90 backdrop-blur-xl px-4 py-2 flex items-center gap-2.5 transition-all">
+              {/* Inner Dark Glass Card (rounded-[11px] perfectly inset inside rounded-xl) */}
+              <div className="relative z-10 w-full h-full rounded-[11px] bg-[#0A0A0A]/90 hover:bg-[#111111]/90 backdrop-blur-xl px-4 py-2 flex items-center gap-2.5 transition-all overflow-hidden">
                 {/* Internal warm wave & shimmer */}
                 <div className="interior-light-wave" />
                 <div className="interior-light-shimmer" />
 
-                {/* Content */}
-                <Boxes className="w-4 h-4 text-white relative z-10 transition-transform group-hover:scale-105" />
-                <span className="text-white text-xs font-semibold tracking-wide relative z-10">
+                {/* Sideways sliding light streak on mouse hover */}
+                <span className="absolute inset-0 -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-[#FF7900]/30 to-transparent pointer-events-none z-10" />
+
+                {/* Content with sideways nudge on hover */}
+                <Boxes className="w-4 h-4 text-white relative z-20 transition-transform duration-300 group-hover:translate-x-0.5" />
+                <span className="text-white text-xs font-semibold tracking-wide relative z-20">
                   Explore Services
                 </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#FF7900] stroke-[2.5] relative z-10 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#FF7900] stroke-[2.5] relative z-20 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </div>
             </a>
 
-            {/* CTA Button 2: Contact Us (Continuous Orange Border Beam) */}
+            {/* CTA Button 2: Contact Us */}
             <a
               href="#contact"
-              className="relative inline-flex items-center justify-center p-[1px] rounded-2xl overflow-hidden group transition-all duration-300 hover:scale-[1.02] shadow-[0_0_20px_rgba(255,121,0,0.18)] hover:shadow-[0_0_30px_rgba(255,121,0,0.45)]"
+              className="relative inline-flex items-center justify-center p-[1px] rounded-xl overflow-hidden group transition-all duration-300 hover:scale-[1.02] shadow-[0_0_20px_rgba(255,121,0,0.18)] hover:shadow-[0_0_30px_rgba(255,121,0,0.45)]"
             >
               {/* Continuous rotating orange border streak */}
               <div className="border-beam-streak opacity-90 group-hover:opacity-100 transition-opacity" />
 
               {/* Static subtle outline fallback */}
-              <div className="absolute inset-0 rounded-2xl border border-[#FF7900]/30 group-hover:border-[#FF7900]/70 transition-colors pointer-events-none" />
+              <div className="absolute inset-0 rounded-xl border border-[#FF7900]/30 group-hover:border-[#FF7900]/70 transition-colors pointer-events-none" />
 
               {/* Inner Dark Glass Card */}
-              <div className="relative z-10 w-full h-full rounded-[15px] bg-[#0A0A0A]/90 hover:bg-[#111111]/90 backdrop-blur-xl px-4 py-2 flex items-center gap-2.5 transition-all">
+              <div className="relative z-10 w-full h-full rounded-[11px] bg-[#0A0A0A]/90 hover:bg-[#111111]/90 backdrop-blur-xl px-4 py-2 flex items-center gap-2.5 transition-all overflow-hidden">
                 {/* Internal warm wave & shimmer */}
                 <div className="interior-light-wave" />
                 <div className="interior-light-shimmer" />
 
-                {/* Content */}
-                <Mail className="w-4 h-4 text-[#FF7900] relative z-10 transition-transform group-hover:scale-105" />
-                <span className="text-white text-xs font-semibold tracking-wide relative z-10">
+                {/* Sideways sliding light streak on mouse hover */}
+                <span className="absolute inset-0 -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-[#FF7900]/30 to-transparent pointer-events-none z-10" />
+
+                {/* Content with sideways nudge on hover */}
+                <Mail className="w-4 h-4 text-[#FF7900] relative z-20 transition-transform duration-300 group-hover:translate-x-0.5" />
+                <span className="text-white text-xs font-semibold tracking-wide relative z-20">
                   Contact Us
                 </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#FF7900] stroke-[2.5] relative z-10 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#FF7900] stroke-[2.5] relative z-20 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </div>
             </a>
 
@@ -348,10 +354,11 @@ export default function Navbar() {
               <a
                 href="#services"
                 onClick={() => setIsOpen(false)}
-                className="relative inline-flex items-center justify-center p-[1px] rounded-2xl overflow-hidden group shadow-[0_0_20px_rgba(255,121,0,0.18)]"
+                className="relative inline-flex items-center justify-center p-[1px] rounded-xl overflow-hidden group shadow-[0_0_20px_rgba(255,121,0,0.18)]"
               >
                 <div className="border-beam-streak opacity-90" />
-                <div className="relative z-10 w-full h-full rounded-[15px] bg-[#0A0A0A] px-4 py-3 flex items-center justify-center gap-2.5">
+                <div className="relative z-10 w-full h-full rounded-[11px] bg-[#0A0A0A] px-4 py-3 flex items-center justify-center gap-2.5 overflow-hidden">
+                  <span className="absolute inset-0 -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-[#FF7900]/30 to-transparent pointer-events-none" />
                   <Boxes className="w-4 h-4 text-white" />
                   <span className="text-white text-sm font-semibold">Explore Services</span>
                   <ArrowUpRight className="w-4 h-4 text-[#FF7900]" />
@@ -361,10 +368,11 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setIsOpen(false)}
-                className="relative inline-flex items-center justify-center p-[1px] rounded-2xl overflow-hidden group shadow-[0_0_20px_rgba(255,121,0,0.18)]"
+                className="relative inline-flex items-center justify-center p-[1px] rounded-xl overflow-hidden group shadow-[0_0_20px_rgba(255,121,0,0.18)]"
               >
                 <div className="border-beam-streak opacity-90" />
-                <div className="relative z-10 w-full h-full rounded-[15px] bg-[#0A0A0A] px-4 py-3 flex items-center justify-center gap-2.5">
+                <div className="relative z-10 w-full h-full rounded-[11px] bg-[#0A0A0A] px-4 py-3 flex items-center justify-center gap-2.5 overflow-hidden">
+                  <span className="absolute inset-0 -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-[#FF7900]/30 to-transparent pointer-events-none" />
                   <Mail className="w-4 h-4 text-[#FF7900]" />
                   <span className="text-white text-sm font-semibold">Contact Us</span>
                   <ArrowUpRight className="w-4 h-4 text-[#FF7900]" />
