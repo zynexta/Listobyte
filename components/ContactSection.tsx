@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Mail, MapPin, Send, CheckCircle2, Building2, PhoneCall } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Mail, MapPin, Send, CheckCircle2, Building2 } from "lucide-react";
 
 export default function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
@@ -12,6 +12,19 @@ export default function ContactSection() {
     service: "Crypto & Web3 Marketing",
     description: "",
   });
+
+  // Listen for service selection from service cards
+  useEffect(() => {
+    const handleServiceSelect = (event: Event) => {
+      const customEvent = event as CustomEvent<string>;
+      if (customEvent.detail) {
+        setFormData((prev) => ({ ...prev, service: customEvent.detail }));
+      }
+    };
+
+    window.addEventListener("select-service", handleServiceSelect);
+    return () => window.removeEventListener("select-service", handleServiceSelect);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -214,4 +227,3 @@ export default function ContactSection() {
     </section>
   );
 }
-

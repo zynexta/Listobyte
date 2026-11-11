@@ -1,10 +1,7 @@
 import Image from "next/image";
 import { 
   ArrowUpRight, 
-  LayoutGrid, 
-  Rocket, 
-  BarChart3, 
-  Layers 
+  LayoutGrid 
 } from "lucide-react";
 
 export default function Hero() {
@@ -44,7 +41,7 @@ export default function Hero() {
           <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-start text-left">
             
             {/* Main Headline: Oversized, bold, modern white typography with 3rd line in #FF7900 */}
-            <h1 className="text-3xl sm:text-5xl lg:text-[44px] xl:text-[54px] 2xl:text-[62px] font-extrabold tracking-tight text-white leading-[1.1] mb-4 xl:mb-5">
+            <h1 className="text-3xl sm:text-5xl lg:text-[46px] xl:text-[56px] 2xl:text-[64px] font-extrabold tracking-tight text-white leading-[1.1] mb-5 xl:mb-6">
               Building the Future<br />
               of Web3.<br />
               <span className="text-[#FF7900] drop-shadow-[0_0_35px_rgba(255,121,0,0.35)]">
@@ -53,16 +50,16 @@ export default function Hero() {
             </h1>
 
             {/* Description Paragraph */}
-            <p className="text-gray-300 sm:text-gray-400 text-xs sm:text-sm lg:text-[14px] xl:text-[15px] leading-relaxed max-w-[510px] font-normal mb-6 xl:mb-8">
+            <p className="text-gray-300 sm:text-gray-400 text-xs sm:text-sm lg:text-[14px] xl:text-[15px] leading-relaxed max-w-[510px] font-normal mb-8 xl:mb-10">
               Listobyte is an AI-powered Web3 growth agency helping blockchain startups, cryptocurrency projects and Web3 businesses build, launch and scale globally. From crypto marketing and exchange listing support to blockchain development and strategic growth, we bring the expertise and connections needed to move your project forward.
             </p>
 
             {/* CTA Buttons: Horizontally aligned */}
-            <div className="flex flex-wrap items-center gap-4 mb-8 xl:mb-10">
+            <div className="flex flex-wrap items-center gap-4">
               {/* Primary: Contact Us ↗ */}
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#FF7900] hover:bg-[#ff891a] text-white text-sm font-bold shadow-[0_0_22px_rgba(255,121,0,0.35)] transition-all duration-300 hover:scale-105"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#FF7900] hover:bg-[#ff891a] text-white text-sm font-bold shadow-[0_0_22px_rgba(255,121,0,0.35)] transition-all duration-300 hover:scale-105"
               >
                 <span>Contact Us</span>
                 <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
@@ -71,55 +68,11 @@ export default function Hero() {
               {/* Secondary: Our Services ⠿ */}
               <a
                 href="#services"
-                className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-black/50 hover:bg-white/10 border border-white/20 hover:border-white/50 text-white text-sm font-semibold transition-all duration-300 backdrop-blur-md"
+                className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-black/50 hover:bg-white/10 border border-white/20 hover:border-white/50 text-white text-sm font-semibold transition-all duration-300 backdrop-blur-md"
               >
                 <span>Our Services</span>
                 <LayoutGrid className="w-4 h-4 text-gray-300" />
               </a>
-            </div>
-
-            {/* Bottom Feature Highlights: 3 items with orange icons & vertical separators */}
-            <div className="flex items-center gap-5 sm:gap-7 pt-1">
-              
-              {/* 1. Launch Projects */}
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#FF7900]/10 flex items-center justify-center shrink-0">
-                  <Rocket className="w-4 h-4 text-[#FF7900]" />
-                </div>
-                <div className="text-left leading-tight">
-                  <div className="text-xs sm:text-sm font-bold text-white">Launch</div>
-                  <div className="text-[11px] sm:text-xs text-gray-400">Projects</div>
-                </div>
-              </div>
-
-              {/* Separator 1 */}
-              <div className="h-7 w-[1px] bg-white/15" />
-
-              {/* 2. Grow Communities */}
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#FF7900]/10 flex items-center justify-center shrink-0">
-                  <BarChart3 className="w-4 h-4 text-[#FF7900]" />
-                </div>
-                <div className="text-left leading-tight">
-                  <div className="text-xs sm:text-sm font-bold text-white">Grow</div>
-                  <div className="text-[11px] sm:text-xs text-gray-400">Communities</div>
-                </div>
-              </div>
-
-              {/* Separator 2 */}
-              <div className="h-7 w-[1px] bg-white/15" />
-
-              {/* 3. Scale Globally */}
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#FF7900]/10 flex items-center justify-center shrink-0">
-                  <Layers className="w-4 h-4 text-[#FF7900]" />
-                </div>
-                <div className="text-left leading-tight">
-                  <div className="text-xs sm:text-sm font-bold text-white">Scale</div>
-                  <div className="text-[11px] sm:text-xs text-gray-400">Globally</div>
-                </div>
-              </div>
-
             </div>
 
           </div>

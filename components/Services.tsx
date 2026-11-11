@@ -1,3 +1,5 @@
+"use client";
+
 import { 
   Megaphone, 
   ArrowLeftRight, 
@@ -59,6 +61,18 @@ export default function Services() {
       tags: ["Crypto Media PR", "Pitch Decks", "Visual Identity", "Executive Comms"],
     },
   ];
+
+  const handleSelectService = (serviceTitle: string) => {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("select-service", { detail: serviceTitle })
+      );
+      const contactEl = document.getElementById("contact");
+      if (contactEl) {
+        contactEl.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
 
   return (
     <section id="services" className="py-24 bg-[#0A0A0A] border-t border-white/5 relative radial-glow-section">
@@ -126,13 +140,14 @@ export default function Services() {
 
                 {/* Explore Service Action */}
                 <div className="pt-4 border-t border-white/5 flex items-center justify-between">
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-gray-300 group-hover:text-[#FF7900] transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => handleSelectService(service.title)}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-gray-300 group-hover:text-[#FF7900] transition-colors cursor-pointer"
                   >
                     <span>Enquire for Service</span>
                     <ArrowUpRight className="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </a>
+                  </button>
                 </div>
               </div>
             );
@@ -143,4 +158,3 @@ export default function Services() {
     </section>
   );
 }
-
