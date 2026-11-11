@@ -8,10 +8,10 @@ export default function Hero() {
   return (
     <section className="relative min-h-[100svh] lg:h-[100svh] lg:min-h-0 bg-[#080808] flex items-center overflow-hidden">
       
-      {/* ================= 1. OFFICIAL 3D BACKGROUND IMAGE (10-15% REDUCED SCALE) ================= */}
+      {/* ================= 1. OFFICIAL 3D BACKGROUND IMAGE (REFINED SCALE) ================= */}
       <div className="absolute inset-0 z-0 select-none pointer-events-none overflow-hidden">
-        {/* Scaled by 0.87 (13% reduction) and pinned to the right edge */}
-        <div className="relative w-full h-full lg:scale-[0.87] lg:origin-right">
+        {/* Scaled slightly smaller (~0.78) pinned to right side for perfect visual balance */}
+        <div className="relative w-full h-full lg:scale-[0.78] xl:scale-[0.80] lg:origin-[92%_center]">
           <Image
             src="/images/listobyte-hero-bg.jpg"
             alt="LISTOBYTE – AI Powered Web3 Growth Agency 3D Web3 Globe & Glass Cube"
@@ -24,7 +24,7 @@ export default function Hero() {
         </div>
 
         {/* Directional left gradient overlay to guarantee 100% text contrast without dimming the 3D globe */}
-        <div className="absolute inset-y-0 left-0 w-full sm:w-[85%] lg:w-[55%] bg-gradient-to-r from-[#080808] via-[#080808]/90 to-transparent z-[1]" />
+        <div className="absolute inset-y-0 left-0 w-full sm:w-[85%] lg:w-[50%] bg-gradient-to-r from-[#080808] via-[#080808]/90 to-transparent z-[1]" />
         
         {/* Subtle top shadow for transparent navbar */}
         <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#080808]/80 to-transparent z-[1]" />
