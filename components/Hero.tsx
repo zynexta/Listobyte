@@ -10,8 +10,8 @@ export default function Hero() {
       
       {/* ================= 1. OFFICIAL 3D BACKGROUND IMAGE (REFINED SCALE) ================= */}
       <div className="absolute inset-0 z-0 select-none pointer-events-none overflow-hidden">
-        {/* Scaled slightly smaller (~0.78) pinned to right side for perfect visual balance */}
-        <div className="relative w-full h-full lg:scale-[0.78] xl:scale-[0.80] lg:origin-[92%_center]">
+        {/* Scaled slightly smaller (~0.78) and shifted downwards for clean navbar clearance */}
+        <div className="relative w-full h-full lg:scale-[0.78] xl:scale-[0.80] lg:origin-[92%_center] translate-y-6 lg:translate-y-9 xl:translate-y-11">
           <Image
             src="/images/listobyte-hero-bg.jpg"
             alt="LISTOBYTE – AI Powered Web3 Growth Agency 3D Web3 Globe & Glass Cube"
