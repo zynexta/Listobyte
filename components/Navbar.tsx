@@ -209,42 +209,13 @@ export default function Navbar() {
 
           </nav>
 
-          {/* ================= 3. RIGHT: CTA BUTTONS (Border Radius rounded-xl matching Hero CTA) ================= */}
+          {/* ================= 3. RIGHT: CTA BUTTONS (Uniform Width & Increased Height) ================= */}
           <div className="hidden lg:flex items-center gap-3">
             
             {/* CTA Button 1: Explore Services */}
             <a
               href="#services"
-              className="relative inline-flex items-center justify-center p-[1px] rounded-xl overflow-hidden group transition-all duration-300 hover:scale-[1.02] shadow-[0_0_20px_rgba(255,121,0,0.18)] hover:shadow-[0_0_30px_rgba(255,121,0,0.45)]"
-            >
-              {/* Continuous rotating orange border streak */}
-              <div className="border-beam-streak opacity-90 group-hover:opacity-100 transition-opacity" />
-
-              {/* Static subtle outline fallback */}
-              <div className="absolute inset-0 rounded-xl border border-[#FF7900]/30 group-hover:border-[#FF7900]/70 transition-colors pointer-events-none" />
-
-              {/* Inner Dark Glass Card (rounded-[11px] perfectly inset inside rounded-xl) */}
-              <div className="relative z-10 w-full h-full rounded-[11px] bg-[#0A0A0A]/90 hover:bg-[#111111]/90 backdrop-blur-xl px-4 py-2 flex items-center gap-2.5 transition-all overflow-hidden">
-                {/* Internal warm wave & shimmer */}
-                <div className="interior-light-wave" />
-                <div className="interior-light-shimmer" />
-
-                {/* Sideways sliding light streak on mouse hover */}
-                <span className="absolute inset-0 -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-[#FF7900]/30 to-transparent pointer-events-none z-10" />
-
-                {/* Content with sideways nudge on hover */}
-                <Boxes className="w-4 h-4 text-white relative z-20 transition-transform duration-300 group-hover:translate-x-0.5" />
-                <span className="text-white text-xs font-semibold tracking-wide relative z-20">
-                  Explore Services
-                </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#FF7900] stroke-[2.5] relative z-20 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </div>
-            </a>
-
-            {/* CTA Button 2: Contact Us */}
-            <a
-              href="#contact"
-              className="relative inline-flex items-center justify-center p-[1px] rounded-xl overflow-hidden group transition-all duration-300 hover:scale-[1.02] shadow-[0_0_20px_rgba(255,121,0,0.18)] hover:shadow-[0_0_30px_rgba(255,121,0,0.45)]"
+              className="relative inline-flex items-center justify-center w-[166px] xl:w-[174px] h-[42px] xl:h-[44px] p-[1px] rounded-xl overflow-hidden group transition-all duration-300 hover:scale-[1.02] shadow-[0_0_20px_rgba(255,121,0,0.18)] hover:shadow-[0_0_30px_rgba(255,121,0,0.45)] shrink-0"
             >
               {/* Continuous rotating orange border streak */}
               <div className="border-beam-streak opacity-90 group-hover:opacity-100 transition-opacity" />
@@ -253,7 +224,7 @@ export default function Navbar() {
               <div className="absolute inset-0 rounded-xl border border-[#FF7900]/30 group-hover:border-[#FF7900]/70 transition-colors pointer-events-none" />
 
               {/* Inner Dark Glass Card */}
-              <div className="relative z-10 w-full h-full rounded-[11px] bg-[#0A0A0A]/90 hover:bg-[#111111]/90 backdrop-blur-xl px-4 py-2 flex items-center gap-2.5 transition-all overflow-hidden">
+              <div className="relative z-10 w-full h-full rounded-[11px] bg-[#0A0A0A]/90 hover:bg-[#111111]/90 backdrop-blur-xl px-3.5 xl:px-4 flex items-center justify-between transition-all overflow-hidden">
                 {/* Internal warm wave & shimmer */}
                 <div className="interior-light-wave" />
                 <div className="interior-light-shimmer" />
@@ -261,12 +232,49 @@ export default function Navbar() {
                 {/* Sideways sliding light streak on mouse hover */}
                 <span className="absolute inset-0 -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-[#FF7900]/30 to-transparent pointer-events-none z-10" />
 
-                {/* Content with sideways nudge on hover */}
-                <Mail className="w-4 h-4 text-[#FF7900] relative z-20 transition-transform duration-300 group-hover:translate-x-0.5" />
-                <span className="text-white text-xs font-semibold tracking-wide relative z-20">
-                  Contact Us
-                </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#FF7900] stroke-[2.5] relative z-20 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                {/* Left: Icon & Label */}
+                <div className="flex items-center gap-2 relative z-20">
+                  <Boxes className="w-4 h-4 text-white transition-transform duration-300 group-hover:translate-x-0.5" />
+                  <span className="text-white text-xs font-semibold tracking-wide">
+                    Explore Services
+                  </span>
+                </div>
+
+                {/* Right: Arrow */}
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#FF7900] stroke-[2.5] relative z-20 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 shrink-0" />
+              </div>
+            </a>
+
+            {/* CTA Button 2: Contact Us (Same width & height as Button 1) */}
+            <a
+              href="#contact"
+              className="relative inline-flex items-center justify-center w-[166px] xl:w-[174px] h-[42px] xl:h-[44px] p-[1px] rounded-xl overflow-hidden group transition-all duration-300 hover:scale-[1.02] shadow-[0_0_20px_rgba(255,121,0,0.18)] hover:shadow-[0_0_30px_rgba(255,121,0,0.45)] shrink-0"
+            >
+              {/* Continuous rotating orange border streak */}
+              <div className="border-beam-streak opacity-90 group-hover:opacity-100 transition-opacity" />
+
+              {/* Static subtle outline fallback */}
+              <div className="absolute inset-0 rounded-xl border border-[#FF7900]/30 group-hover:border-[#FF7900]/70 transition-colors pointer-events-none" />
+
+              {/* Inner Dark Glass Card */}
+              <div className="relative z-10 w-full h-full rounded-[11px] bg-[#0A0A0A]/90 hover:bg-[#111111]/90 backdrop-blur-xl px-3.5 xl:px-4 flex items-center justify-between transition-all overflow-hidden">
+                {/* Internal warm wave & shimmer */}
+                <div className="interior-light-wave" />
+                <div className="interior-light-shimmer" />
+
+                {/* Sideways sliding light streak on mouse hover */}
+                <span className="absolute inset-0 -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-[#FF7900]/30 to-transparent pointer-events-none z-10" />
+
+                {/* Left: Icon & Label */}
+                <div className="flex items-center gap-2 relative z-20">
+                  <Mail className="w-4 h-4 text-[#FF7900] transition-transform duration-300 group-hover:translate-x-0.5" />
+                  <span className="text-white text-xs font-semibold tracking-wide">
+                    Contact Us
+                  </span>
+                </div>
+
+                {/* Right: Arrow */}
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#FF7900] stroke-[2.5] relative z-20 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 shrink-0" />
               </div>
             </a>
 
