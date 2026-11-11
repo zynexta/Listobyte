@@ -4,11 +4,15 @@ import {
   Send, 
   Layers 
 } from "lucide-react";
+import PerspectiveGrid from "@/components/PerspectiveGrid";
 
 export default function Hero() {
   return (
     <section className="relative min-h-[100svh] lg:h-[100svh] lg:min-h-0 bg-[#000000] flex items-center overflow-hidden">
       
+      {/* Localized Animated Perspective Grid (Behind right-side 3D visual) */}
+      <PerspectiveGrid />
+
       <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-8 lg:px-12 relative z-10 pt-24 pb-12 lg:pt-14 lg:pb-0">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
           
