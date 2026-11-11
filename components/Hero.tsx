@@ -84,7 +84,7 @@ export default function Hero() {
 
           {/* ================= RIGHT COLUMN: 3D WEB3 VISUAL (Enlarged) ================= */}
           <div className="lg:col-span-6 xl:col-span-6 flex items-center justify-center lg:justify-end mt-8 lg:mt-0">
-            <div className="relative w-full max-w-[680px] xl:max-w-[780px] 2xl:max-w-[860px] aspect-[1024/682] transition-transform duration-500 hover:scale-[1.02] lg:scale-105 xl:scale-110 lg:origin-right">
+            <div className="relative w-full max-w-[680px] xl:max-w-[780px] 2xl:max-w-[860px] aspect-[1024/682] lg:scale-105 xl:scale-110 lg:origin-right">
               <Image
                 src="/images/listobyte-3d-visual.png"
                 alt="Futuristic orange Web3 globe with Listobyte emblem, floating technology panels and illuminated glass platform."
@@ -92,7 +92,7 @@ export default function Hero() {
                 priority
                 quality={100}
                 sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-contain object-center lg:object-right"
+                className="object-contain object-center lg:object-right pointer-events-none select-none"
               />
             </div>
           </div>
