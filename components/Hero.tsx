@@ -12,23 +12,27 @@ export default function Hero() {
       <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-8 lg:px-12 relative z-10 pt-24 pb-12 lg:pt-14 lg:pb-0">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
           
-          {/* ================= LEFT COLUMN: HERO CONTENT (50% Desktop) ================= */}
-          <div className="lg:col-span-6 xl:col-span-5 flex flex-col items-start text-left z-20">
+          {/* ================= LEFT COLUMN: HERO CONTENT (55–58% Desktop) ================= */}
+          <div className="lg:col-span-7 xl:col-span-7 flex flex-col items-start text-left z-20">
             
             {/* Small horizontal orange accent line above the headline */}
-            <div className="w-12 sm:w-14 h-1.5 rounded-full bg-[#FF7900] shadow-[0_0_12px_#FF7900] mb-6 sm:mb-7" />
+            <div className="w-12 sm:w-14 h-1.5 rounded-full bg-[#FF7900] shadow-[0_0_12px_#FF7900] mb-5 sm:mb-6" />
 
-            {/* Main Headline (One semantic H1) */}
-            <h1 className="text-3xl sm:text-5xl lg:text-[44px] xl:text-[54px] 2xl:text-[62px] font-extrabold tracking-tight leading-[1.1] mb-5 xl:mb-6">
-              <span className="text-white block">Building the Future</span>
-              <span className="text-white block">of Web3.</span>
-              <span className="text-[#FF7900] block drop-shadow-[0_0_35px_rgba(255,121,0,0.35)]">
+            {/* Main Headline (Exact 3-line hierarchy from reference) */}
+            <h1 className="text-[28px] xs:text-[34px] sm:text-[44px] md:text-[50px] lg:text-[42px] xl:text-[48px] 2xl:text-[54px] font-extrabold tracking-tight leading-[1.08] mb-5 xl:mb-6">
+              <span className="text-white block sm:whitespace-nowrap">
+                Building the Future
+              </span>
+              <span className="text-white block sm:whitespace-nowrap">
+                of Web3.
+              </span>
+              <span className="text-[#FF7900] block sm:whitespace-nowrap drop-shadow-[0_0_35px_rgba(255,121,0,0.35)]">
                 Accelerating Your Growth.
               </span>
             </h1>
 
             {/* Description Paragraph */}
-            <p className="text-[#BDBDBD] text-xs sm:text-sm lg:text-[14px] xl:text-[15px] leading-relaxed max-w-[620px] font-normal mb-8 xl:mb-10">
+            <p className="text-[#BDBDBD] text-xs sm:text-sm lg:text-[14px] xl:text-[15px] leading-relaxed max-w-[560px] font-normal mb-8 xl:mb-10">
               Listobyte is an AI-powered Web3 growth agency helping blockchain startups and Web3 businesses build, launch and scale globally.
             </p>
 
@@ -57,17 +61,17 @@ export default function Hero() {
 
           </div>
 
-          {/* ================= RIGHT COLUMN: 3D WEB3 VISUAL (50–55% Desktop) ================= */}
-          <div className="lg:col-span-6 xl:col-span-7 flex items-center justify-center lg:justify-end mt-8 lg:mt-0">
-            <div className="relative w-full max-w-[620px] xl:max-w-[720px] aspect-[1024/682] transition-transform duration-500 hover:scale-[1.01]">
+          {/* ================= RIGHT COLUMN: 3D WEB3 VISUAL (42–45% Desktop) ================= */}
+          <div className="lg:col-span-5 xl:col-span-5 flex items-center justify-center lg:justify-end mt-8 lg:mt-0">
+            <div className="relative w-full max-w-[560px] xl:max-w-[640px] aspect-[1024/682] transition-transform duration-500 hover:scale-[1.01]">
               <Image
                 src="/images/listobyte-3d-visual.png"
                 alt="Futuristic orange Web3 globe with Listobyte emblem, floating technology panels and illuminated glass platform."
                 fill
                 priority
                 quality={100}
-                sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-contain object-center"
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-contain object-center lg:object-right"
               />
             </div>
           </div>
