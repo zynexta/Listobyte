@@ -4,10 +4,15 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { 
+  Home,
+  User,
+  Layers,
   ChevronDown, 
+  LayoutGrid,
+  FileText,
+  Boxes,
+  Mail,
   ArrowUpRight, 
-  Mail, 
-  Boxes, 
   Menu, 
   X 
 } from "lucide-react";
@@ -16,11 +21,32 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+
+      // Track current section for active navigation indicator
+      const sections = ["home", "about", "services", "portfolio", "insights", "contact"];
+      const scrollPos = window.scrollY + 200;
+
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
+      if (window.scrollY < 100) {
+        setActiveSection("home");
+      }
     };
+
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -29,15 +55,15 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#000000]/95 backdrop-blur-md border-b border-white/10 py-3.5"
-          : "bg-transparent py-5 lg:py-6"
+          ? "bg-[#000000]/95 backdrop-blur-md border-b border-white/10 py-3"
+          : "bg-transparent py-4 lg:py-5"
       }`}
     >
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="flex items-center justify-between">
           
-          {/* ================= LEFT: LOGO + VERTICAL DIVIDER ================= */}
-          <div className="flex items-center gap-5">
+          {/* ================= 1. LEFT: LOGO & VERTICAL DIVIDER ================= */}
+          <div className="flex items-center">
             <Link href="/" className="flex items-center gap-3 group">
               <div className="relative w-8 h-8 transition-transform duration-300 group-hover:scale-105">
                 <Image
@@ -48,181 +74,304 @@ export default function Navbar() {
                   className="object-contain"
                 />
               </div>
-              <span className="text-2xl font-bold tracking-tight text-white group-hover:text-gray-100 transition-colors">
+              <span className="text-xl sm:text-2xl font-bold tracking-tight text-white group-hover:text-gray-100 transition-colors">
                 Listobyte
               </span>
             </Link>
 
-            {/* Vertical Divider Bar */}
-            <div className="hidden lg:block h-6 w-[1px] bg-white/20" />
+            {/* Subtle Vertical Divider Bar */}
+            <div className="hidden lg:block h-5 w-[1px] bg-white/20 ml-6 mr-1" />
           </div>
 
-          {/* ================= CENTER: NAVIGATION LINKS ================= */}
-          <nav className="hidden lg:flex items-center gap-9">
-            {/* Active About Us Link (matching reference) */}
+          {/* ================= 2. CENTER: GLASS PILL CONTAINER ================= */}
+          <nav className="hidden lg:flex items-center rounded-full bg-[#080808]/80 backdrop-blur-2xl border border-white/10 p-1.5 gap-1.5 shadow-[0_4px_30px_rgba(0,0,0,0.6)]">
+            
+            {/* Card 1: Home (Active state matching reference) */}
+            <Link
+              href="/"
+              onClick={() => setActiveSection("home")}
+              className={`relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 ${
+                activeSection === "home"
+                  ? "bg-[#FF7900]/12 text-[#FF7900] border border-[#FF7900]/70 shadow-[0_0_14px_rgba(255,121,0,0.25)] after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:bg-[#FF7900] active-nav-bottom-glow after:rounded-full"
+                  : "bg-[#141414]/70 text-gray-300 hover:text-white border border-white/5 hover:border-white/20 hover:bg-[#1C1C1C] hover:-translate-y-0.5"
+              }`}
+            >
+              <Home className={`w-3.5 h-3.5 ${activeSection === "home" ? "text-[#FF7900]" : "text-gray-400"}`} />
+              <span>Home</span>
+            </Link>
+
+            {/* Card 2: About Us */}
             <a
               href="#about"
-              className="relative text-sm font-semibold text-[#FF7900] transition-colors py-1 group"
+              onClick={() => setActiveSection("about")}
+              className={`relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 group ${
+                activeSection === "about"
+                  ? "bg-[#FF7900]/12 text-[#FF7900] border border-[#FF7900]/70 shadow-[0_0_14px_rgba(255,121,0,0.25)] after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:bg-[#FF7900] active-nav-bottom-glow after:rounded-full"
+                  : "bg-[#141414]/70 text-white hover:text-white border border-white/5 hover:border-white/20 hover:border-[#FF7900]/40 hover:bg-[#1C1C1C] hover:-translate-y-0.5"
+              }`}
             >
+              <User className="w-3.5 h-3.5 text-gray-400 group-hover:text-white transition-colors" />
               <span>About Us</span>
-              <span className="absolute -bottom-1.5 left-0 w-full h-[2px] bg-[#FF7900] rounded-full shadow-[0_0_8px_#FF7900]" />
             </a>
 
-            {/* Services with Dropdown Indicator */}
-            <div className="relative group">
+            {/* Card 3: Services with Dropdown Indicator */}
+            <div 
+              className="relative group"
+              onMouseEnter={() => setServicesOpen(true)}
+              onMouseLeave={() => setServicesOpen(false)}
+            >
               <a
                 href="#services"
-                className="flex items-center gap-1.5 text-sm font-medium text-white hover:text-[#FF7900] transition-colors py-1 cursor-pointer"
-                onMouseEnter={() => setServicesOpen(true)}
-                onClick={() => setServicesOpen(!servicesOpen)}
+                onClick={() => setActiveSection("services")}
+                className={`relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer ${
+                  activeSection === "services"
+                    ? "bg-[#FF7900]/12 text-[#FF7900] border border-[#FF7900]/70 shadow-[0_0_14px_rgba(255,121,0,0.25)] after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:bg-[#FF7900] active-nav-bottom-glow after:rounded-full"
+                    : "bg-[#141414]/70 text-white hover:text-white border border-white/5 hover:border-white/20 hover:border-[#FF7900]/40 hover:bg-[#1C1C1C] hover:-translate-y-0.5"
+                }`}
               >
+                <Layers className="w-3.5 h-3.5 text-gray-400 group-hover:text-white transition-colors" />
                 <span>Services</span>
-                <ChevronDown className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#FF7900] transition-transform group-hover:rotate-180" />
+                <ChevronDown className={`w-3 h-3 text-gray-400 group-hover:text-[#FF7900] transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`} />
               </a>
 
-              {/* Dropdown Menu */}
-              <div className="absolute top-full left-0 mt-3 w-64 p-2 bg-[#0E0E0E]/95 border border-white/10 rounded-xl shadow-2xl backdrop-blur-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+              {/* Glass Dropdown Menu */}
+              <div 
+                className={`absolute top-full left-0 mt-2 w-64 p-2 bg-[#0C0C0C]/95 border border-white/10 rounded-2xl shadow-2xl backdrop-blur-2xl transition-all duration-200 ${
+                  servicesOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-2 pointer-events-none"
+                }`}
+              >
                 <a
                   href="#services"
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
+                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-xl transition-colors"
                 >
                   Crypto & Web3 Marketing
                 </a>
                 <a
                   href="#services"
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
+                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-xl transition-colors"
                 >
                   CEX & DEX Listing Support
                 </a>
                 <a
                   href="#services"
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
+                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-xl transition-colors"
                 >
                   Blockchain & Smart Contracts
                 </a>
                 <a
                   href="#services"
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
+                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-xl transition-colors"
                 >
                   Market Making & Liquidity
                 </a>
                 <a
                   href="#services"
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
+                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-xl transition-colors"
                 >
                   Token Development & Consulting
                 </a>
                 <a
                   href="#services"
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
+                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-xl transition-colors"
                 >
                   Web3 Branding & PR
                 </a>
               </div>
             </div>
 
+            {/* Card 4: Portfolio */}
             <a
               href="#portfolio"
-              className="text-sm font-medium text-white hover:text-[#FF7900] transition-colors"
+              onClick={() => setActiveSection("portfolio")}
+              className={`relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 group ${
+                activeSection === "portfolio"
+                  ? "bg-[#FF7900]/12 text-[#FF7900] border border-[#FF7900]/70 shadow-[0_0_14px_rgba(255,121,0,0.25)] after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:bg-[#FF7900] active-nav-bottom-glow after:rounded-full"
+                  : "bg-[#141414]/70 text-white hover:text-white border border-white/5 hover:border-white/20 hover:border-[#FF7900]/40 hover:bg-[#1C1C1C] hover:-translate-y-0.5"
+              }`}
             >
-              Portfolio
+              <LayoutGrid className="w-3.5 h-3.5 text-gray-400 group-hover:text-white transition-colors" />
+              <span>Portfolio</span>
             </a>
 
+            {/* Card 5: Blog */}
             <a
               href="#insights"
-              className="text-sm font-medium text-white hover:text-[#FF7900] transition-colors"
+              onClick={() => setActiveSection("insights")}
+              className={`relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 group ${
+                activeSection === "insights"
+                  ? "bg-[#FF7900]/12 text-[#FF7900] border border-[#FF7900]/70 shadow-[0_0_14px_rgba(255,121,0,0.25)] after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:bg-[#FF7900] active-nav-bottom-glow after:rounded-full"
+                  : "bg-[#141414]/70 text-white hover:text-white border border-white/5 hover:border-white/20 hover:border-[#FF7900]/40 hover:bg-[#1C1C1C] hover:-translate-y-0.5"
+              }`}
             >
-              Blog
+              <FileText className="w-3.5 h-3.5 text-gray-400 group-hover:text-white transition-colors" />
+              <span>Blog</span>
             </a>
+
           </nav>
 
-          {/* ================= RIGHT: TWO GLASSMORPHISM BUTTONS ================= */}
+          {/* ================= 3. RIGHT: TWO ANIMATED CTA BUTTONS ================= */}
           <div className="hidden lg:flex items-center gap-3">
-            {/* Button 1: Explore Services */}
+            
+            {/* CTA Button 1: Explore Services (Continuous Orange Border Beam) */}
             <a
               href="#services"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0E0E0E]/80 hover:bg-[#141414] border border-[#FF7900]/40 hover:border-[#FF7900] shadow-[0_0_15px_rgba(255,121,0,0.15)] text-white text-xs font-semibold backdrop-blur-md transition-all duration-300 hover:scale-[1.02]"
+              className="relative inline-flex items-center justify-center p-[1px] rounded-2xl overflow-hidden group transition-all duration-300 hover:scale-[1.02] shadow-[0_0_20px_rgba(255,121,0,0.18)] hover:shadow-[0_0_30px_rgba(255,121,0,0.45)]"
             >
-              <Boxes className="w-3.5 h-3.5 text-white" />
-              <span>Explore Services</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#FF7900] stroke-[2.5]" />
+              {/* Continuous rotating orange border streak */}
+              <div className="border-beam-streak opacity-90 group-hover:opacity-100 transition-opacity" />
+
+              {/* Static subtle outline fallback */}
+              <div className="absolute inset-0 rounded-2xl border border-[#FF7900]/30 group-hover:border-[#FF7900]/70 transition-colors pointer-events-none" />
+
+              {/* Inner Dark Glass Card */}
+              <div className="relative z-10 w-full h-full rounded-[15px] bg-[#0A0A0A]/90 hover:bg-[#111111]/90 backdrop-blur-xl px-4 py-2 flex items-center gap-2.5 transition-all">
+                {/* Internal warm wave & shimmer */}
+                <div className="interior-light-wave" />
+                <div className="interior-light-shimmer" />
+
+                {/* Content */}
+                <Boxes className="w-4 h-4 text-white relative z-10 transition-transform group-hover:scale-105" />
+                <span className="text-white text-xs font-semibold tracking-wide relative z-10">
+                  Explore Services
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#FF7900] stroke-[2.5] relative z-10 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
             </a>
 
-            {/* Button 2: Contact Us */}
+            {/* CTA Button 2: Contact Us (Continuous Orange Border Beam) */}
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0E0E0E]/80 hover:bg-[#141414] border border-[#FF7900]/40 hover:border-[#FF7900] shadow-[0_0_15px_rgba(255,121,0,0.15)] text-white text-xs font-semibold backdrop-blur-md transition-all duration-300 hover:scale-[1.02]"
+              className="relative inline-flex items-center justify-center p-[1px] rounded-2xl overflow-hidden group transition-all duration-300 hover:scale-[1.02] shadow-[0_0_20px_rgba(255,121,0,0.18)] hover:shadow-[0_0_30px_rgba(255,121,0,0.45)]"
             >
-              <Mail className="w-3.5 h-3.5 text-white" />
-              <span>Contact Us</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#FF7900] stroke-[2.5]" />
+              {/* Continuous rotating orange border streak */}
+              <div className="border-beam-streak opacity-90 group-hover:opacity-100 transition-opacity" />
+
+              {/* Static subtle outline fallback */}
+              <div className="absolute inset-0 rounded-2xl border border-[#FF7900]/30 group-hover:border-[#FF7900]/70 transition-colors pointer-events-none" />
+
+              {/* Inner Dark Glass Card */}
+              <div className="relative z-10 w-full h-full rounded-[15px] bg-[#0A0A0A]/90 hover:bg-[#111111]/90 backdrop-blur-xl px-4 py-2 flex items-center gap-2.5 transition-all">
+                {/* Internal warm wave & shimmer */}
+                <div className="interior-light-wave" />
+                <div className="interior-light-shimmer" />
+
+                {/* Content */}
+                <Mail className="w-4 h-4 text-[#FF7900] relative z-10 transition-transform group-hover:scale-105" />
+                <span className="text-white text-xs font-semibold tracking-wide relative z-10">
+                  Contact Us
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#FF7900] stroke-[2.5] relative z-10 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
             </a>
+
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* ================= MOBILE / TABLET MENU TOGGLE ================= */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 text-gray-300 hover:text-white focus:outline-none"
+            className="lg:hidden p-2 rounded-xl bg-[#141414]/80 border border-white/10 text-gray-300 hover:text-white focus:outline-none backdrop-blur-md"
             aria-label="Toggle navigation"
           >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isOpen ? <X className="w-6 h-6 text-[#FF7900]" /> : <Menu className="w-6 h-6" />}
           </button>
 
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* ================= MOBILE DRAWER (GLASSMORPHISM) ================= */}
       {isOpen && (
-        <div className="lg:hidden bg-[#0A0A0A]/95 border-b border-white/10 backdrop-blur-xl px-6 py-6 mt-3">
-          <nav className="flex flex-col gap-4">
+        <div className="lg:hidden bg-[#0A0A0A]/95 border-b border-white/10 backdrop-blur-2xl px-6 py-6 mt-3 shadow-2xl">
+          <nav className="flex flex-col gap-3">
+            
+            <Link
+              href="/"
+              onClick={() => {
+                setIsOpen(false);
+                setActiveSection("home");
+              }}
+              className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#FF7900]/10 border border-[#FF7900]/50 text-sm font-semibold text-[#FF7900]"
+            >
+              <Home className="w-4 h-4 text-[#FF7900]" />
+              <span>Home</span>
+            </Link>
+
             <a
               href="#about"
-              onClick={() => setIsOpen(false)}
-              className="text-base font-semibold text-[#FF7900]"
+              onClick={() => {
+                setIsOpen(false);
+                setActiveSection("about");
+              }}
+              className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#141414] border border-white/5 text-sm font-medium text-white hover:border-[#FF7900]/40 transition-colors"
             >
-              About Us
+              <User className="w-4 h-4 text-gray-400" />
+              <span>About Us</span>
             </a>
+
             <a
               href="#services"
-              onClick={() => setIsOpen(false)}
-              className="text-base font-medium text-gray-200"
+              onClick={() => {
+                setIsOpen(false);
+                setActiveSection("services");
+              }}
+              className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#141414] border border-white/5 text-sm font-medium text-white hover:border-[#FF7900]/40 transition-colors"
             >
-              Services
+              <Layers className="w-4 h-4 text-gray-400" />
+              <span>Services</span>
             </a>
+
             <a
               href="#portfolio"
-              onClick={() => setIsOpen(false)}
-              className="text-base font-medium text-gray-200"
+              onClick={() => {
+                setIsOpen(false);
+                setActiveSection("portfolio");
+              }}
+              className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#141414] border border-white/5 text-sm font-medium text-white hover:border-[#FF7900]/40 transition-colors"
             >
-              Portfolio
+              <LayoutGrid className="w-4 h-4 text-gray-400" />
+              <span>Portfolio</span>
             </a>
+
             <a
               href="#insights"
-              onClick={() => setIsOpen(false)}
-              className="text-base font-medium text-gray-200"
+              onClick={() => {
+                setIsOpen(false);
+                setActiveSection("insights");
+              }}
+              className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#141414] border border-white/5 text-sm font-medium text-white hover:border-[#FF7900]/40 transition-colors"
             >
-              Blog
+              <FileText className="w-4 h-4 text-gray-400" />
+              <span>Blog</span>
             </a>
+
+            {/* Mobile Animated Buttons */}
             <div className="pt-3 flex flex-col gap-3">
               <a
                 href="#services"
                 onClick={() => setIsOpen(false)}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#0E0E0E] border border-[#FF7900]/40 text-white text-sm font-semibold"
+                className="relative inline-flex items-center justify-center p-[1px] rounded-2xl overflow-hidden group shadow-[0_0_20px_rgba(255,121,0,0.18)]"
               >
-                <Boxes className="w-4 h-4 text-white" />
-                <span>Explore Services</span>
-                <ArrowUpRight className="w-4 h-4 text-[#FF7900]" />
+                <div className="border-beam-streak opacity-90" />
+                <div className="relative z-10 w-full h-full rounded-[15px] bg-[#0A0A0A] px-4 py-3 flex items-center justify-center gap-2.5">
+                  <Boxes className="w-4 h-4 text-white" />
+                  <span className="text-white text-sm font-semibold">Explore Services</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#FF7900]" />
+                </div>
               </a>
+
               <a
                 href="#contact"
                 onClick={() => setIsOpen(false)}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#0E0E0E] border border-[#FF7900]/40 text-white text-sm font-semibold"
+                className="relative inline-flex items-center justify-center p-[1px] rounded-2xl overflow-hidden group shadow-[0_0_20px_rgba(255,121,0,0.18)]"
               >
-                <Mail className="w-4 h-4 text-white" />
-                <span>Contact Us</span>
-                <ArrowUpRight className="w-4 h-4 text-[#FF7900]" />
+                <div className="border-beam-streak opacity-90" />
+                <div className="relative z-10 w-full h-full rounded-[15px] bg-[#0A0A0A] px-4 py-3 flex items-center justify-center gap-2.5">
+                  <Mail className="w-4 h-4 text-[#FF7900]" />
+                  <span className="text-white text-sm font-semibold">Contact Us</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#FF7900]" />
+                </div>
               </a>
             </div>
+
           </nav>
         </div>
       )}

@@ -73,6 +73,99 @@
   transform: translateY(-2px);
 }
 
+/* Continuous Orange Border Beam Animation */
+@keyframes border-beam-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes interior-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes active-bottom-pulse {
+  0%, 100% {
+    opacity: 0.85;
+    box-shadow: 0 0 8px #FF7900, 0 0 16px rgba(255, 121, 0, 0.6);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 14px #FF7900, 0 0 24px rgba(255, 121, 0, 0.9);
+  }
+}
+
+.border-beam-streak {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 340px;
+  height: 340px;
+  margin-top: -170px;
+  margin-left: -170px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 260deg,
+    rgba(255, 121, 0, 0.3) 290deg,
+    #FF7900 330deg,
+    #FFA84D 350deg,
+    transparent 360deg
+  );
+  animation: border-beam-spin 4s linear infinite;
+  pointer-events: none;
+}
+
+.interior-light-wave {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 50% 120%,
+    rgba(255, 121, 0, 0.22) 0%,
+    rgba(255, 121, 0, 0.08) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.interior-light-shimmer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 121, 0, 0.12) 45%,
+    rgba(255, 168, 77, 0.25) 50%,
+    rgba(255, 121, 0, 0.12) 55%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  animation: interior-shimmer 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.active-nav-bottom-glow {
+  animation: active-bottom-pulse 2.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam-streak,
+  .interior-light-shimmer,
+  .active-nav-bottom-glow {
+    animation: none;
+  }
+}
+
 .glass-pill {
   background: rgba(14, 14, 14, 0.75);
   backdrop-filter: blur(16px);
