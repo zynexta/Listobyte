@@ -8,7 +8,7 @@
     --dark-surface: #0E0E0E;
     --dark-card: #141414;
     --dark-border: rgba(255, 255, 255, 0.08);
-    --primary-glow: rgba(255, 121, 0, 0.25);
+    --primary-glow: rgba(255, 121, 0, 0.35);
   }
 
   html {
@@ -30,27 +30,59 @@
   }
 }
 
-/* Custom Web3 Utilities */
-.orange-gradient-text {
-  background: linear-gradient(135deg, #FFA043 0%, #FF7900 50%, #C94A0A 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Animations */
+@keyframes subtle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
-.orange-gradient-bg {
-  background: linear-gradient(135deg, #FF7900 0%, #C94A0A 100%);
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
 }
 
-.orange-gradient-btn {
-  background: linear-gradient(135deg, #FF7900 0%, #C94A0A 100%);
-  position: relative;
-  overflow: hidden;
+.animate-subtle-float {
+  animation: subtle-float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* Web3 Utilities */
+.orange-glow-btn {
+  background-color: #FF7900;
+  box-shadow: 0 0 25px rgba(255, 121, 0, 0.45);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.orange-gradient-btn:hover {
-  box-shadow: 0 0 25px rgba(255, 121, 0, 0.45);
-  transform: translateY(-1px);
+.orange-glow-btn:hover {
+  background-color: #ff891a;
+  box-shadow: 0 0 35px rgba(255, 121, 0, 0.65);
+  transform: translateY(-2px);
+}
+
+.glass-pill {
+  background: rgba(14, 14, 14, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.3s ease;
+}
+
+.glass-pill:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
 }
 
 .glass-card {
@@ -64,19 +96,4 @@
 .glass-card:hover {
   border-color: rgba(255, 121, 0, 0.35);
   box-shadow: 0 10px 30px -10px rgba(255, 121, 0, 0.12);
-}
-
-.web3-grid-pattern {
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.radial-glow-hero {
-  background: radial-gradient(circle at 50% 20%, rgba(255, 121, 0, 0.18) 0%, rgba(201, 74, 10, 0.05) 45%, transparent 70%);
-}
-
-.radial-glow-section {
-  background: radial-gradient(circle at 80% 50%, rgba(255, 121, 0, 0.09) 0%, transparent 60%);
 }

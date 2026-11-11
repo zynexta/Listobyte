@@ -1,89 +1,149 @@
 import Image from "next/image";
-import { ArrowRight, Sparkles, ShieldCheck, Zap, Globe2 } from "lucide-react";
+import { 
+  Sparkles, 
+  ArrowUpRight, 
+  LayoutGrid, 
+  Rocket, 
+  BarChart3, 
+  Layers 
+} from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden radial-glow-hero web3-grid-pattern">
-      {/* Ambient background glow accents */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#FF7900]/15 blur-[140px] pointer-events-none rounded-full" />
-      <div className="absolute top-1/3 right-10 w-[300px] h-[300px] bg-[#C94A0A]/10 blur-[100px] pointer-events-none rounded-full" />
+    <section className="relative min-h-[95vh] lg:min-h-screen bg-[#080808] flex items-center pt-28 pb-16 lg:pt-28 lg:pb-14 overflow-hidden">
+      
+      {/* Background Volumetric Lighting & Atmospheric Glow */}
+      <div className="absolute top-1/2 right-[12%] -translate-y-1/2 w-[600px] h-[600px] bg-[#FF7900]/15 blur-[150px] pointer-events-none rounded-full" />
+      <div className="absolute top-1/4 right-[25%] w-[400px] h-[400px] bg-[#C94A0A]/10 blur-[130px] pointer-events-none rounded-full" />
+      <div className="absolute bottom-10 left-10 w-[350px] h-[350px] bg-[#FF7900]/5 blur-[120px] pointer-events-none rounded-full" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
+      <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
-          {/* Top Label Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#181818] border border-[#FF7900]/30 shadow-inner mb-6 transition-transform hover:scale-105">
-            <span className="w-2 h-2 rounded-full bg-[#FF7900] animate-pulse" />
-            <span className="text-xs md:text-sm font-semibold tracking-wider uppercase text-gray-200">
-              AI POWERED WEB3 GROWTH AGENCY
-            </span>
+          {/* ================= LEFT COLUMN: HERO CONTENT (50% on desktop) ================= */}
+          <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-start text-left z-20">
+            
+            {/* Top Label: Rounded pill with thin orange border & sparkle icon */}
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0D0D0D] border border-[#FF7900]/40 shadow-[0_0_15px_rgba(255,121,0,0.15)] mb-7 transition-transform hover:scale-105 cursor-default">
+              <Sparkles className="w-3.5 h-3.5 text-[#FF7900] fill-[#FF7900]" />
+              <span className="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white/95">
+                AI POWERED WEB3 GROWTH AGENCY
+              </span>
+            </div>
+
+            {/* Main Headline: Oversized, bold, modern white typography with 3rd line in #FF7900 */}
+            <h1 className="text-4xl sm:text-6xl xl:text-[72px] font-extrabold tracking-tight text-white leading-[1.08] mb-6">
+              Building the Future<br />
+              of Web3.<br />
+              <span className="text-[#FF7900] drop-shadow-[0_0_35px_rgba(255,121,0,0.4)]">
+                Accelerating Your Growth.
+              </span>
+            </h1>
+
+            {/* Description Paragraph */}
+            <p className="text-gray-400 text-sm sm:text-base leading-relaxed max-w-[540px] font-normal mb-8">
+              Listobyte is an AI-powered Web3 growth agency helping blockchain startups, cryptocurrency projects and Web3 businesses build, launch and scale globally. From crypto marketing and exchange listing support to blockchain development and strategic growth, we bring the expertise and connections needed to move your project forward.
+            </p>
+
+            {/* CTA Buttons: Horizontally aligned */}
+            <div className="flex flex-wrap items-center gap-4 mb-12">
+              {/* Primary: Contact Us ↗ */}
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#FF7900] hover:bg-[#ff891a] text-white text-sm font-bold shadow-[0_0_25px_rgba(255,121,0,0.4)] transition-all duration-300 hover:scale-105"
+              >
+                <span>Contact Us</span>
+                <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+              </a>
+
+              {/* Secondary: Our Services ⠿ */}
+              <a
+                href="#services"
+                className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-black/40 hover:bg-white/5 border border-white/20 hover:border-white/50 text-white text-sm font-semibold transition-all duration-300 backdrop-blur-md"
+              >
+                <span>Our Services</span>
+                <LayoutGrid className="w-4 h-4 text-gray-300" />
+              </a>
+            </div>
+
+            {/* Bottom Feature Highlights: 3 items with orange icons & vertical separators */}
+            <div className="flex items-center gap-6 sm:gap-8 pt-4">
+              
+              {/* 1. Launch Projects */}
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-[#FF7900]/10 flex items-center justify-center shrink-0">
+                  <Rocket className="w-5 h-5 text-[#FF7900]" />
+                </div>
+                <div className="text-left leading-tight">
+                  <div className="text-xs sm:text-sm font-bold text-white">Launch</div>
+                  <div className="text-xs text-gray-400">Projects</div>
+                </div>
+              </div>
+
+              {/* Separator 1 */}
+              <div className="h-8 w-[1px] bg-white/10" />
+
+              {/* 2. Grow Communities */}
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-[#FF7900]/10 flex items-center justify-center shrink-0">
+                  <BarChart3 className="w-5 h-5 text-[#FF7900]" />
+                </div>
+                <div className="text-left leading-tight">
+                  <div className="text-xs sm:text-sm font-bold text-white">Grow</div>
+                  <div className="text-xs text-gray-400">Communities</div>
+                </div>
+              </div>
+
+              {/* Separator 2 */}
+              <div className="h-8 w-[1px] bg-white/10" />
+
+              {/* 3. Scale Globally */}
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-[#FF7900]/10 flex items-center justify-center shrink-0">
+                  <Layers className="w-5 h-5 text-[#FF7900]" />
+                </div>
+                <div className="text-left leading-tight">
+                  <div className="text-xs sm:text-sm font-bold text-white">Scale</div>
+                  <div className="text-xs text-gray-400">Globally</div>
+                </div>
+              </div>
+
+            </div>
+
           </div>
 
-          {/* Exactly One H1 Headline */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
-            Building the Future of Web3.{" "}
-            <span className="orange-gradient-text block sm:inline">
-              Accelerating Your Growth.
-            </span>
-          </h1>
+          {/* ================= RIGHT COLUMN: 3D WEB3 COMPOSITION ================= */}
+          <div className="lg:col-span-6 xl:col-span-6 relative flex items-center justify-center lg:justify-end">
+            
+            {/* 3D Composition Container */}
+            <div className="relative w-full max-w-[620px] aspect-[584/576] flex items-center justify-center">
+              
+              {/* Ambient Circular Glow Rings */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] h-[85%] rounded-full border border-[#FF7900]/25 pointer-events-none animate-pulse-glow" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[105%] h-[105%] rounded-full border border-[#FF7900]/10 pointer-events-none" />
 
-          {/* Hero Paragraph (Real HTML text) */}
-          <p className="text-base sm:text-lg lg:text-xl text-gray-300 leading-relaxed font-normal max-w-3xl mb-10">
-            Listobyte is an AI-powered Web3 growth agency helping blockchain startups, cryptocurrency projects and Web3 businesses build, launch and scale globally. From crypto marketing and exchange listing support to blockchain development and strategic growth, we bring the expertise and connections needed to move your project forward.
-          </p>
+              {/* Main 3D Artwork Image: Globe + Floating Glass Cube + Platform + Cards */}
+              <div className="relative w-full h-full animate-subtle-float">
+                <Image
+                  src="/images/hero-3d-globe.png"
+                  alt="Listobyte 3D Web3 Globe with Floating Glass Cube and Official Emblem"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-contain"
+                />
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto mb-16">
-            <a
-              href="#contact"
-              className="orange-gradient-btn flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-base font-semibold text-white w-full sm:w-auto shadow-lg shadow-[#FF7900]/25"
-            >
-              <span>Contact Us</span>
-              <ArrowRight className="w-5 h-5" />
-            </a>
-            <a
-              href="#services"
-              className="glass-card flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold text-gray-200 hover:text-white hover:border-[#FF7900]/40 w-full sm:w-auto transition-all"
-            >
-              <span>Our Services</span>
-            </a>
-          </div>
-
-          {/* Trust Highlights Strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 w-full max-w-3xl pt-8 border-t border-white/10">
-            <div className="flex items-center justify-center sm:justify-start gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5">
-              <div className="w-10 h-10 rounded-lg bg-[#FF7900]/10 border border-[#FF7900]/20 flex items-center justify-center text-[#FF7900]">
-                <Globe2 className="w-5 h-5" />
+                {/* Subtle bottom vignette to ground the rocks */}
+                <div className="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-[#080808] to-transparent pointer-events-none" />
               </div>
-              <div className="text-left">
-                <div className="text-xs text-gray-400">Global Presence</div>
-                <div className="text-sm font-semibold text-white">Dubai, UAE & India</div>
-              </div>
+
             </div>
 
-            <div className="flex items-center justify-center sm:justify-start gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5">
-              <div className="w-10 h-10 rounded-lg bg-[#FF7900]/10 border border-[#FF7900]/20 flex items-center justify-center text-[#FF7900]">
-                <Sparkles className="w-5 h-5" />
-              </div>
-              <div className="text-left">
-                <div className="text-xs text-gray-400">Growth Engine</div>
-                <div className="text-sm font-semibold text-white">AI-Powered Execution</div>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-center sm:justify-start gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5">
-              <div className="w-10 h-10 rounded-lg bg-[#FF7900]/10 border border-[#FF7900]/20 flex items-center justify-center text-[#FF7900]">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <div className="text-left">
-                <div className="text-xs text-gray-400">Full Lifecycle</div>
-                <div className="text-sm font-semibold text-white">Build, Launch & Scale</div>
-              </div>
-            </div>
           </div>
 
         </div>
       </div>
+
     </section>
   );
 }
