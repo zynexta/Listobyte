@@ -14,10 +14,10 @@ export default function PerspectiveGrid() {
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          {/* Subtle Glow Filter for Nodes and Light Beams */}
-          <filter id="neon-glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur1" />
-            <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur2" />
+          {/* Subtle Glow Filter for Grid Lines */}
+          <filter id="line-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur2" />
             <feMerge>
               <feMergeNode in="blur2" />
               <feMergeNode in="blur1" />
@@ -25,215 +25,266 @@ export default function PerspectiveGrid() {
             </feMerge>
           </filter>
 
-          <filter id="strong-glow" x="-100%" y="-100%" width="300%" height="300%">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur1" />
-            <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur2" />
+          {/* Intense Neon Flare for Prominent Intersection Nodes */}
+          <filter id="super-glow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur1" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur2" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="24" result="blur3" />
             <feMerge>
+              <feMergeNode in="blur3" />
               <feMergeNode in="blur2" />
               <feMergeNode in="blur1" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
 
-          {/* Radial Mask to keep left side 100% pure black and fade edges smoothly */}
-          <mask id="grid-fade-mask">
-            <rect width="1600" height="1000" fill="url(#mask-gradient)" />
+          {/* Mask to keep left-side text area 100% pure black and fade smoothly */}
+          <mask id="hero-grid-mask">
+            <rect width="1600" height="1000" fill="url(#mask-linear-fade)" />
           </mask>
 
-          <radialGradient
-            id="mask-gradient"
-            cx="75%"
-            cy="65%"
-            r="65%"
-            fx="78%"
-            fy="60%"
-          >
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.85" />
-            <stop offset="35%" stopColor="#FFFFFF" stopOpacity="0.65" />
-            <stop offset="60%" stopColor="#FFFFFF" stopOpacity="0.25" />
-            <stop offset="85%" stopColor="#000000" stopOpacity="0" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-          </radialGradient>
-
-          {/* Linear gradient along perspective lines */}
-          <linearGradient id="ray-grad-main" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FF7900" stopOpacity="0.2" />
-            <stop offset="40%" stopColor="#FF7900" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#C94A0A" stopOpacity="0.1" />
+          <linearGradient id="mask-linear-fade" x1="0%" y1="0%" x2="100%" y2="80%">
+            {/* Left side: pure black, 0% opacity */}
+            <stop offset="0%" stopColor="#000000" stopOpacity="0" />
+            <stop offset="28%" stopColor="#000000" stopOpacity="0" />
+            {/* Transition zone: smooth fade-in */}
+            <stop offset="42%" stopColor="#FFFFFF" stopOpacity="0.35" />
+            <stop offset="58%" stopColor="#FFFFFF" stopOpacity="0.85" />
+            {/* Right side & floor: high visibility */}
+            <stop offset="85%" stopColor="#FFFFFF" stopOpacity="1" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="1" />
           </linearGradient>
 
-          <linearGradient id="pulse-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FFA040" stopOpacity="0" />
-            <stop offset="50%" stopColor="#FFFFFF" stopOpacity="1" />
-            <stop offset="70%" stopColor="#FF7900" stopOpacity="0.9" />
+          {/* Gradient for Traveling Light Pulses */}
+          <linearGradient id="pulse-beam-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FF7900" stopOpacity="0" />
+            <stop offset="30%" stopColor="#FF7900" stopOpacity="0.8" />
+            <stop offset="55%" stopColor="#FFAA4D" stopOpacity="1" />
+            <stop offset="75%" stopColor="#FFFFFF" stopOpacity="1" />
             <stop offset="100%" stopColor="#FF7900" stopOpacity="0" />
           </linearGradient>
 
-          <linearGradient id="node-halo" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
-            <stop offset="40%" stopColor="#FFA040" stopOpacity="0.8" />
+          {/* Sweep Energy Wave Gradient */}
+          <linearGradient id="energy-wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#FF7900" stopOpacity="0" />
+            <stop offset="50%" stopColor="#FFA040" stopOpacity="0.25" />
             <stop offset="100%" stopColor="#FF7900" stopOpacity="0" />
           </linearGradient>
         </defs>
 
-        {/* Masked Grid Layer (Completely hidden on left side) */}
-        <g mask="url(#grid-fade-mask)" className="animate-grid-breathe">
+        {/* Masked Grid Layer: Guaranteed 100% pitch-black on left text column */}
+        <g mask="url(#hero-grid-mask)" className="animate-grid-breathe">
           
-          {/* Base Perspective Floor Rays (Vanishing Point at V(1160, 470)) */}
-          <g stroke="#FF7900" strokeOpacity="0.32" strokeWidth="1">
-            {/* Rays towards bottom-left (fade out under rocks) */}
-            <line x1="1160" y1="470" x2="380" y2="1000" strokeOpacity="0.25" />
-            <line x1="1160" y1="470" x2="520" y2="1000" strokeOpacity="0.3" />
-            <line x1="1160" y1="470" x2="680" y2="1000" />
-            <line x1="1160" y1="470" x2="860" y2="1000" />
-            <line x1="1160" y1="470" x2="1060" y2="1000" />
-            <line x1="1160" y1="470" x2="1260" y2="1000" />
-            <line x1="1160" y1="470" x2="1460" y2="1000" />
-            <line x1="1160" y1="470" x2="1620" y2="980" />
+          {/* ================= 1. PERSPECTIVE FLOOR GRID ================= */}
+          {/* Perspective Floor Rays (Originating near Horizon V(1120, 470)) */}
+          <g stroke="#FF7900" strokeWidth="1.2" strokeOpacity="0.42" filter="url(#line-glow)">
+            {/* Under left edge / bottom */}
+            <line x1="1120" y1="470" x2="180" y2="1000" strokeOpacity="0.28" />
+            <line x1="1120" y1="470" x2="360" y2="1000" strokeOpacity="0.32" />
+            <line x1="1120" y1="470" x2="540" y2="1000" strokeOpacity="0.38" />
             
-            {/* Rays towards right perimeter */}
-            <line x1="1160" y1="470" x2="1650" y2="820" />
-            <line x1="1160" y1="470" x2="1650" y2="680" />
-            <line x1="1160" y1="470" x2="1650" y2="550" />
-            <line x1="1160" y1="470" x2="1650" y2="440" />
-            <line x1="1160" y1="470" x2="1650" y2="340" strokeOpacity="0.2" />
+            {/* Central floor rays */}
+            <line x1="1120" y1="470" x2="720" y2="1000" />
+            <line x1="1120" y1="470" x2="920" y2="1000" strokeWidth="1.4" />
+            <line x1="1120" y1="470" x2="1120" y2="1000" strokeWidth="1.5" />
+            <line x1="1120" y1="470" x2="1320" y2="1000" strokeWidth="1.4" />
+            
+            {/* Right floor rays */}
+            <line x1="1120" y1="470" x2="1520" y2="1000" />
+            <line x1="1120" y1="470" x2="1680" y2="940" />
+            <line x1="1120" y1="470" x2="1680" y2="800" />
+            <line x1="1120" y1="470" x2="1680" y2="670" />
+            <line x1="1120" y1="470" x2="1680" y2="550" />
           </g>
 
-          {/* Transverse Perspective Grid Depth Lines (Curved/horizontal rungs) */}
-          <g stroke="#FF7900" strokeOpacity="0.28" strokeWidth="1">
-            {/* Far Horizon lines (dense) */}
-            <path d="M 960 510 Q 1260 520 1620 500" strokeOpacity="0.2" />
-            <path d="M 880 535 Q 1230 550 1620 530" strokeOpacity="0.22" />
-            <path d="M 790 568 Q 1200 585 1620 570" strokeOpacity="0.25" />
-            
-            {/* Mid-distance depth lines */}
-            <path d="M 690 610 Q 1160 635 1620 620" strokeOpacity="0.3" />
-            <path d="M 580 665 Q 1120 700 1620 685" strokeOpacity="0.35" />
-            
-            {/* Near foreground depth lines (spaced wider with subtle perspective arc) */}
-            <path d="M 460 735 Q 1070 780 1620 770" strokeOpacity="0.4" />
-            <path d="M 320 825 Q 1010 885 1620 875" strokeOpacity="0.42" />
-            <path d="M 180 935 Q 940 1010 1620 1000" strokeOpacity="0.45" />
+          {/* Transverse Floor Depth Curves (Exponential perspective rungs) */}
+          <g stroke="#FF7900" strokeWidth="1.2" strokeOpacity="0.4" filter="url(#line-glow)">
+            <path d="M 720 515 Q 1120 528 1650 510" strokeOpacity="0.3" strokeWidth="0.9" />
+            <path d="M 620 545 Q 1120 562 1650 540" strokeOpacity="0.32" strokeWidth="1" />
+            <path d="M 500 585 Q 1120 608 1650 580" strokeOpacity="0.35" strokeWidth="1.1" />
+            <path d="M 360 635 Q 1120 665 1650 635" strokeOpacity="0.38" strokeWidth="1.2" />
+            <path d="M 220 700 Q 1120 740 1650 705" strokeOpacity="0.42" strokeWidth="1.3" />
+            <path d="M 80 780 Q 1120 830 1650 790" strokeOpacity="0.45" strokeWidth="1.4" />
+            <path d="M -60 880 Q 1120 940 1650 895" strokeOpacity="0.48" strokeWidth="1.5" />
+            <path d="M -220 1000 Q 1120 1070 1650 1015" strokeOpacity="0.5" strokeWidth="1.6" />
           </g>
 
-          {/* ================= ANIMATED TRAVELING LIGHT PULSES ================= */}
-          {/* Pulse Ray A: Traveling towards bottom-right */}
+          {/* ================= 2. CURVED CYBER DOME GRID (Behind Globe & Right Side) ================= */}
+          <g stroke="#FF7900" strokeWidth="1.1" strokeOpacity="0.36" filter="url(#line-glow)">
+            {/* Latitude Arches */}
+            <path d="M 860 470 Q 1280 430 1680 440" />
+            <path d="M 910 395 Q 1320 335 1680 355" />
+            <path d="M 980 315 Q 1360 235 1680 255" />
+            <path d="M 1060 230 Q 1400 130 1680 150" strokeOpacity="0.3" />
+            <path d="M 1160 140 Q 1450 30 1680 50" strokeOpacity="0.25" />
+
+            {/* Longitude Vertical Arches */}
+            <path d="M 980 470 Q 1060 300 1180 120" />
+            <path d="M 1120 470 Q 1220 280 1350 80" />
+            <path d="M 1260 470 Q 1380 270 1520 70" />
+            <path d="M 1400 470 Q 1520 270 1640 100" />
+            <path d="M 1520 470 Q 1610 320 1680 180" />
+          </g>
+
+          {/* ================= 3. ANIMATED TRAVELING ENERGY PULSES ================= */}
+          {/* Pulse Ray 1: Downward-right floor ray */}
           <path
-            d="M 1160 470 L 1460 1000"
+            d="M 1120 470 L 1520 1000"
             fill="none"
-            stroke="url(#pulse-grad-1)"
-            strokeWidth="2.5"
+            stroke="url(#pulse-beam-grad)"
+            strokeWidth="3"
             strokeLinecap="round"
-            filter="url(#neon-glow)"
+            filter="url(#super-glow)"
             className="animate-grid-pulse-a"
           />
 
-          {/* Pulse Ray B: Traveling towards bottom-center */}
+          {/* Pulse Ray 2: Center-down floor ray */}
           <path
-            d="M 1160 470 L 1060 1000"
+            d="M 1120 470 L 1120 1000"
             fill="none"
-            stroke="url(#pulse-grad-1)"
-            strokeWidth="2"
+            stroke="url(#pulse-beam-grad)"
+            strokeWidth="2.8"
             strokeLinecap="round"
-            filter="url(#neon-glow)"
+            filter="url(#super-glow)"
             className="animate-grid-pulse-b"
           />
 
-          {/* Pulse Ray C: Traveling towards far-right */}
+          {/* Pulse Ray 3: Downward-left floor ray */}
           <path
-            d="M 1160 470 L 1650 680"
+            d="M 1120 470 L 720 1000"
             fill="none"
-            stroke="url(#pulse-grad-1)"
+            stroke="url(#pulse-beam-grad)"
             strokeWidth="2.5"
             strokeLinecap="round"
-            filter="url(#neon-glow)"
+            filter="url(#super-glow)"
             className="animate-grid-pulse-c"
           />
 
-          {/* Pulse Ray D: Traveling towards right-floor */}
+          {/* Pulse Ray 4: Right perimeter ray */}
           <path
-            d="M 1160 470 L 1650 820"
+            d="M 1120 470 L 1680 800"
             fill="none"
-            stroke="url(#pulse-grad-1)"
-            strokeWidth="2"
+            stroke="url(#pulse-beam-grad)"
+            strokeWidth="3"
             strokeLinecap="round"
-            filter="url(#neon-glow)"
+            filter="url(#super-glow)"
             className="animate-grid-pulse-d"
           />
 
-          {/* Transverse Traveling Pulse along foreground rung */}
+          {/* Transverse Pulse 1: Mid-floor depth curve */}
           <path
-            d="M 460 735 Q 1070 780 1620 770"
+            d="M 80 780 Q 1120 830 1650 790"
             fill="none"
-            stroke="url(#pulse-grad-1)"
-            strokeWidth="2.5"
+            stroke="url(#pulse-beam-grad)"
+            strokeWidth="2.8"
             strokeLinecap="round"
-            filter="url(#neon-glow)"
+            filter="url(#super-glow)"
             className="animate-grid-transverse-pulse"
           />
 
-          {/* ================= ILLUMINATED NODES AT INTERSECTIONS ================= */}
+          {/* Transverse Pulse 2: Foreground depth curve */}
+          <path
+            d="M -60 880 Q 1120 940 1650 895"
+            fill="none"
+            stroke="url(#pulse-beam-grad)"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            filter="url(#super-glow)"
+            className="animate-grid-pulse-d"
+          />
+
+          {/* Cyber Wall Pulse: Arched beam behind globe */}
+          <path
+            d="M 980 315 Q 1360 235 1680 255"
+            fill="none"
+            stroke="url(#pulse-beam-grad)"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            filter="url(#super-glow)"
+            className="animate-grid-pulse-b"
+          />
+
+          {/* ================= 4. PROMINENT ILLUMINATED INTERSECTION NODES ================= */}
           
-          {/* Node 1: Prominent sparkle at (1260, 770) */}
-          <g transform="translate(1260, 770)" className="animate-node-sparkle-1">
-            <circle r="12" fill="#FF7900" opacity="0.25" filter="url(#neon-glow)" />
-            <circle r="4" fill="#FFA040" filter="url(#neon-glow)" />
-            <circle r="1.8" fill="#FFFFFF" />
-            {/* 4-point cross flare */}
-            <path d="M -16 0 L 16 0 M 0 -16 L 0 16" stroke="#FFA040" strokeWidth="1" opacity="0.75" />
-          </g>
-
-          {/* Node 2: Sparkle at (1460, 685) */}
-          <g transform="translate(1460, 685)" className="animate-node-sparkle-2">
-            <circle r="14" fill="#FF7900" opacity="0.3" filter="url(#strong-glow)" />
-            <circle r="4.5" fill="#FFA040" filter="url(#neon-glow)" />
-            <circle r="2" fill="#FFFFFF" />
-            <path d="M -20 0 L 20 0 M 0 -20 L 0 20" stroke="#FFB060" strokeWidth="1.2" opacity="0.85" />
-          </g>
-
-          {/* Node 3: Bright intersection at bottom-right (1460, 875) */}
-          <g transform="translate(1460, 875)" className="animate-node-sparkle-3">
-            <circle r="16" fill="#FF7900" opacity="0.35" filter="url(#strong-glow)" />
-            <circle r="5" fill="#FFA040" filter="url(#neon-glow)" />
+          {/* Node 1: Prominent Star Flare at (1120, 830) */}
+          <g transform="translate(1120, 830)" className="animate-node-sparkle-1">
+            <circle r="20" fill="#FF7900" opacity="0.3" filter="url(#super-glow)" />
+            <circle r="6" fill="#FFA84D" filter="url(#line-glow)" />
             <circle r="2.2" fill="#FFFFFF" />
-            <path d="M -22 0 L 22 0 M 0 -22 L 0 22" stroke="#FFC080" strokeWidth="1.2" opacity="0.9" />
+            {/* 4-point Diamond Cross Flare */}
+            <path d="M -26 0 L 26 0 M 0 -26 L 0 26" stroke="#FFE4B5" strokeWidth="1.5" opacity="0.9" />
+            <path d="M -12 -12 L 12 12 M -12 12 L 12 -12" stroke="#FFA040" strokeWidth="0.8" opacity="0.6" />
           </g>
 
-          {/* Secondary ambient nodes */}
-          <g transform="translate(1060, 750)" className="animate-node-sparkle-2">
-            <circle r="8" fill="#FF7900" opacity="0.2" filter="url(#neon-glow)" />
-            <circle r="3" fill="#FFA040" />
-            <circle r="1.2" fill="#FFFFFF" />
+          {/* Node 2: Bright Flare at (1320, 810) */}
+          <g transform="translate(1320, 810)" className="animate-node-sparkle-2">
+            <circle r="22" fill="#FF7900" opacity="0.35" filter="url(#super-glow)" />
+            <circle r="6.5" fill="#FFA84D" filter="url(#line-glow)" />
+            <circle r="2.4" fill="#FFFFFF" />
+            <path d="M -28 0 L 28 0 M 0 -28 L 0 28" stroke="#FFE4B5" strokeWidth="1.5" opacity="0.95" />
           </g>
 
-          <g transform="translate(1060, 885)" className="animate-node-sparkle-1">
-            <circle r="9" fill="#FF7900" opacity="0.25" filter="url(#neon-glow)" />
-            <circle r="3.5" fill="#FFA040" />
-            <circle r="1.5" fill="#FFFFFF" />
+          {/* Node 3: Bright Flare at (920, 815) */}
+          <g transform="translate(920, 815)" className="animate-node-sparkle-3">
+            <circle r="18" fill="#FF7900" opacity="0.3" filter="url(#super-glow)" />
+            <circle r="5.5" fill="#FFA84D" filter="url(#line-glow)" />
+            <circle r="2" fill="#FFFFFF" />
+            <path d="M -22 0 L 22 0 M 0 -22 L 0 22" stroke="#FFE4B5" strokeWidth="1.4" opacity="0.85" />
           </g>
 
-          <g transform="translate(860, 750)" className="animate-node-sparkle-3">
-            <circle r="7" fill="#FF7900" opacity="0.2" filter="url(#neon-glow)" />
-            <circle r="2.5" fill="#FFA040" />
-            <circle r="1" fill="#FFFFFF" />
+          {/* Node 4: Foreground Node at (1120, 940) */}
+          <g transform="translate(1120, 940)" className="animate-node-sparkle-2">
+            <circle r="24" fill="#FF7900" opacity="0.4" filter="url(#super-glow)" />
+            <circle r="7" fill="#FFA84D" filter="url(#line-glow)" />
+            <circle r="2.5" fill="#FFFFFF" />
+            <path d="M -30 0 L 30 0 M 0 -30 L 0 30" stroke="#FFFFFF" strokeWidth="1.6" opacity="0.95" />
           </g>
 
-          <g transform="translate(1620, 620)" className="animate-node-sparkle-1">
-            <circle r="10" fill="#FF7900" opacity="0.3" filter="url(#neon-glow)" />
-            <circle r="3.5" fill="#FFA040" />
-            <circle r="1.5" fill="#FFFFFF" />
+          {/* Node 5: Foreground Right Node at (1320, 920) */}
+          <g transform="translate(1320, 920)" className="animate-node-sparkle-1">
+            <circle r="20" fill="#FF7900" opacity="0.35" filter="url(#super-glow)" />
+            <circle r="6" fill="#FFA84D" filter="url(#line-glow)" />
+            <circle r="2.2" fill="#FFFFFF" />
+            <path d="M -24 0 L 24 0 M 0 -24 L 0 24" stroke="#FFE4B5" strokeWidth="1.4" opacity="0.9" />
           </g>
 
-          <g transform="translate(1620, 770)" className="animate-node-sparkle-2">
-            <circle r="12" fill="#FF7900" opacity="0.3" filter="url(#neon-glow)" />
-            <circle r="4" fill="#FFA040" />
+          {/* Node 6: Floor Right Edge at (1520, 795) */}
+          <g transform="translate(1520, 795)" className="animate-node-sparkle-3">
+            <circle r="18" fill="#FF7900" opacity="0.3" filter="url(#super-glow)" />
+            <circle r="5" fill="#FFA84D" filter="url(#line-glow)" />
             <circle r="1.8" fill="#FFFFFF" />
+            <path d="M -20 0 L 20 0 M 0 -20 L 0 20" stroke="#FFC080" strokeWidth="1.2" opacity="0.85" />
           </g>
 
-          <g transform="translate(1260, 665)" className="animate-node-sparkle-3">
-            <circle r="7" fill="#FF7900" opacity="0.2" filter="url(#neon-glow)" />
-            <circle r="2.5" fill="#FFA040" />
-            <circle r="1" fill="#FFFFFF" />
+          {/* Node 7: Mid-left floor intersection at (720, 800) */}
+          <g transform="translate(720, 800)" className="animate-node-sparkle-1">
+            <circle r="16" fill="#FF7900" opacity="0.25" filter="url(#line-glow)" />
+            <circle r="4.5" fill="#FFA84D" />
+            <circle r="1.6" fill="#FFFFFF" />
+            <path d="M -16 0 L 16 0 M 0 -16 L 0 16" stroke="#FFA84D" strokeWidth="1" opacity="0.75" />
+          </g>
+
+          {/* Node 8: Behind-globe Upper Cyber Wall at (1360, 235) */}
+          <g transform="translate(1360, 235)" className="animate-node-sparkle-2">
+            <circle r="18" fill="#FF7900" opacity="0.3" filter="url(#super-glow)" />
+            <circle r="5.5" fill="#FFA84D" filter="url(#line-glow)" />
+            <circle r="2" fill="#FFFFFF" />
+            <path d="M -22 0 L 22 0 M 0 -22 L 0 22" stroke="#FFE4B5" strokeWidth="1.4" opacity="0.85" />
+          </g>
+
+          {/* Node 9: Far Right Cyber Wall at (1520, 270) */}
+          <g transform="translate(1520, 270)" className="animate-node-sparkle-3">
+            <circle r="16" fill="#FF7900" opacity="0.3" filter="url(#super-glow)" />
+            <circle r="5" fill="#FFA84D" filter="url(#line-glow)" />
+            <circle r="1.8" fill="#FFFFFF" />
+            <path d="M -18 0 L 18 0 M 0 -18 L 0 18" stroke="#FFA84D" strokeWidth="1.2" opacity="0.8" />
+          </g>
+
+          {/* Node 10: Right Edge Mid-Height at (1680, 550) */}
+          <g transform="translate(1640, 560)" className="animate-node-sparkle-1">
+            <circle r="14" fill="#FF7900" opacity="0.25" filter="url(#line-glow)" />
+            <circle r="4" fill="#FFA84D" />
+            <circle r="1.5" fill="#FFFFFF" />
           </g>
 
         </g>
@@ -241,4 +292,3 @@ export default function PerspectiveGrid() {
     </div>
   );
 }
-
