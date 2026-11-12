@@ -345,3 +345,40 @@
   border-color: rgba(255, 121, 0, 0.35);
   box-shadow: 0 10px 30px -10px rgba(255, 121, 0, 0.12);
 }
+
+/* Asymmetric Web3 Showcase Card Silhouettes */
+.portfolio-card-clip-1 {
+  clip-path: polygon(
+    44px 0%,
+    calc(100% - 18px) 0%,
+    100% 18px,
+    calc(100% - 24px) calc(100% - 14px),
+    calc(100% - 38px) 100%,
+    18px 100%,
+    0% calc(100% - 18px),
+    0% 44px
+  );
+}
+
+.portfolio-card-clip-2,
+.portfolio-card-clip-3 {
+  clip-path: polygon(
+    22px 0%,
+    calc(100% - 18px) 0%,
+    100% 18px,
+    calc(100% - 24px) calc(100% - 14px),
+    calc(100% - 38px) 100%,
+    18px 100%,
+    0% calc(100% - 18px),
+    0% 22px
+  );
+}
+
+@media (max-width: 639px) {
+  .portfolio-card-clip-1,
+  .portfolio-card-clip-2,
+  .portfolio-card-clip-3 {
+    clip-path: none;
+    border-radius: 1.25rem;
+  }
+}
