@@ -271,19 +271,18 @@ export default function Portfolio() {
                       className={`relative bg-[#09090D] backdrop-blur-2xl p-4 sm:p-5 lg:py-4 lg:px-6 overflow-hidden min-h-[160px] sm:min-h-[165px] lg:min-h-[170px] flex flex-col justify-between ${study.clipClass}`}
                     >
                       {/* 3D Artwork Illustration positioned on the Right */}
-                      <div className="absolute right-0 top-0 bottom-0 w-[42%] sm:w-[40%] pointer-events-none overflow-hidden">
+                      <div className="absolute right-2 sm:right-4 top-2 bottom-2 w-[40%] sm:w-[38%] pointer-events-none flex items-center justify-end">
+                        {/* Ambient backing glow */}
+                        <div className="absolute w-32 h-32 rounded-full bg-[#9333EA]/15 blur-2xl pointer-events-none" />
                         <div className="relative w-full h-full">
                           <Image
                             src={study.image}
                             alt={study.name}
                             fill
-                            sizes="(max-width: 768px) 45vw, 32vw"
-                            className="object-contain object-right-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                            sizes="(max-width: 768px) 45vw, 30vw"
+                            className="object-contain object-right-center group-hover:scale-108 transition-transform duration-500 ease-out drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]"
                             priority={index === 0}
                           />
-                          {/* Soft Feather Gradient Mask from Left Edge */}
-                          <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#09090D] via-[#09090D]/80 to-transparent z-10" />
-                          <div className="absolute inset-y-0 right-0 w-5 bg-gradient-to-l from-[#09090D]/30 to-transparent z-10" />
                         </div>
                       </div>
 
