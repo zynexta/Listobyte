@@ -86,12 +86,12 @@ export default function Hero() {
 
           </div>
 
-          {/* ================= RIGHT COLUMN: 3D WEB3 VISUAL (Enlarged) ================= */}
+          {/* ================= RIGHT COLUMN: 3D WEB3 VISUAL ================= */}
           <div className="lg:col-span-6 xl:col-span-6 flex items-center justify-center lg:justify-end mt-8 lg:mt-0">
-            <div className="relative w-full max-w-[680px] xl:max-w-[780px] 2xl:max-w-[860px] aspect-[1024/682] lg:scale-105 xl:scale-110 lg:origin-right">
+            <div className="relative w-full max-w-[760px] xl:max-w-[880px] 2xl:max-w-[960px] aspect-[1024/576] lg:scale-105 xl:scale-110 lg:origin-right">
               <Image
                 src="/images/listobyte-3d-visual.png"
-                alt="Futuristic orange Web3 globe with Listobyte emblem, floating technology panels and illuminated glass platform."
+                alt="Futuristic orange Web3 globe with Listobyte emblem, Bitcoin and Ethereum cryptocurrency coins, floating technology panels, digital wallet, and illuminated glass platform."
                 fill
                 priority
                 quality={100}
