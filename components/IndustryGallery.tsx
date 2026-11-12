@@ -51,57 +51,58 @@ export default function IndustryGallery() {
   ];
 
   return (
-    <section id="presence" className="relative py-20 sm:py-24 lg:py-32 bg-[#000000] overflow-hidden select-none">
+    <section id="presence" className="relative py-14 sm:py-16 lg:py-20 bg-[#000000] overflow-hidden select-none">
       
       {/* ================= 1. SECTION HEADER ================= */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-20 mb-14 sm:mb-16 lg:mb-20">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-20 mb-8 sm:mb-10 lg:mb-12">
         
         {/* Badge: GLOBAL FOOTPRINT with Globe icon */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#FF8500]/70 bg-[#FF8500]/5 text-[#FF8500] text-xs font-semibold tracking-wider uppercase mb-5 shadow-[0_0_18px_rgba(255,133,0,0.25)]">
-          <Globe className="w-3.5 h-3.5 text-[#FF8500]" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#FF8500]/70 bg-[#FF8500]/5 text-[#FF8500] text-[11px] font-semibold tracking-wider uppercase mb-3 shadow-[0_0_14px_rgba(255,133,0,0.2)]">
+          <Globe className="w-3 h-3 text-[#FF8500]" />
           <span>GLOBAL FOOTPRINT</span>
         </div>
 
         {/* Heading: Our Industry Presence */}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold tracking-tight text-white mb-3">
-          Our Industry <span className="text-[#FF8500] drop-shadow-[0_0_35px_rgba(255,133,0,0.45)]">Presence</span>
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-extrabold tracking-tight text-white mb-2">
+          Our Industry <span className="text-[#FF8500] drop-shadow-[0_0_30px_rgba(255,133,0,0.45)]">Presence</span>
         </h2>
 
         {/* Subtitle */}
-        <p className="text-sm sm:text-base md:text-lg text-[#9E9E9E] max-w-2xl mx-auto font-normal">
+        <p className="text-xs sm:text-sm md:text-base text-[#9E9E9E] max-w-xl mx-auto font-normal">
           Connecting with the people building the future of Web3.
         </p>
 
         {/* Small orange horizontal accent line below subtitle */}
-        <div className="w-12 h-[3px] bg-[#FF8500] rounded-full mx-auto mt-4 shadow-[0_0_12px_rgba(255,133,0,0.6)]" />
+        <div className="w-10 h-[2.5px] bg-[#FF8500] rounded-full mx-auto mt-3 shadow-[0_0_10px_rgba(255,133,0,0.6)]" />
       </div>
 
-      {/* ================= 2. 3D CARD CAROUSEL LAYOUT ================= */}
-      <div className="relative max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
+      {/* ================= 2. 3D CARD CAROUSEL (Scaled & Perfectly Aligned) ================= */}
+      <div className="relative max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* --- DESKTOP 3D PERSPECTIVE CAROUSEL --- */}
+        {/* --- DESKTOP & TABLET 3D PERSPECTIVE CAROUSEL --- */}
         <div 
-          className="hidden md:flex items-center justify-center pt-6 pb-12 [perspective:1400px] [transform-style:preserve-3d]"
+          className="hidden md:flex items-end justify-center pt-4 pb-8"
           onMouseLeave={() => setHoveredCard(null)}
         >
-          <div className="flex items-center justify-center gap-4 lg:gap-5 xl:gap-6 scale-90 lg:scale-95 xl:scale-100 transition-transform duration-500 [transform-style:preserve-3d]">
+          <div className="flex items-end justify-center gap-3 lg:gap-4 xl:gap-5 transition-transform duration-500">
             
-            {/* CARD 1: Dubai Summit (Largest & Most Prominent Hero Card on Far Left) */}
+            {/* CARD 1: Dubai Summit (Largest Hero on Far Left, Thick 3D Orange Edge) */}
             <div
               onMouseEnter={() => setHoveredCard(1)}
               onClick={() => setActiveImage(cards[0])}
               style={{
                 transform: hoveredCard === 1
-                  ? "perspective(1400px) rotateY(0deg) rotateX(0deg) translateZ(45px) scale(1.03)"
-                  : "perspective(1400px) rotateY(-16deg) rotateX(3deg) translateZ(0px)",
+                  ? "perspective(800px) rotateY(0deg) rotateX(0deg) translateZ(40px) scale(1.04)"
+                  : "perspective(800px) rotateY(-22deg) rotateX(4deg) translateZ(0px)",
+                transformOrigin: "center right",
                 transition: "transform 600ms cubic-bezier(0.25, 1, 0.5, 1), box-shadow 600ms, filter 600ms, opacity 600ms",
               }}
-              className={`relative w-[440px] lg:w-[480px] xl:w-[510px] h-[340px] lg:h-[370px] xl:h-[390px] rounded-[26px] overflow-hidden cursor-pointer group shrink-0 bg-[#0A0A0A] ${
+              className={`relative w-[330px] lg:w-[370px] xl:w-[400px] h-[235px] lg:h-[260px] xl:h-[280px] rounded-[22px] overflow-hidden cursor-pointer group shrink-0 bg-[#0A0A0A] ${
                 hoveredCard === 1
-                  ? "z-40 border-[2.5px] border-[#FF8500] shadow-[0_0_50px_rgba(255,133,0,0.85),0_0_90px_rgba(255,133,0,0.4),inset_0_0_20px_rgba(255,133,0,0.2)]"
+                  ? "z-40 border-[2.5px] border-[#FF8500] shadow-[0_0_45px_rgba(255,133,0,0.85),0_0_80px_rgba(255,133,0,0.4),inset_0_0_15px_rgba(255,133,0,0.2)]"
                   : hoveredCard !== null
-                  ? "z-10 opacity-60 brightness-75 border-2 border-[#FF8500]/60 shadow-[0_0_20px_rgba(255,133,0,0.2)]"
-                  : "z-20 border-[2.5px] border-[#FF8500] shadow-[0_0_35px_rgba(255,133,0,0.65),0_0_75px_rgba(255,133,0,0.25),inset_0_0_20px_rgba(255,133,0,0.18)]"
+                  ? "z-10 opacity-60 brightness-75 border-2 border-[#FF8500]/50 shadow-none"
+                  : "z-20 border-[2.5px] border-l-[3.5px] border-[#FF8500] shadow-[0_0_30px_rgba(255,133,0,0.65),0_0_60px_rgba(255,133,0,0.25),inset_2px_0_12px_rgba(255,133,0,0.3)]"
               }`}
             >
               <Image
@@ -109,183 +110,182 @@ export default function IndustryGallery() {
                 alt={cards[0].title}
                 fill
                 priority
-                sizes="550px"
+                sizes="420px"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              {/* Dark overlays */}
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
 
-              {/* Card Content */}
-              <div className="absolute inset-x-0 bottom-0 p-6 flex flex-col justify-end z-20">
-                {/* Badges */}
-                <div className="flex flex-wrap items-center gap-2 mb-3">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/80 border border-[#FF8500]/70 text-xs font-medium text-[#FF8500] backdrop-blur-md shadow-[0_0_12px_rgba(255,133,0,0.3)]">
-                    <MapPin className="w-3.5 h-3.5 text-[#FF8500]" />
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex flex-col justify-end z-20">
+                <div className="flex flex-wrap items-center gap-1.5 mb-2">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-black/80 border border-[#FF8500]/70 text-[10px] font-medium text-[#FF8500] backdrop-blur-md shadow-[0_0_10px_rgba(255,133,0,0.25)]">
+                    <MapPin className="w-3 h-3 text-[#FF8500]" />
                     {cards[0].location}
                   </span>
-                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#1C1C1C]/90 border border-white/10 text-xs text-gray-300 backdrop-blur-md">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#1C1C1C]/90 border border-white/10 text-[10px] text-gray-300 backdrop-blur-md">
                     {cards[0].event}
                   </span>
                 </div>
 
-                {/* Title & Arrow */}
-                <div className="flex items-end justify-between gap-3">
-                  <h3 className="text-lg lg:text-[21px] xl:text-[23px] font-extrabold text-white leading-tight max-w-[380px]">
+                <div className="flex items-end justify-between gap-2">
+                  <h3 className="text-sm lg:text-[16px] xl:text-[17px] font-extrabold text-white leading-tight max-w-[280px] lg:max-w-[310px]">
                     {cards[0].title}
                   </h3>
-                  <div className="w-9 h-9 rounded-lg border border-[#FF8500] bg-black/70 group-hover:bg-[#FF8500] text-[#FF8500] group-hover:text-black flex items-center justify-center shrink-0 transition-all duration-300 shadow-[0_0_12px_rgba(255,133,0,0.35)]">
-                    <ArrowUpRight className="w-5 h-5 stroke-[2.5]" />
+                  <div className="w-7 h-7 lg:w-8 lg:h-8 rounded-lg border border-[#FF8500] bg-black/70 group-hover:bg-[#FF8500] text-[#FF8500] group-hover:text-black flex items-center justify-center shrink-0 transition-all duration-300 shadow-[0_0_10px_rgba(255,133,0,0.3)]">
+                    <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* CARD 2: Developers & AI Engineers (Second, Slightly Smaller) */}
+            {/* CARD 2: Developers & AI (Second, Medium-Large, Tilted in Same 3D Direction) */}
             <div
               onMouseEnter={() => setHoveredCard(2)}
               onClick={() => setActiveImage(cards[1])}
               style={{
                 transform: hoveredCard === 2
-                  ? "perspective(1400px) rotateY(0deg) rotateX(0deg) translateZ(45px) scale(1.03)"
-                  : "perspective(1400px) rotateY(-16deg) rotateX(3deg) translateZ(0px)",
+                  ? "perspective(800px) rotateY(0deg) rotateX(0deg) translateZ(40px) scale(1.04)"
+                  : "perspective(800px) rotateY(-22deg) rotateX(4deg) translateZ(0px) translateY(-4px)",
+                transformOrigin: "center right",
                 transition: "transform 600ms cubic-bezier(0.25, 1, 0.5, 1), box-shadow 600ms, filter 600ms, opacity 600ms",
               }}
-              className={`relative w-[280px] lg:w-[305px] xl:w-[325px] h-[330px] lg:h-[355px] xl:h-[375px] rounded-[24px] overflow-hidden cursor-pointer group shrink-0 bg-[#0A0A0A] ${
+              className={`relative w-[210px] lg:w-[235px] xl:w-[255px] h-[225px] lg:h-[245px] xl:h-[265px] rounded-[20px] overflow-hidden cursor-pointer group shrink-0 bg-[#0A0A0A] ${
                 hoveredCard === 2
-                  ? "z-40 border-[2px] border-[#FF8500] shadow-[0_0_45px_rgba(255,133,0,0.85),0_0_80px_rgba(255,133,0,0.35)]"
+                  ? "z-40 border-[2px] border-[#FF8500] shadow-[0_0_40px_rgba(255,133,0,0.85),0_0_70px_rgba(255,133,0,0.3)]"
                   : hoveredCard !== null
                   ? "z-10 opacity-60 brightness-75 border border-[#FF8500]/40 shadow-none"
-                  : "z-20 border border-[#FF8500]/80 shadow-[0_0_20px_rgba(255,133,0,0.3)]"
+                  : "z-20 border border-[#FF8500]/80 shadow-[0_0_18px_rgba(255,133,0,0.28)]"
               }`}
             >
               <Image
                 src={cards[1].src}
                 alt={cards[1].title}
                 fill
-                sizes="350px"
+                sizes="270px"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
 
-              <div className="absolute inset-x-0 bottom-0 p-5 flex flex-col justify-end z-20">
-                <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/75 border border-[#FF8500]/60 text-[11px] font-medium text-[#FF8500] backdrop-blur-md">
-                    <MapPin className="w-3 h-3 text-[#FF8500]" />
+              <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 flex flex-col justify-end z-20">
+                <div className="flex flex-wrap items-center gap-1 mb-1.5">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 border border-[#FF8500]/60 text-[9px] font-medium text-[#FF8500] backdrop-blur-md">
+                    <MapPin className="w-2.5 h-2.5 text-[#FF8500]" />
                     {cards[1].location}
                   </span>
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#1C1C1C]/90 border border-white/10 text-[11px] text-gray-300 backdrop-blur-md">
+                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-[#1C1C1C]/90 border border-white/10 text-[9px] text-gray-300 backdrop-blur-md">
                     {cards[1].event}
                   </span>
                 </div>
 
-                <div className="flex items-end justify-between gap-2">
-                  <h3 className="text-[15px] lg:text-base font-bold text-white leading-snug">
+                <div className="flex items-end justify-between gap-1.5">
+                  <h3 className="text-xs lg:text-[13px] font-bold text-white leading-snug line-clamp-2">
                     {cards[1].title}
                   </h3>
-                  <div className="w-8 h-8 rounded-lg border border-[#FF8500] bg-black/60 group-hover:bg-[#FF8500] text-[#FF8500] group-hover:text-black flex items-center justify-center shrink-0 transition-all duration-300 shadow-[0_0_10px_rgba(255,133,0,0.25)]">
-                    <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                  <div className="w-6 h-6 lg:w-7 lg:h-7 rounded-md border border-[#FF8500] bg-black/60 group-hover:bg-[#FF8500] text-[#FF8500] group-hover:text-black flex items-center justify-center shrink-0 transition-all duration-300 shadow-[0_0_8px_rgba(255,133,0,0.2)]">
+                    <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* CARD 3: Blockchain Leadership (Third, Gradually Smaller) */}
+            {/* CARD 3: Blockchain Leadership (Third, Gradually Smaller, Same 3D Tilt) */}
             <div
               onMouseEnter={() => setHoveredCard(3)}
               onClick={() => setActiveImage(cards[2])}
               style={{
                 transform: hoveredCard === 3
-                  ? "perspective(1400px) rotateY(0deg) rotateX(0deg) translateZ(45px) scale(1.03)"
-                  : "perspective(1400px) rotateY(-16deg) rotateX(3deg) translateZ(0px)",
+                  ? "perspective(800px) rotateY(0deg) rotateX(0deg) translateZ(40px) scale(1.04)"
+                  : "perspective(800px) rotateY(-22deg) rotateX(4deg) translateZ(0px) translateY(-8px)",
+                transformOrigin: "center right",
                 transition: "transform 600ms cubic-bezier(0.25, 1, 0.5, 1), box-shadow 600ms, filter 600ms, opacity 600ms",
               }}
-              className={`relative w-[260px] lg:w-[280px] xl:w-[300px] h-[320px] lg:h-[345px] xl:h-[360px] rounded-[24px] overflow-hidden cursor-pointer group shrink-0 bg-[#0A0A0A] ${
+              className={`relative w-[195px] lg:w-[220px] xl:w-[235px] h-[215px] lg:h-[235px] xl:h-[250px] rounded-[20px] overflow-hidden cursor-pointer group shrink-0 bg-[#0A0A0A] ${
                 hoveredCard === 3
-                  ? "z-40 border-[2px] border-[#FF8500] shadow-[0_0_45px_rgba(255,133,0,0.85),0_0_80px_rgba(255,133,0,0.35)]"
+                  ? "z-40 border-[2px] border-[#FF8500] shadow-[0_0_40px_rgba(255,133,0,0.85),0_0_70px_rgba(255,133,0,0.3)]"
                   : hoveredCard !== null
                   ? "z-10 opacity-60 brightness-75 border border-[#FF8500]/40 shadow-none"
-                  : "z-20 border border-[#FF8500]/75 shadow-[0_0_18px_rgba(255,133,0,0.28)]"
+                  : "z-20 border border-[#FF8500]/75 shadow-[0_0_16px_rgba(255,133,0,0.25)]"
               }`}
             >
               <Image
                 src={cards[2].src}
                 alt={cards[2].title}
                 fill
-                sizes="320px"
+                sizes="250px"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
 
-              <div className="absolute inset-x-0 bottom-0 p-5 flex flex-col justify-end z-20">
-                <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/75 border border-[#FF8500]/60 text-[11px] font-medium text-[#FF8500] backdrop-blur-md">
-                    <MapPin className="w-3 h-3 text-[#FF8500]" />
+              <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 flex flex-col justify-end z-20">
+                <div className="flex flex-wrap items-center gap-1 mb-1.5">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 border border-[#FF8500]/60 text-[9px] font-medium text-[#FF8500] backdrop-blur-md">
+                    <MapPin className="w-2.5 h-2.5 text-[#FF8500]" />
                     {cards[2].location}
                   </span>
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#1C1C1C]/90 border border-white/10 text-[11px] text-gray-300 backdrop-blur-md">
+                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-[#1C1C1C]/90 border border-white/10 text-[9px] text-gray-300 backdrop-blur-md">
                     {cards[2].event}
                   </span>
                 </div>
 
-                <div className="flex items-end justify-between gap-2">
-                  <h3 className="text-[15px] lg:text-base font-bold text-white leading-snug">
+                <div className="flex items-end justify-between gap-1.5">
+                  <h3 className="text-xs lg:text-[13px] font-bold text-white leading-snug line-clamp-2">
                     {cards[2].title}
                   </h3>
-                  <div className="w-8 h-8 rounded-lg border border-[#FF8500] bg-black/60 group-hover:bg-[#FF8500] text-[#FF8500] group-hover:text-black flex items-center justify-center shrink-0 transition-all duration-300 shadow-[0_0_10px_rgba(255,133,0,0.25)]">
-                    <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                  <div className="w-6 h-6 lg:w-7 lg:h-7 rounded-md border border-[#FF8500] bg-black/60 group-hover:bg-[#FF8500] text-[#FF8500] group-hover:text-black flex items-center justify-center shrink-0 transition-all duration-300 shadow-[0_0_8px_rgba(255,133,0,0.2)]">
+                    <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* CARD 4: Decentralized Builders (Fourth / Far Right, Smallest) */}
+            {/* CARD 4: Decentralized Builders (Fourth / Far Right, Smallest, Same 3D Tilt) */}
             <div
               onMouseEnter={() => setHoveredCard(4)}
               onClick={() => setActiveImage(cards[3])}
               style={{
                 transform: hoveredCard === 4
-                  ? "perspective(1400px) rotateY(0deg) rotateX(0deg) translateZ(45px) scale(1.03)"
-                  : "perspective(1400px) rotateY(-16deg) rotateX(3deg) translateZ(0px)",
+                  ? "perspective(800px) rotateY(0deg) rotateX(0deg) translateZ(40px) scale(1.04)"
+                  : "perspective(800px) rotateY(-22deg) rotateX(4deg) translateZ(0px) translateY(-12px)",
+                transformOrigin: "center right",
                 transition: "transform 600ms cubic-bezier(0.25, 1, 0.5, 1), box-shadow 600ms, filter 600ms, opacity 600ms",
               }}
-              className={`relative w-[240px] lg:w-[260px] xl:w-[280px] h-[310px] lg:h-[335px] xl:h-[350px] rounded-[24px] overflow-hidden cursor-pointer group shrink-0 bg-[#0A0A0A] ${
+              className={`relative w-[180px] lg:w-[200px] xl:w-[215px] h-[205px] lg:h-[225px] xl:h-[238px] rounded-[20px] overflow-hidden cursor-pointer group shrink-0 bg-[#0A0A0A] ${
                 hoveredCard === 4
-                  ? "z-40 border-[2px] border-[#FF8500] shadow-[0_0_45px_rgba(255,133,0,0.85),0_0_80px_rgba(255,133,0,0.35)]"
+                  ? "z-40 border-[2px] border-[#FF8500] shadow-[0_0_40px_rgba(255,133,0,0.85),0_0_70px_rgba(255,133,0,0.3)]"
                   : hoveredCard !== null
                   ? "z-10 opacity-60 brightness-75 border border-[#FF8500]/40 shadow-none"
-                  : "z-20 border border-[#FF8500]/70 shadow-[0_0_16px_rgba(255,133,0,0.25)]"
+                  : "z-20 border border-[#FF8500]/70 shadow-[0_0_14px_rgba(255,133,0,0.22)]"
               }`}
             >
               <Image
                 src={cards[3].src}
                 alt={cards[3].title}
                 fill
-                sizes="300px"
+                sizes="230px"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
 
-              <div className="absolute inset-x-0 bottom-0 p-5 flex flex-col justify-end z-20">
-                <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/75 border border-[#FF8500]/60 text-[11px] font-medium text-[#FF8500] backdrop-blur-md">
-                    <MapPin className="w-3 h-3 text-[#FF8500]" />
+              <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 flex flex-col justify-end z-20">
+                <div className="flex flex-wrap items-center gap-1 mb-1.5">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 border border-[#FF8500]/60 text-[9px] font-medium text-[#FF8500] backdrop-blur-md">
+                    <MapPin className="w-2.5 h-2.5 text-[#FF8500]" />
                     {cards[3].location}
                   </span>
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#1C1C1C]/90 border border-white/10 text-[11px] text-gray-300 backdrop-blur-md">
+                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-[#1C1C1C]/90 border border-white/10 text-[9px] text-gray-300 backdrop-blur-md">
                     {cards[3].event}
                   </span>
                 </div>
 
-                <div className="flex items-end justify-between gap-2">
-                  <h3 className="text-[15px] lg:text-base font-bold text-white leading-snug">
+                <div className="flex items-end justify-between gap-1.5">
+                  <h3 className="text-xs lg:text-[13px] font-bold text-white leading-snug line-clamp-2">
                     {cards[3].title}
                   </h3>
-                  <div className="w-8 h-8 rounded-lg border border-[#FF8500] bg-black/60 group-hover:bg-[#FF8500] text-[#FF8500] group-hover:text-black flex items-center justify-center shrink-0 transition-all duration-300 shadow-[0_0_10px_rgba(255,133,0,0.25)]">
-                    <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                  <div className="w-6 h-6 lg:w-7 lg:h-7 rounded-md border border-[#FF8500] bg-black/60 group-hover:bg-[#FF8500] text-[#FF8500] group-hover:text-black flex items-center justify-center shrink-0 transition-all duration-300 shadow-[0_0_8px_rgba(255,133,0,0.2)]">
+                    <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
                   </div>
                 </div>
               </div>
@@ -295,41 +295,41 @@ export default function IndustryGallery() {
         </div>
 
         {/* --- MOBILE VIEW (< 768px): Smooth Responsive Swipeable Carousel --- */}
-        <div className="md:hidden flex overflow-x-auto snap-x snap-mandatory gap-4 px-4 pb-8 pt-4 scrollbar-none">
+        <div className="md:hidden flex overflow-x-auto snap-x snap-mandatory gap-3.5 px-4 pb-6 pt-2 scrollbar-none">
           {cards.map((card) => (
             <div
               key={card.id}
               onClick={() => setActiveImage(card)}
               className={`snap-center shrink-0 rounded-2xl overflow-hidden relative cursor-pointer bg-[#0A0A0A] ${
                 card.isHero
-                  ? "w-[85vw] max-w-[340px] h-[360px] border-2 border-[#FF8500] shadow-[0_0_25px_rgba(255,133,0,0.45)]"
-                  : "w-[75vw] max-w-[280px] h-[340px] border border-[#FF8500]/60 shadow-[0_0_15px_rgba(255,133,0,0.25)]"
+                  ? "w-[82vw] max-w-[320px] h-[260px] border-2 border-[#FF8500] shadow-[0_0_22px_rgba(255,133,0,0.4)]"
+                  : "w-[72vw] max-w-[260px] h-[245px] border border-[#FF8500]/60 shadow-[0_0_14px_rgba(255,133,0,0.2)]"
               }`}
             >
               <Image
                 src={card.src}
                 alt={card.title}
                 fill
-                sizes="340px"
+                sizes="320px"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4 flex flex-col justify-end">
-                <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-black/80 border border-[#FF8500]/60 text-[10px] font-medium text-[#FF8500]">
+                <div className="flex flex-wrap items-center gap-1 mb-1.5">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/80 border border-[#FF8500]/60 text-[9px] font-medium text-[#FF8500]">
                     <MapPin className="w-2.5 h-2.5" />
                     {card.location}
                   </span>
-                  <span className="text-[10px] text-gray-300 bg-[#1C1C1C]/90 px-2 py-0.5 rounded-full border border-white/10">
+                  <span className="text-[9px] text-gray-300 bg-[#1C1C1C]/90 px-2 py-0.5 rounded-full border border-white/10">
                     {card.event}
                   </span>
                 </div>
-                <div className="flex items-end justify-between gap-2">
-                  <h3 className="text-sm font-bold text-white leading-snug">
+                <div className="flex items-end justify-between gap-1.5">
+                  <h3 className="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-2">
                     {card.title}
                   </h3>
-                  <div className="w-7 h-7 rounded-md border border-[#FF8500] bg-black/60 text-[#FF8500] flex items-center justify-center shrink-0">
-                    <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                  <div className="w-6 h-6 rounded-md border border-[#FF8500] bg-black/60 text-[#FF8500] flex items-center justify-center shrink-0">
+                    <ArrowUpRight className="w-3 h-3 stroke-[2.5]" />
                   </div>
                 </div>
               </div>
@@ -338,15 +338,15 @@ export default function IndustryGallery() {
         </div>
 
         {/* ================= 3. GLOSS-FLOOR ORANGE AMBIENT REFLECTION ================= */}
-        <div className="relative w-full flex items-center justify-start pointer-events-none -mt-4 sm:-mt-6">
+        <div className="relative w-full flex items-center justify-start pointer-events-none -mt-2 sm:-mt-4">
           {/* Intense concentrated reflection pool under Card 1 (Dubai Hero Card) on left */}
-          <div className="w-[500px] lg:w-[600px] h-[60px] lg:h-[80px] bg-[#FF8500]/30 blur-2xl rounded-full translate-x-4 lg:translate-x-12" />
+          <div className="w-[380px] lg:w-[460px] h-[45px] lg:h-[60px] bg-[#FF8500]/28 blur-2xl rounded-full translate-x-4 lg:translate-x-8" />
           {/* Subtle softer ambient reflection across remaining floor */}
-          <div className="w-[700px] lg:w-[850px] h-[50px] lg:h-[65px] bg-gradient-to-r from-[#FF8500]/18 via-[#FF8500]/10 to-transparent blur-3xl rounded-full -ml-24" />
+          <div className="w-[600px] lg:w-[720px] h-[35px] lg:h-[50px] bg-gradient-to-r from-[#FF8500]/15 via-[#FF8500]/8 to-transparent blur-3xl rounded-full -ml-16" />
         </div>
 
         {/* ================= 4. BOTTOM NAVIGATION: 3 CAROUSEL PAGINATION DOTS ================= */}
-        <div className="flex items-center justify-center gap-2.5 mt-8 sm:mt-10 relative z-20">
+        <div className="flex items-center justify-center gap-2 mt-6 sm:mt-8 relative z-20">
           <button
             onClick={() => setActiveDot(0)}
             aria-label="Slide 1"
