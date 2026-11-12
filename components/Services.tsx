@@ -20,7 +20,7 @@ export default function Services() {
       description:
         "Build visibility, attract the right audience and grow your blockchain project through strategic marketing, social media, KOL campaigns, community management and growth strategies.",
       icon: Megaphone,
-      bgImage: "/images/services/service-crypto-marketing.webp",
+      bgImage: "/images/services/marketing-bg.webp",
       tags: ["KOL Outreach", "Community Scaling", "Social Strategy", "Growth Loops"],
     },
     {
@@ -29,7 +29,7 @@ export default function Services() {
       description:
         "Navigate the exchange listing process with strategic guidance, exchange introductions, documentation preparation and listing coordination.",
       icon: ArrowLeftRight,
-      bgImage: "/images/services/service-cex-dex-listing.webp",
+      bgImage: "/images/services/listing-bg.webp",
       tags: ["Tier 1/2 Introductions", "Listing Docs", "DEX Launchpads", "Advisory"],
     },
     {
@@ -38,7 +38,7 @@ export default function Services() {
       description:
         "Build blockchain-powered solutions, token contracts, decentralized applications and Web3 platforms with suitable development architecture.",
       icon: Code2,
-      bgImage: "/images/services/service-blockchain-dev.webp",
+      bgImage: "/images/services/development-bg.webp",
       tags: ["Solidity / EVM", "Smart Contract Audits", "Custom dApps", "Security Architecture"],
     },
     {
@@ -47,7 +47,7 @@ export default function Services() {
       description:
         "Explore liquidity strategies, market structure planning and market-making support for eligible digital asset projects.",
       icon: Coins,
-      bgImage: "/images/services/service-market-making.webp",
+      bgImage: "/images/services/liquidity-bg.webp",
       tags: ["Orderbook Depth", "Liquidity Architecture", "Spread Optimization", "Partner Matching"],
     },
     {
@@ -56,7 +56,7 @@ export default function Services() {
       description:
         "From token architecture and tokenomics planning to deployment strategy, support your project's technical and business foundations.",
       icon: Layers3,
-      bgImage: "/images/services/service-token-dev.webp",
+      bgImage: "/images/services/token-bg.webp",
       tags: ["Tokenomics Modeling", "Vesting Contracts", "Utility Design", "Deployment Plans"],
     },
     {
@@ -65,7 +65,7 @@ export default function Services() {
       description:
         "Establish a strong project identity through brand strategy, pitch decks, public relations, press releases and communications.",
       icon: Rocket,
-      bgImage: "/images/services/service-web3-branding.webp",
+      bgImage: "/images/services/branding-bg.webp",
       tags: ["Crypto Media PR", "Pitch Decks", "Visual Identity", "Executive Comms"],
     },
   ];
