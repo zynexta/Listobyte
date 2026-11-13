@@ -7,7 +7,6 @@ import {
   Home,
   User,
   Layers,
-  ChevronDown, 
   LayoutGrid,
   FileText,
   Boxes,
@@ -19,7 +18,6 @@ import {
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [activeTooltip, setActiveTooltip] = useState<"services" | "contact" | null>(null);
@@ -141,76 +139,19 @@ export default function Navbar() {
               <span>About Us</span>
             </a>
 
-            {/* Card 3: Services with Dropdown Indicator */}
-            <div 
-              className="relative group"
-              onMouseEnter={() => setServicesOpen(true)}
-              onMouseLeave={() => setServicesOpen(false)}
+            {/* Card 3: Services */}
+            <a
+              href="/#services"
+              onClick={() => setActiveSection("services")}
+              className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 group ${
+                activeSection === "services"
+                  ? "bg-[#FF7900]/12 text-[#FF7900] border border-[#FF7900]/80 shadow-[0_0_15px_rgba(255,121,0,0.22)]"
+                  : "bg-[#141414]/70 text-white hover:text-white border border-white/5 hover:border-white/20 hover:border-[#FF7900]/40 hover:bg-[#1C1C1C] hover:-translate-y-0.5"
+              }`}
             >
-              <a
-                href="/#services"
-                onClick={() => setActiveSection("services")}
-                className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 cursor-pointer ${
-                  activeSection === "services"
-                    ? "bg-[#FF7900]/12 text-[#FF7900] border border-[#FF7900]/80 shadow-[0_0_15px_rgba(255,121,0,0.22)]"
-                    : "bg-[#141414]/70 text-white hover:text-white border border-white/5 hover:border-white/20 hover:border-[#FF7900]/40 hover:bg-[#1C1C1C] hover:-translate-y-0.5"
-                }`}
-              >
-                <Layers className="w-3.5 h-3.5 text-gray-400 group-hover:text-white transition-colors" />
-                <span>Services</span>
-                <ChevronDown className={`w-3 h-3 text-gray-400 group-hover:text-[#FF7900] transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`} />
-              </a>
-
-              {/* Glass Dropdown Menu */}
-              <div 
-                className={`absolute top-full left-0 mt-2 w-64 p-2 bg-[#0C0C0C]/95 border border-white/10 rounded-xl shadow-2xl backdrop-blur-2xl transition-all duration-200 ${
-                  servicesOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-2 pointer-events-none"
-                }`}
-              >
-                <Link
-                  href="/services/crypto-web3-marketing"
-                  onClick={() => setServicesOpen(false)}
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
-                >
-                  Crypto & Web3 Marketing
-                </Link>
-                <Link
-                  href="/services/cex-dex-listing-support"
-                  onClick={() => setServicesOpen(false)}
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
-                >
-                  CEX & DEX Listing Support
-                </Link>
-                <Link
-                  href="/services/blockchain-smart-contract-development"
-                  onClick={() => setServicesOpen(false)}
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
-                >
-                  Blockchain & Smart Contracts
-                </Link>
-                <Link
-                  href="/services/market-making-liquidity-solutions"
-                  onClick={() => setServicesOpen(false)}
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
-                >
-                  Market Making & Liquidity
-                </Link>
-                <Link
-                  href="/services/token-development-consulting"
-                  onClick={() => setServicesOpen(false)}
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
-                >
-                  Token Development & Consulting
-                </Link>
-                <Link
-                  href="/services/web3-branding-pr"
-                  onClick={() => setServicesOpen(false)}
-                  className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
-                >
-                  Web3 Branding & PR
-                </Link>
-              </div>
-            </div>
+              <Layers className="w-3.5 h-3.5 text-gray-400 group-hover:text-white transition-colors" />
+              <span>Services</span>
+            </a>
 
             {/* Card 4: Portfolio */}
             <a
