@@ -22,6 +22,33 @@ export default function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [activeTooltip, setActiveTooltip] = useState<"services" | "contact" | null>(null);
+
+  // Close mobile tooltips on outside touch or click
+  useEffect(() => {
+    if (!activeTooltip) return;
+    const handleOutsideClick = (e: MouseEvent) => {
+      setActiveTooltip(null);
+    };
+    window.addEventListener("click", handleOutsideClick);
+    return () => window.removeEventListener("click", handleOutsideClick);
+  }, [activeTooltip]);
+
+  const handleMobileControlClick = (
+    control: "services" | "contact",
+    e: React.MouseEvent<HTMLAnchorElement>
+  ) => {
+    // On touch devices (no hover pointer), first tap shows the tooltip, second tap navigates
+    if (typeof window !== "undefined" && window.matchMedia("(hover: none)").matches) {
+      if (activeTooltip !== control) {
+        e.preventDefault();
+        e.stopPropagation();
+        setActiveTooltip(control);
+        return;
+      }
+    }
+    setActiveTooltip(null);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -280,14 +307,80 @@ export default function Navbar() {
 
           </div>
 
-          {/* ================= MOBILE / TABLET MENU TOGGLE ================= */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 rounded-xl bg-[#141414]/80 border border-white/10 text-gray-300 hover:text-white focus:outline-none backdrop-blur-md"
-            aria-label="Toggle navigation"
-          >
-            {isOpen ? <X className="w-6 h-6 text-[#FF7900]" /> : <Menu className="w-6 h-6" />}
-          </button>
+          {/* ================= MOBILE / TABLET 3 COMPACT CONTROLS ================= */}
+          <div className="flex lg:hidden items-center gap-2 xs:gap-2.5 sm:gap-3">
+            
+            {/* Control 1: Explore Services */}
+            <div className="relative group">
+              <a
+                href="/#services"
+                onClick={(e) => handleMobileControlClick("services", e)}
+                className="w-10 h-10 xs:w-[42px] xs:h-[42px] rounded-xl sm:rounded-2xl bg-[#0B0B0E]/90 hover:bg-[#15151A] border border-[#FF8A00] shadow-[0_0_12px_rgba(255,138,0,0.3)] hover:shadow-[0_0_20px_rgba(255,138,0,0.55)] flex items-center justify-center text-white transition-all duration-300 active:scale-95 cursor-pointer backdrop-blur-md"
+                aria-label="Explore Services"
+              >
+                <Layers className="w-4 h-4 xs:w-[18px] xs:h-[18px] text-white transition-transform group-hover:scale-105" />
+              </a>
+
+              {/* Speech-Bubble Tooltip with Upward Pointer */}
+              <div
+                className={`absolute top-full mt-2.5 left-1/2 -translate-x-1/2 z-50 transition-all duration-200 pointer-events-none ${
+                  activeTooltip === "services"
+                    ? "opacity-100 visible translate-y-0"
+                    : "opacity-0 invisible -translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0"
+                }`}
+              >
+                {/* Upward Beak Pointer */}
+                <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#0D0D10] border-t border-l border-[#FF8A00] rotate-45" />
+
+                {/* Pill Body */}
+                <div className="relative bg-[#0D0D10]/95 backdrop-blur-md border border-[#FF8A00] text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full shadow-[0_4px_16px_rgba(255,138,0,0.35)] whitespace-nowrap">
+                  Explore Services
+                </div>
+              </div>
+            </div>
+
+            {/* Control 2: Contact Us */}
+            <div className="relative group">
+              <a
+                href="/#contact"
+                onClick={(e) => handleMobileControlClick("contact", e)}
+                className="w-10 h-10 xs:w-[42px] xs:h-[42px] rounded-xl sm:rounded-2xl bg-[#0B0B0E]/90 hover:bg-[#15151A] border border-[#FF8A00] shadow-[0_0_12px_rgba(255,138,0,0.3)] hover:shadow-[0_0_20px_rgba(255,138,0,0.55)] flex items-center justify-center text-white transition-all duration-300 active:scale-95 cursor-pointer backdrop-blur-md"
+                aria-label="Contact Us"
+              >
+                <Mail className="w-4 h-4 xs:w-[18px] xs:h-[18px] text-white transition-transform group-hover:scale-105" />
+              </a>
+
+              {/* Speech-Bubble Tooltip with Upward Pointer */}
+              <div
+                className={`absolute top-full mt-2.5 left-1/2 -translate-x-1/2 z-50 transition-all duration-200 pointer-events-none ${
+                  activeTooltip === "contact"
+                    ? "opacity-100 visible translate-y-0"
+                    : "opacity-0 invisible -translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0"
+                }`}
+              >
+                {/* Upward Beak Pointer */}
+                <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#0D0D10] border-t border-l border-[#FF8A00] rotate-45" />
+
+                {/* Pill Body */}
+                <div className="relative bg-[#0D0D10]/95 backdrop-blur-md border border-[#FF8A00] text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full shadow-[0_4px_16px_rgba(255,138,0,0.35)] whitespace-nowrap">
+                  Contact Us
+                </div>
+              </div>
+            </div>
+
+            {/* Control 3: Hamburger Menu Toggle */}
+            <button
+              onClick={() => {
+                setIsOpen(!isOpen);
+                setActiveTooltip(null);
+              }}
+              className="w-10 h-10 xs:w-[42px] xs:h-[42px] rounded-xl sm:rounded-2xl bg-[#0B0B0E]/90 hover:bg-[#15151A] border border-white/20 hover:border-[#FF7900]/70 flex items-center justify-center text-white transition-all duration-300 active:scale-95 focus:outline-none backdrop-blur-md"
+              aria-label="Toggle navigation"
+            >
+              {isOpen ? <X className="w-5 h-5 text-[#FF7900]" /> : <Menu className="w-5 h-5 text-white" />}
+            </button>
+
+          </div>
 
         </div>
       </div>
