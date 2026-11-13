@@ -61,11 +61,11 @@ export default function About() {
 
           {/* Right Column: Visual Brand Card & Ecosystem Pillars */}
           <div className="lg:col-span-5">
-            <div className="glass-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+            <div className="glass-card rounded-2xl p-4 xs:p-5 sm:p-8 relative overflow-hidden">
               <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#FF7900]/10 blur-3xl rounded-full" />
               
-              <div className="flex items-center gap-4 mb-6 pb-6 border-b border-white/10">
-                <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-[#181818] border border-white/10 flex items-center justify-center p-2">
+              <div className="flex items-center gap-3.5 sm:gap-4 mb-4 sm:mb-6 pb-4 sm:pb-6 border-b border-white/10">
+                <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden bg-[#181818] border border-white/10 flex items-center justify-center p-2 shrink-0">
                   <Image
                     src="/brand/icon.PNG"
                     alt="Listobyte Emblem"
@@ -75,24 +75,29 @@ export default function About() {
                   />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white">Full-Stack Web3 Growth</h3>
-                  <p className="text-xs text-gray-400">Integrated Business & Tech Acceleration</p>
+                  <h3 className="text-base sm:text-lg font-bold text-white leading-tight">Full-Stack Web3 Growth</h3>
+                  <p className="text-[11px] sm:text-xs text-gray-400 mt-0.5">Integrated Business & Tech Acceleration</p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* 2x2 Grid of 4 Cards on both Mobile & Desktop */}
+              <div className="grid grid-cols-2 gap-2.5 xs:gap-3 sm:gap-4">
                 {pillars.map((pillar) => {
                   const Icon = pillar.icon;
                   return (
                     <div
                       key={pillar.title}
-                      className="p-4 rounded-xl bg-white/[0.02] border border-white/5 hover:border-[#FF7900]/30 transition-colors"
+                      className="p-3 xs:p-3.5 sm:p-4 rounded-xl bg-white/[0.03] border border-white/10 hover:border-[#FF7900]/40 transition-all flex flex-col justify-start"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-[#FF7900]/10 flex items-center justify-center text-[#FF7900] mb-2.5">
-                        <Icon className="w-4 h-4" />
+                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#FF7900]/15 border border-[#FF7900]/30 flex items-center justify-center text-[#FF7900] mb-2 sm:mb-2.5 shrink-0 shadow-[0_0_10px_rgba(255,121,0,0.15)]">
+                        <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       </div>
-                      <h4 className="text-sm font-semibold text-white mb-1">{pillar.title}</h4>
-                      <p className="text-xs text-gray-400 leading-snug">{pillar.description}</p>
+                      <h4 className="text-xs sm:text-sm font-bold text-white mb-1 leading-snug">
+                        {pillar.title}
+                      </h4>
+                      <p className="text-[11px] sm:text-xs text-gray-300 leading-normal sm:leading-snug font-normal">
+                        {pillar.description}
+                      </p>
                     </div>
                   );
                 })}
