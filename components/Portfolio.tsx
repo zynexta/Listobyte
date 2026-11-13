@@ -1,11 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Layers, Users, BarChart3 } from "lucide-react";
+import { ArrowUpRight, Layers, Users, BarChart3, ChevronUp, ChevronDown } from "lucide-react";
 
 export default function Portfolio() {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isJumping, setIsJumping] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const CARD_HEIGHT = 170; // px
+  const CARD_GAP = 14;     // px
+  const CARD_PITCH = CARD_HEIGHT + CARD_GAP; // 184px
 
   const caseStudies = [
     {
@@ -38,7 +45,88 @@ export default function Portfolio() {
       services: ["Token Development", "Web3 PR & Branding", "Tokenomics"],
       image: "/images/portfolio/layer1-token.webp",
     },
+    {
+      id: "case-4",
+      name: "AI-Powered Decentralized Oracle Mesh",
+      category: "AI & DePIN",
+      status: "Network Integration",
+      description:
+        "High-throughput cross-chain data verification, cryptographic validator incentives, and Tier-1 market maker coordination.",
+      services: ["DePIN Marketing", "Oracle Architecture", "Validator Growth"],
+      image: "/images/portfolio/ai-oracle.webp",
+    },
+    {
+      id: "case-5",
+      name: "Institutional RWA Tokenization Vaults",
+      category: "RWA & Tokenization",
+      status: "Institutional DeFi",
+      description:
+        "Regulatory-aligned fractional asset vaults, on-chain secondary liquidity pools, and global family office capital roadshows.",
+      services: ["RWA Structuring", "Institutional PR", "Vesting Architecture"],
+      image: "/images/portfolio/rwa-vault.webp",
+    },
+    {
+      id: "case-6",
+      name: "Zero-Knowledge L2 Scalability Bridge",
+      category: "Layer-2 & ZK-Rollups",
+      status: "Mainnet Ecosystem",
+      description:
+        "Ultra-low latency cryptographic proof infrastructure, EVM-compatible liquidity bridge, and developer ecosystem grant rollout.",
+      services: ["Developer Relations", "ZK Security", "Exchange Advisory"],
+      image: "/images/portfolio/zk-rollup.webp",
+    },
   ];
+
+  // Clone first 3 cards at the end for an infinite upward slide loop
+  const displayStudies = [...caseStudies, ...caseStudies.slice(0, 3)];
+  const totalCards = caseStudies.length; // 6
+
+  // Auto-rotate upwards every 3.8s when not paused
+  useEffect(() => {
+    if (isPaused) return;
+
+    const timer = setInterval(() => {
+      handleNext();
+    }, 3800);
+
+    return () => clearInterval(timer);
+  }, [isPaused, currentIndex]);
+
+  const handleNext = () => {
+    if (isJumping) return;
+    setCurrentIndex((prev) => prev + 1);
+  };
+
+  const handlePrev = () => {
+    if (isJumping) return;
+    if (currentIndex === 0) {
+      setIsJumping(true);
+      setCurrentIndex(totalCards);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setIsJumping(false);
+          setCurrentIndex(totalCards - 1);
+        });
+      });
+    } else {
+      setCurrentIndex((prev) => prev - 1);
+    }
+  };
+
+  // Seamless jump when we reach the cloned set
+  const handleTransitionEnd = () => {
+    if (currentIndex >= totalCards) {
+      setIsJumping(true);
+      setCurrentIndex(0);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setIsJumping(false);
+        });
+      });
+    }
+  };
+
+  const activeDotIndex = currentIndex % totalCards;
 
   return (
     <section
@@ -51,10 +139,10 @@ export default function Portfolio() {
 
       {/* Main Section Container: Exactly 1440px max width */}
       <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 relative z-10">
-        <div className="flex flex-col lg:flex-row items-stretch justify-between gap-8 lg:gap-6 xl:gap-6">
+        <div className="flex flex-col lg:flex-row items-stretch justify-between gap-10 lg:gap-12 xl:gap-14">
           
           {/* ==================================================== */}
-          {/* LEFT CONTENT COLUMN: Compact Proportions             */}
+          {/* LEFT CONTENT COLUMN: CTA moved to top near text      */}
           {/* ==================================================== */}
           <div className="w-full lg:w-[35%] xl:w-[34%] flex flex-col justify-between shrink-0">
             <div>
@@ -78,6 +166,17 @@ export default function Portfolio() {
                 Demonstrating technical precision, strategic positioning, and scalable growth delivery across Web3 initiatives.
               </p>
 
+              {/* Solid Premium Web3 CTA Button (Moved to top near content) */}
+              <div className="mb-8">
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-[#FF7900] via-[#FF8A00] to-[#FFA033] hover:from-[#ff851a] hover:to-[#ffaa47] text-black font-extrabold text-xs sm:text-sm tracking-wide transition-all duration-300 shadow-[0_0_25px_rgba(255,138,0,0.4)] hover:shadow-[0_0_35px_rgba(255,138,0,0.65)] hover:-translate-y-0.5 group"
+                >
+                  <span>Structured Client & Protocol Cases</span>
+                  <ArrowUpRight className="w-4 h-4 text-black group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+              </div>
+
               {/* Three Stat Cards in a row */}
               <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-6 max-w-sm">
                 <div className="bg-[#0A0A0E]/90 border border-white/10 rounded-xl p-3 sm:p-3.5 flex flex-col items-start hover:border-[#FF8A00]/40 transition-colors shadow-md">
@@ -98,242 +197,172 @@ export default function Portfolio() {
               </div>
             </div>
 
-            {/* Outlined Pill CTA */}
-            <div>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#FF8A00]/60 hover:border-[#FF8A00] bg-[#FF8A00]/5 hover:bg-[#FF8A00]/15 text-white text-xs font-semibold transition-all duration-300 group shadow-[0_0_15px_rgba(255,138,0,0.15)] hover:shadow-[0_0_25px_rgba(255,138,0,0.3)]"
-              >
-                <span>Structured Client & Protocol Cases</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#FF8A00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </a>
+            {/* Carousel Navigation Indicators */}
+            <div className="hidden lg:flex items-center gap-3 pt-2">
+              <div className="flex items-center gap-1.5">
+                {caseStudies.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => {
+                      setIsJumping(false);
+                      setCurrentIndex(i);
+                    }}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      activeDotIndex === i
+                        ? "w-7 bg-[#FF8A00] shadow-[0_0_10px_#FF8A00]"
+                        : "w-2 bg-white/20 hover:bg-white/40"
+                    }`}
+                    aria-label={`Go to slide ${i + 1}`}
+                  />
+                ))}
+              </div>
+              <span className="text-[11px] text-gray-500 font-mono ml-2">
+                0{activeDotIndex + 1} / 0{totalCards}
+              </span>
+              <div className="flex items-center gap-1 ml-auto">
+                <button
+                  onClick={handlePrev}
+                  className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 hover:border-[#FF8A00]/40 flex items-center justify-center text-gray-400 hover:text-white transition-colors"
+                  aria-label="Previous card"
+                >
+                  <ChevronUp className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  onClick={handleNext}
+                  className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 hover:border-[#FF8A00]/40 flex items-center justify-center text-gray-400 hover:text-white transition-colors"
+                  aria-label="Next card"
+                >
+                  <ChevronDown className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           </div>
 
           {/* ==================================================== */}
-          {/* CURVED TIMELINE CONNECTOR: Height Matches Cards (~540px) */}
+          {/* RIGHT SHOWCASE: Upward Auto-Rotating 3-Card Carousel  */}
           {/* ==================================================== */}
-          <div className="hidden xl:flex items-center justify-center w-10 relative self-stretch shrink-0">
-            <svg
-              className="w-full h-full pointer-events-auto"
-              viewBox="0 0 44 540"
-              preserveAspectRatio="none"
+          <div
+            className="w-full lg:w-[65%] xl:w-[64%] relative overflow-hidden"
+            style={{
+              height: `${3 * CARD_HEIGHT + 2 * CARD_GAP}px`, // Exactly 538px (3 cards visible at a time)
+            }}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            {/* Sliding Track - Moves Upwards One by One */}
+            <div
+              className="flex flex-col"
+              style={{
+                gap: `${CARD_GAP}px`,
+                transform: `translateY(-${currentIndex * CARD_PITCH}px)`,
+                transition: isJumping
+                  ? "none"
+                  : "transform 0.75s cubic-bezier(0.25, 1, 0.35, 1)",
+              }}
+              onTransitionEnd={handleTransitionEnd}
             >
-              <defs>
-                <linearGradient id="timelineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#FF8A00" stopOpacity="0.9" />
-                  <stop offset="50%" stopColor="#FF8A00" stopOpacity="0.5" />
-                  <stop offset="100%" stopColor="#FF8A00" stopOpacity="0.9" />
-                </linearGradient>
-                <filter id="nodeHalo" x="-100%" y="-100%" width="300%" height="300%">
-                  <feGaussianBlur stdDeviation="4" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
+              {displayStudies.map((study, idx) => {
+                const uniqueKey = `${study.id}-${idx}`;
+                const isHovered = hoveredCardId === uniqueKey;
 
-              {/* Curved Connection Path */}
-              <path
-                d="M 30 35 C 30 60, 30 70, 30 85 C 30 160, 16 195, 16 270 C 16 345, 26 380, 26 455 C 26 485, 14 515, 6 540"
-                fill="none"
-                stroke="url(#timelineGrad)"
-                strokeWidth="2"
-                strokeDasharray="4 3"
-              />
-
-              {/* Node 1 */}
-              <g
-                className="cursor-pointer transition-all duration-300"
-                onMouseEnter={() => setHoveredIndex(0)}
-                onMouseLeave={() => setHoveredIndex(null)}
-              >
-                {hoveredIndex === 0 && (
-                  <circle cx="30" cy="85" r="14" fill="#FF8A00" opacity="0.3" filter="url(#nodeHalo)" />
-                )}
-                <circle
-                  cx="30"
-                  cy="85"
-                  r={hoveredIndex === 0 ? "11" : "8.5"}
-                  fill={hoveredIndex === 0 ? "#FF8A00" : "#050505"}
-                  stroke="#FF8A00"
-                  strokeWidth="2.2"
-                  className="transition-all duration-300"
-                />
-                <circle
-                  cx="30"
-                  cy="85"
-                  r="3.5"
-                  fill={hoveredIndex === 0 ? "#050505" : "#FF8A00"}
-                  className="transition-all duration-300"
-                />
-              </g>
-
-              {/* Node 2 */}
-              <g
-                className="cursor-pointer transition-all duration-300"
-                onMouseEnter={() => setHoveredIndex(1)}
-                onMouseLeave={() => setHoveredIndex(null)}
-              >
-                {hoveredIndex === 1 && (
-                  <circle cx="16" cy="270" r="14" fill="#FF8A00" opacity="0.3" filter="url(#nodeHalo)" />
-                )}
-                <circle
-                  cx="16"
-                  cy="270"
-                  r={hoveredIndex === 1 ? "11" : "8.5"}
-                  fill={hoveredIndex === 1 ? "#FF8A00" : "#050505"}
-                  stroke="#FF8A00"
-                  strokeWidth="2.2"
-                  className="transition-all duration-300"
-                />
-                <circle
-                  cx="16"
-                  cy="270"
-                  r="3.5"
-                  fill={hoveredIndex === 1 ? "#050505" : "#FF8A00"}
-                  className="transition-all duration-300"
-                />
-              </g>
-
-              {/* Node 3 */}
-              <g
-                className="cursor-pointer transition-all duration-300"
-                onMouseEnter={() => setHoveredIndex(2)}
-                onMouseLeave={() => setHoveredIndex(null)}
-              >
-                {hoveredIndex === 2 && (
-                  <circle cx="26" cy="455" r="14" fill="#FF8A00" opacity="0.3" filter="url(#nodeHalo)" />
-                )}
-                <circle
-                  cx="26"
-                  cy="455"
-                  r={hoveredIndex === 2 ? "11" : "8.5"}
-                  fill={hoveredIndex === 2 ? "#FF8A00" : "#050505"}
-                  stroke="#FF8A00"
-                  strokeWidth="2.2"
-                  className="transition-all duration-300"
-                />
-                <circle
-                  cx="26"
-                  cy="455"
-                  r="3.5"
-                  fill={hoveredIndex === 2 ? "#050505" : "#FF8A00"}
-                  className="transition-all duration-300"
-                />
-              </g>
-            </svg>
-          </div>
-
-          {/* ==================================================== */}
-          {/* RIGHT PROJECT SHOWCASE: Pointed Sharp Parallelograms */}
-          {/* ==================================================== */}
-          <div className="w-full lg:w-[65%] xl:w-[calc(66%-2.5rem)] flex flex-col gap-3 sm:gap-3.5 justify-between">
-            {caseStudies.map((study, index) => {
-              const isHovered = hoveredIndex === index;
-              const isAnyHovered = hoveredIndex !== null;
-
-              return (
-                <div
-                  key={study.id}
-                  onMouseEnter={() => setHoveredIndex(index)}
-                  onMouseLeave={() => setHoveredIndex(null)}
-                  style={{
-                    filter: isHovered
-                      ? "drop-shadow(-10px 0 24px rgba(255, 138, 0, 0.6)) drop-shadow(10px 0 24px rgba(193, 58, 255, 0.6))"
-                      : "drop-shadow(-6px 0 15px rgba(255, 138, 0, 0.32)) drop-shadow(6px 0 15px rgba(193, 58, 255, 0.32))",
-                    transform: isHovered
-                      ? "perspective(1200px) rotateY(-0.5deg) translateX(8px) scale(1.015)"
-                      : "perspective(1200px) rotateY(-1.5deg) rotateX(0.4deg)",
-                    transition:
-                      "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease, opacity 0.35s ease",
-                  }}
-                  className={`relative group transition-all duration-400 ${
-                    isAnyHovered && !isHovered
-                      ? "opacity-60 scale-[0.99]"
-                      : "opacity-100"
-                  }`}
-                >
-                  {/* Layer 1: Sharp 4-Point Parallelogram Gradient Border (Single 1px line) */}
+                return (
                   <div
-                    className="relative p-[1px] portfolio-sharp-parallelogram transition-all duration-300"
+                    key={uniqueKey}
+                    onMouseEnter={() => setHoveredCardId(uniqueKey)}
+                    onMouseLeave={() => setHoveredCardId(null)}
                     style={{
-                      background: "linear-gradient(135deg, #FF8A00 0%, #C13AFF 100%)",
+                      height: `${CARD_HEIGHT}px`,
+                      filter: isHovered
+                        ? "drop-shadow(-10px 0 24px rgba(255, 138, 0, 0.6)) drop-shadow(10px 0 24px rgba(193, 58, 255, 0.6))"
+                        : "drop-shadow(-6px 0 15px rgba(255, 138, 0, 0.3)) drop-shadow(6px 0 15px rgba(193, 58, 255, 0.3))",
+                      transform: isHovered
+                        ? "perspective(1200px) rotateY(-0.5deg) translateX(8px) scale(1.015)"
+                        : "perspective(1200px) rotateY(-1.5deg) rotateX(0.4deg)",
+                      transition:
+                        "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease",
                     }}
+                    className="relative group shrink-0"
                   >
-                    {/* Layer 2: Inner Dark Black Transparent Card Fill with Sharp Pointed Corners */}
+                    {/* Layer 1: Sharp 4-Point Parallelogram Gradient Border (Single 1px line) */}
                     <div
-                      className="relative bg-[#07070A]/95 backdrop-blur-2xl portfolio-sharp-parallelogram overflow-hidden min-h-[160px] sm:min-h-[165px] lg:min-h-[170px] flex flex-col justify-between"
+                      className="relative p-[1px] portfolio-sharp-parallelogram transition-all duration-300 w-full h-full"
+                      style={{
+                        background:
+                          "linear-gradient(135deg, #FF8A00 0%, #C13AFF 100%)",
+                      }}
                     >
-                      {/* 3D Artwork Illustration positioned on the Right */}
-                      <div className="absolute right-2 sm:right-6 top-2 bottom-2 w-[38%] sm:w-[36%] pointer-events-none flex items-center justify-end z-20">
-                        <div className="relative w-full h-full">
-                          <Image
-                            src={study.image}
-                            alt={study.name}
-                            fill
-                            sizes="(max-width: 768px) 45vw, 30vw"
-                            className="object-contain object-right-center group-hover:scale-108 transition-transform duration-500 ease-out drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]"
-                            priority={index === 0}
-                          />
-                        </div>
-                      </div>
-
-                      {/* Card Content (Left Side) */}
-                      <div className="relative z-20 max-w-full sm:max-w-[62%] lg:max-w-[64%] pl-10 sm:pl-14 lg:pl-16 py-4 sm:py-5 pr-4">
-                        {/* Badges Row */}
-                        <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                          <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-white/[0.07] border border-white/10 text-gray-200">
-                            {study.category}
-                          </span>
-                          <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-[#FF8A00]/10 border border-[#FF8A00]/30 text-[#FF8A00]">
-                            {study.status}
-                          </span>
+                      {/* Layer 2: Inner Dark Black Transparent Card Fill with Sharp Pointed Corners */}
+                      <div className="relative bg-[#07070A]/95 backdrop-blur-2xl portfolio-sharp-parallelogram overflow-hidden w-full h-full flex flex-col justify-between">
+                        
+                        {/* 3D Artwork Illustration positioned on the Right */}
+                        <div className="absolute right-2 sm:right-6 top-2 bottom-2 w-[38%] sm:w-[36%] pointer-events-none flex items-center justify-end z-20">
+                          <div className="relative w-full h-full">
+                            <Image
+                              src={study.image}
+                              alt={study.name}
+                              fill
+                              sizes="(max-width: 768px) 45vw, 30vw"
+                              className="object-contain object-right-center group-hover:scale-108 transition-transform duration-500 ease-out drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]"
+                              priority={idx < 3}
+                            />
+                          </div>
                         </div>
 
-                        {/* Title */}
-                        <h3 className="text-base sm:text-lg lg:text-[19px] font-bold text-white tracking-tight leading-tight mb-1 group-hover:text-white transition-colors">
-                          {study.name}
-                        </h3>
-
-                        {/* Description */}
-                        <p className="text-[11px] sm:text-xs text-gray-400 font-normal leading-relaxed mb-2 line-clamp-2 max-w-md">
-                          {study.description}
-                        </p>
-
-                        {/* Services Chips in ONE clean horizontal row */}
-                        <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
-                          <span className="text-[10px] text-gray-500 font-medium tracking-wide">
-                            Services:
-                          </span>
-                          {study.services.map((srv) => (
-                            <span
-                              key={srv}
-                              className="text-[10px] font-medium text-gray-300 px-2 py-0.5 bg-white/[0.04] border border-white/5"
-                            >
-                              {srv}
+                        {/* Card Content (Left Side) */}
+                        <div className="relative z-20 max-w-full sm:max-w-[62%] lg:max-w-[64%] pl-10 sm:pl-14 lg:pl-16 py-4 sm:py-5 pr-4">
+                          {/* Badges Row */}
+                          <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-white/[0.07] border border-white/10 text-gray-200">
+                              {study.category}
                             </span>
-                          ))}
+                            <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-[#FF8A00]/10 border border-[#FF8A00]/30 text-[#FF8A00]">
+                              {study.status}
+                            </span>
+                          </div>
+
+                          {/* Title */}
+                          <h3 className="text-base sm:text-lg lg:text-[19px] font-bold text-white tracking-tight leading-tight mb-1 group-hover:text-white transition-colors">
+                            {study.name}
+                          </h3>
+
+                          {/* Description */}
+                          <p className="text-[11px] sm:text-xs text-gray-400 font-normal leading-relaxed mb-2 line-clamp-2 max-w-md">
+                            {study.description}
+                          </p>
+
+                          {/* Services Chips in ONE clean horizontal row */}
+                          <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
+                            <span className="text-[10px] text-gray-500 font-medium tracking-wide">
+                              Services:
+                            </span>
+                            {study.services.map((srv) => (
+                              <span
+                                key={srv}
+                                className="text-[10px] font-medium text-gray-300 px-2 py-0.5 bg-white/[0.04] border border-white/5"
+                              >
+                                {srv}
+                              </span>
+                            ))}
+                          </div>
+
+                          {/* CTA Link */}
+                          <div>
+                            <a
+                              href="#contact"
+                              className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-[#FF8A00] hover:text-[#FFA033] transition-colors group/link"
+                            >
+                              <span>Discuss Similar Project</span>
+                              <ArrowUpRight className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                            </a>
+                          </div>
                         </div>
 
-                        {/* CTA Link */}
-                        <div>
-                          <a
-                            href="#contact"
-                            className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-[#FF8A00] hover:text-[#FFA033] transition-colors group/link"
-                          >
-                            <span>Discuss Similar Project</span>
-                            <ArrowUpRight className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                          </a>
-                        </div>
                       </div>
-
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
 
         </div>
