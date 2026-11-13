@@ -2,7 +2,9 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Layers, Users, BarChart3, ChevronUp, ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Layers, Users, BarChart3, ChevronUp, ChevronDown, LayoutGrid } from "lucide-react";
+import { projectsData } from "@/data/projects";
 
 export default function Portfolio() {
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
@@ -14,68 +16,7 @@ export default function Portfolio() {
   const CARD_GAP = 14;     // px
   const CARD_PITCH = CARD_HEIGHT + CARD_GAP; // 196px
 
-  const caseStudies = [
-    {
-      id: "case-1",
-      name: "DeFi Lending & Liquidity Protocol",
-      category: "Decentralized Finance",
-      status: "Verified Web3 Execution",
-      description:
-        "Comprehensive go-to-market strategy, liquidity pool coordination, and community acquisition campaigns.",
-      services: ["Crypto Marketing", "Liquidity Architecture", "KOL Outreach"],
-      image: "/images/portfolio/defi-cubes.webp",
-    },
-    {
-      id: "case-2",
-      name: "Cross-Chain Gaming & NFT Ecosystem",
-      category: "Gaming / Metaverse",
-      status: "Strategic Execution",
-      description:
-        "Full-funnel Web3 marketing, smart contract deployment support, and international exchange listing advisory.",
-      services: ["CEX/DEX Listing", "Smart Contracts", "Community Growth"],
-      image: "/images/portfolio/gaming-controller.webp",
-    },
-    {
-      id: "case-3",
-      name: "Enterprise Layer-1 Token Architecture",
-      category: "Infrastructure",
-      status: "Protocol Architecture",
-      description:
-        "Tokenomics engineering, vesting contract development, and institutional PR rollout across major digital asset publications.",
-      services: ["Token Development", "Web3 PR & Branding", "Tokenomics"],
-      image: "/images/portfolio/layer1-token.webp",
-    },
-    {
-      id: "case-4",
-      name: "AI-Powered Decentralized Oracle Mesh",
-      category: "AI & DePIN",
-      status: "Network Integration",
-      description:
-        "High-throughput cross-chain data verification, cryptographic validator incentives, and Tier-1 market maker coordination.",
-      services: ["DePIN Marketing", "Oracle Architecture", "Validator Growth"],
-      image: "/images/portfolio/ai-oracle.webp",
-    },
-    {
-      id: "case-5",
-      name: "Institutional RWA Tokenization Vaults",
-      category: "RWA & Tokenization",
-      status: "Institutional DeFi",
-      description:
-        "Regulatory-aligned fractional asset vaults, on-chain secondary liquidity pools, and global family office capital roadshows.",
-      services: ["RWA Structuring", "Institutional PR", "Vesting Architecture"],
-      image: "/images/portfolio/rwa-vault.webp",
-    },
-    {
-      id: "case-6",
-      name: "Zero-Knowledge L2 Scalability Bridge",
-      category: "Layer-2 & ZK-Rollups",
-      status: "Mainnet Ecosystem",
-      description:
-        "Ultra-low latency cryptographic proof infrastructure, EVM-compatible liquidity bridge, and developer ecosystem grant rollout.",
-      services: ["Developer Relations", "ZK Security", "Exchange Advisory"],
-      image: "/images/portfolio/zk-rollup.webp",
-    },
-  ];
+  const caseStudies = projectsData;
 
   // Clone first 3 cards at the end for an infinite upward slide loop
   const displayStudies = [...caseStudies, ...caseStudies.slice(0, 3)];
@@ -166,15 +107,19 @@ export default function Portfolio() {
                 Demonstrating technical precision, strategic positioning, and scalable growth delivery across Web3 initiatives.
               </p>
 
-              {/* Solid Premium Web3 CTA Button (Moved to top near content) */}
+              {/* Hero-Style CTA Button: Explore Projects */}
               <div className="mb-8">
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-[#FF7900] via-[#FF8A00] to-[#FFA033] hover:from-[#ff851a] hover:to-[#ffaa47] text-black font-extrabold text-xs sm:text-sm tracking-wide transition-all duration-300 shadow-[0_0_25px_rgba(255,138,0,0.4)] hover:shadow-[0_0_35px_rgba(255,138,0,0.65)] hover:-translate-y-0.5 group"
+                <Link
+                  href="/projects"
+                  className="relative inline-flex items-center gap-3 px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl bg-[#0E0E0E]/80 hover:bg-[#141414] border border-[#FF7900] shadow-[0_0_20px_rgba(255,121,0,0.35)] hover:shadow-[0_0_30px_rgba(255,121,0,0.55)] text-white text-xs sm:text-sm font-semibold backdrop-blur-md transition-all duration-300 hover:scale-[1.02] overflow-hidden group cursor-pointer"
                 >
-                  <span>Structured Client & Protocol Cases</span>
-                  <ArrowUpRight className="w-4 h-4 text-black group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </a>
+                  {/* Sideways sliding light streak on mouse hover */}
+                  <span className="absolute inset-0 -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-[#FF7900]/30 to-transparent pointer-events-none" />
+
+                  <LayoutGrid className="w-4 h-4 text-white transition-transform duration-300 group-hover:translate-x-0.5 relative z-10" />
+                  <span className="relative z-10 font-semibold tracking-wide">Explore Projects</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#FF7900] stroke-[2.5] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 relative z-10" />
+                </Link>
               </div>
 
               {/* Three Stat Cards in a row */}

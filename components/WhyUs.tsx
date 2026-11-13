@@ -6,7 +6,9 @@ import {
   Network, 
   Rocket, 
   TrendingUp, 
-  ArrowRight 
+  ArrowRight,
+  PhoneCall,
+  ArrowUpRight 
 } from "lucide-react";
 
 // Custom AI Chip Icon matching reference image
@@ -338,14 +340,18 @@ export default function WhyUs() {
           </div>
         </div>
 
-        {/* ================= 4. BOTTOM CTA BUTTON ================= */}
-        <div className="text-center mt-12 sm:mt-14 lg:mt-16">
+        {/* ================= 4. BOTTOM CTA BUTTON (Exact Hero CTA Style) ================= */}
+        <div className="text-center mt-12 sm:mt-14 lg:mt-16 flex justify-center">
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#FF8A00] hover:bg-[#FFA020] text-black font-bold text-sm sm:text-[15px] shadow-[0_0_25px_rgba(255,138,0,0.45)] hover:shadow-[0_0_35px_rgba(255,138,0,0.65)] transition-all duration-300 hover:scale-105 cursor-pointer"
+            className="relative inline-flex items-center gap-3 px-7 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-[#0E0E0E]/80 hover:bg-[#141414] border border-[#FF7900] shadow-[0_0_20px_rgba(255,121,0,0.35)] hover:shadow-[0_0_30px_rgba(255,121,0,0.55)] text-white text-sm sm:text-[15px] font-semibold backdrop-blur-md transition-all duration-300 hover:scale-[1.02] overflow-hidden group cursor-pointer"
           >
-            <span>Schedule Strategy Call</span>
-            <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+            {/* Sideways sliding light streak on mouse hover */}
+            <span className="absolute inset-0 -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-[#FF7900]/30 to-transparent pointer-events-none" />
+
+            <PhoneCall className="w-4 h-4 text-white transition-transform duration-300 group-hover:translate-x-0.5 relative z-10" />
+            <span className="relative z-10 font-semibold tracking-wide">Schedule Strategy Call</span>
+            <ArrowUpRight className="w-4 h-4 text-[#FF7900] stroke-[2.5] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 relative z-10" />
           </a>
         </div>
 

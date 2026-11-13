@@ -102,7 +102,7 @@ export default function Navbar() {
 
             {/* Card 2: About Us (Matching rounded-xl border radius) */}
             <a
-              href="#about"
+              href="/#about"
               onClick={() => setActiveSection("about")}
               className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 group ${
                 activeSection === "about"
@@ -121,7 +121,7 @@ export default function Navbar() {
               onMouseLeave={() => setServicesOpen(false)}
             >
               <a
-                href="#services"
+                href="/#services"
                 onClick={() => setActiveSection("services")}
                 className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 cursor-pointer ${
                   activeSection === "services"
@@ -141,37 +141,37 @@ export default function Navbar() {
                 }`}
               >
                 <a
-                  href="#services"
+                  href="/#services"
                   className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   Crypto & Web3 Marketing
                 </a>
                 <a
-                  href="#services"
+                  href="/#services"
                   className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   CEX & DEX Listing Support
                 </a>
                 <a
-                  href="#services"
+                  href="/#services"
                   className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   Blockchain & Smart Contracts
                 </a>
                 <a
-                  href="#services"
+                  href="/#services"
                   className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   Market Making & Liquidity
                 </a>
                 <a
-                  href="#services"
+                  href="/#services"
                   className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   Token Development & Consulting
                 </a>
                 <a
-                  href="#services"
+                  href="/#services"
                   className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   Web3 Branding & PR
@@ -181,7 +181,7 @@ export default function Navbar() {
 
             {/* Card 4: Portfolio */}
             <a
-              href="#portfolio"
+              href="/#portfolio"
               onClick={() => setActiveSection("portfolio")}
               className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 group ${
                 activeSection === "portfolio"
@@ -195,7 +195,7 @@ export default function Navbar() {
 
             {/* Card 5: Blog */}
             <a
-              href="#insights"
+              href="/#insights"
               onClick={() => setActiveSection("insights")}
               className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 group ${
                 activeSection === "insights"
@@ -214,7 +214,7 @@ export default function Navbar() {
             
             {/* CTA Button 1: Explore Services */}
             <a
-              href="#services"
+              href="/#services"
               className="relative inline-flex items-center justify-center w-[166px] xl:w-[174px] h-[42px] xl:h-[44px] p-[1px] rounded-xl overflow-hidden group transition-all duration-300 hover:scale-[1.02] shadow-[0_0_20px_rgba(255,121,0,0.18)] hover:shadow-[0_0_30px_rgba(255,121,0,0.45)] shrink-0"
             >
               {/* Continuous rotating orange border streak */}
@@ -247,7 +247,7 @@ export default function Navbar() {
 
             {/* CTA Button 2: Contact Us (Same width & height as Button 1) */}
             <a
-              href="#contact"
+              href="/#contact"
               className="relative inline-flex items-center justify-center w-[166px] xl:w-[174px] h-[42px] xl:h-[44px] p-[1px] rounded-xl overflow-hidden group transition-all duration-300 hover:scale-[1.02] shadow-[0_0_20px_rgba(255,121,0,0.18)] hover:shadow-[0_0_30px_rgba(255,121,0,0.45)] shrink-0"
             >
               {/* Continuous rotating orange border streak */}
@@ -310,7 +310,7 @@ export default function Navbar() {
             </Link>
 
             <a
-              href="#about"
+              href="/#about"
               onClick={() => {
                 setIsOpen(false);
                 setActiveSection("about");
@@ -322,7 +322,7 @@ export default function Navbar() {
             </a>
 
             <a
-              href="#services"
+              href="/#services"
               onClick={() => {
                 setIsOpen(false);
                 setActiveSection("services");
@@ -334,7 +334,7 @@ export default function Navbar() {
             </a>
 
             <a
-              href="#portfolio"
+              href="/#portfolio"
               onClick={() => {
                 setIsOpen(false);
                 setActiveSection("portfolio");
@@ -346,7 +346,7 @@ export default function Navbar() {
             </a>
 
             <a
-              href="#insights"
+              href="/#insights"
               onClick={() => {
                 setIsOpen(false);
                 setActiveSection("insights");
@@ -360,7 +360,7 @@ export default function Navbar() {
             {/* Mobile Animated Buttons */}
             <div className="pt-3 flex flex-col gap-3">
               <a
-                href="#services"
+                href="/#services"
                 onClick={() => setIsOpen(false)}
                 className="relative inline-flex items-center justify-center p-[1px] rounded-xl overflow-hidden group shadow-[0_0_20px_rgba(255,121,0,0.18)]"
               >
@@ -374,7 +374,7 @@ export default function Navbar() {
               </a>
 
               <a
-                href="#contact"
+                href="/#contact"
                 onClick={() => setIsOpen(false)}
                 className="relative inline-flex items-center justify-center p-[1px] rounded-xl overflow-hidden group shadow-[0_0_20px_rgba(255,121,0,0.18)]"
               >
