@@ -13,8 +13,8 @@ export default function Hero() {
       {/* Localized Animated Perspective Grid (Behind right-side 3D visual) */}
       <PerspectiveGrid />
 
-      <div className="max-w-[1440px] w-full mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 relative z-10 pt-[88px] xs:pt-[92px] sm:pt-24 lg:pt-14 pb-10 sm:pb-14 lg:pb-0">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-4 items-center">
+      <div className="max-w-[1440px] w-full mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 relative z-10 pt-[100px] xs:pt-[106px] sm:pt-28 lg:pt-14 pb-12 sm:pb-16 lg:pb-0">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xs:gap-9 sm:gap-10 lg:gap-4 items-center">
           
           {/* ================= LEFT COLUMN: HERO CONTENT ================= */}
           <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-start text-left z-20">
@@ -61,7 +61,7 @@ export default function Hero() {
             </div>
 
             {/* CTA Buttons: Side-by-side on mobile, preserved on desktop */}
-            <div className="w-full max-w-[480px] grid grid-cols-2 gap-2.5 sm:gap-4 mb-3 sm:mb-6 lg:mb-0 lg:flex lg:flex-wrap lg:items-center lg:gap-4 sm:lg:gap-5">
+            <div className="w-full max-w-[480px] grid grid-cols-2 gap-2.5 sm:gap-4 mb-4 sm:mb-6 lg:mb-0 lg:flex lg:flex-wrap lg:items-center lg:gap-4 sm:lg:gap-5">
               {/* Button 1: Contact Us */}
               <a
                 href="/#contact"
@@ -92,7 +92,7 @@ export default function Hero() {
           </div>
 
           {/* ================= RIGHT COLUMN: 3D WEB3 VISUAL ================= */}
-          <div className="lg:col-span-6 xl:col-span-6 flex items-center justify-center lg:justify-end mt-4 xs:mt-5 sm:mt-8 lg:mt-0 lg:translate-x-10 xl:translate-x-16 2xl:translate-x-24">
+          <div className="lg:col-span-6 xl:col-span-6 flex items-center justify-center lg:justify-end mt-6 xs:mt-8 sm:mt-10 lg:mt-0 lg:translate-x-10 xl:translate-x-16 2xl:translate-x-24">
             <div className="relative w-[calc(100%+1.5rem)] -mx-3 xs:w-[calc(100%+2rem)] xs:-mx-4 sm:w-full sm:mx-auto max-w-[520px] xs:max-w-[560px] sm:max-w-[620px] lg:max-w-[700px] xl:max-w-[800px] 2xl:max-w-[900px] aspect-[1024/682] scale-[1.10] xs:scale-[1.15] sm:scale-100 lg:scale-105 xl:scale-110 origin-center lg:origin-right mx-auto lg:mx-0">
               <Image
                 src="/images/listobyte-3d-visual.png"
