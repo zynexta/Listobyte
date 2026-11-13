@@ -346,14 +346,23 @@
   box-shadow: 0 10px 30px -10px rgba(255, 121, 0, 0.12);
 }
 
-/* Sharp Pointed 4-Corner Parallelogram Card Geometry */
-.portfolio-sharp-parallelogram {
-  clip-path: polygon(45px 0%, 100% 0%, calc(100% - 45px) 100%, 0% 100%);
+/* Curved Slanted Card Geometry for Portfolio (Smooth Rounded Corners) */
+.portfolio-curved-card {
+  transform: skewX(-3.5deg);
+  border-radius: 20px;
+}
+
+.portfolio-curved-content {
+  transform: skewX(3.5deg);
 }
 
 @media (max-width: 639px) {
-  .portfolio-sharp-parallelogram {
-    clip-path: polygon(25px 0%, 100% 0%, calc(100% - 25px) 100%, 0% 100%);
+  .portfolio-curved-card {
+    transform: skewX(-2.5deg);
+    border-radius: 16px;
+  }
+  .portfolio-curved-content {
+    transform: skewX(2.5deg);
   }
 }
 
