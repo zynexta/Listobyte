@@ -346,31 +346,13 @@
   box-shadow: 0 10px 30px -10px rgba(255, 121, 0, 0.12);
 }
 
-/* Sharp Angular Parallelogram Card Geometry */
-.portfolio-sharp-polygon {
-  clip-path: polygon(
-    56px 0%,
-    calc(100% - 18px) 0%,
-    100% 18px,
-    calc(100% - 38px) calc(100% - 18px),
-    calc(100% - 56px) 100%,
-    18px 100%,
-    0% calc(100% - 18px),
-    38px 18px
-  );
+/* Sharp Pointed 4-Corner Parallelogram Card Geometry */
+.portfolio-sharp-parallelogram {
+  clip-path: polygon(45px 0%, 100% 0%, calc(100% - 45px) 100%, 0% 100%);
 }
 
 @media (max-width: 639px) {
-  .portfolio-sharp-polygon {
-    clip-path: polygon(
-      28px 0%,
-      calc(100% - 12px) 0%,
-      100% 12px,
-      calc(100% - 20px) calc(100% - 12px),
-      calc(100% - 32px) 100%,
-      12px 100%,
-      0% calc(100% - 12px),
-      20px 12px
-    );
+  .portfolio-sharp-parallelogram {
+    clip-path: polygon(25px 0%, 100% 0%, calc(100% - 25px) 100%, 0% 100%);
   }
 }

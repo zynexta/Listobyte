@@ -227,7 +227,7 @@ export default function Portfolio() {
           </div>
 
           {/* ==================================================== */}
-          {/* RIGHT PROJECT SHOWCASE: Sharp Angular Parallelograms */}
+          {/* RIGHT PROJECT SHOWCASE: Pointed Sharp Parallelograms */}
           {/* ==================================================== */}
           <div className="w-full lg:w-[65%] xl:w-[calc(66%-2.5rem)] flex flex-col gap-3 sm:gap-3.5 justify-between">
             {caseStudies.map((study, index) => {
@@ -241,8 +241,8 @@ export default function Portfolio() {
                   onMouseLeave={() => setHoveredIndex(null)}
                   style={{
                     filter: isHovered
-                      ? "drop-shadow(-10px 0 24px rgba(255, 138, 0, 0.55)) drop-shadow(10px 0 24px rgba(193, 58, 255, 0.55))"
-                      : "drop-shadow(-6px 0 14px rgba(255, 138, 0, 0.28)) drop-shadow(6px 0 14px rgba(193, 58, 255, 0.28))",
+                      ? "drop-shadow(-10px 0 24px rgba(255, 138, 0, 0.6)) drop-shadow(10px 0 24px rgba(193, 58, 255, 0.6))"
+                      : "drop-shadow(-6px 0 15px rgba(255, 138, 0, 0.32)) drop-shadow(6px 0 15px rgba(193, 58, 255, 0.32))",
                     transform: isHovered
                       ? "perspective(1200px) rotateY(-0.5deg) translateX(8px) scale(1.015)"
                       : "perspective(1200px) rotateY(-1.5deg) rotateX(0.4deg)",
@@ -255,18 +255,18 @@ export default function Portfolio() {
                       : "opacity-100"
                   }`}
                 >
-                  {/* Outer 1px Electric Orange to Purple Gradient Border */}
+                  {/* Layer 1: Sharp 4-Point Parallelogram Gradient Border */}
                   <div
-                    className="relative p-[1px] portfolio-sharp-polygon transition-all duration-300"
+                    className="relative p-[1.2px] portfolio-sharp-parallelogram transition-all duration-300"
                     style={{
                       background: "linear-gradient(135deg, #FF8A00 0%, #C13AFF 100%)",
                     }}
                   >
-                    {/* Inner Dark Black Transparent Card Fill */}
+                    {/* Layer 2: Inner Dark Black Transparent Card Fill with Sharp Pointed Corners */}
                     <div
-                      className="relative bg-[#07070A]/95 backdrop-blur-2xl portfolio-sharp-polygon overflow-hidden min-h-[160px] sm:min-h-[165px] lg:min-h-[170px] flex flex-col justify-between"
+                      className="relative bg-[#07070A]/95 backdrop-blur-2xl portfolio-sharp-parallelogram overflow-hidden min-h-[160px] sm:min-h-[165px] lg:min-h-[170px] flex flex-col justify-between"
                     >
-                      {/* Precision SVG Border Stroke Layer to guarantee exact razor-sharp 1px line across all diagonal cuts */}
+                      {/* Precision SVG Border Stroke Layer with 4 Sharp Pointed Vertices */}
                       <svg
                         className="absolute inset-0 w-full h-full pointer-events-none z-30"
                         preserveAspectRatio="none"
@@ -279,7 +279,7 @@ export default function Portfolio() {
                           </linearGradient>
                         </defs>
                         <polygon
-                          points="56,0 982,0 1000,18 962,182 944,200 18,200 0,182 38,18"
+                          points="60,0 1000,0 940,200 0,200"
                           fill="none"
                           stroke={`url(#polyBorderGrad-${index})`}
                           strokeWidth="1.2"
@@ -302,7 +302,7 @@ export default function Portfolio() {
                       </div>
 
                       {/* Card Content (Left Side) */}
-                      <div className="relative z-20 max-w-full sm:max-w-[62%] lg:max-w-[64%] pl-9 sm:pl-12 lg:pl-14 py-4 sm:py-5 pr-4">
+                      <div className="relative z-20 max-w-full sm:max-w-[62%] lg:max-w-[64%] pl-10 sm:pl-14 lg:pl-16 py-4 sm:py-5 pr-4">
                         {/* Badges Row */}
                         <div className="flex flex-wrap items-center gap-2 mb-1.5">
                           <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-white/[0.07] border border-white/10 text-gray-200">
