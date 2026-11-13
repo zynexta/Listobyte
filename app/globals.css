@@ -356,3 +356,22 @@
     clip-path: polygon(25px 0%, 100% 0%, calc(100% - 25px) 100%, 0% 100%);
   }
 }
+
+/* Futuristic Slanted Parallelogram Card for Industry Presence */
+.industry-slanted-card {
+  transform: skewX(-4.5deg);
+}
+
+.industry-slanted-content {
+  transform: skewX(4.5deg);
+}
+
+@media (max-width: 639px) {
+  .industry-slanted-card {
+    transform: skewX(-3.5deg);
+  }
+  .industry-slanted-content {
+    transform: skewX(3.5deg);
+  }
+}
+
