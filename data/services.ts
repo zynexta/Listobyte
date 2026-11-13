@@ -31,7 +31,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Build visibility, attract the right audience and grow your blockchain project through strategic marketing, social media, KOL campaigns, community management and growth strategies.",
     shortDesc: "Strategic marketing, KOL campaigns, and community growth.",
-    image: "/images/services/service-crypto-marketing.webp",
+    image: "/images/services/bg-marketing.webp",
     iconName: "Megaphone",
     tags: ["KOL Outreach", "Community Scaling", "Social Strategy", "Growth Loops"],
     heroBadge: "Growth & Community Architecture",
@@ -99,7 +99,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Navigate the exchange listing process with strategic guidance, exchange introductions, documentation preparation and listing coordination.",
     shortDesc: "Strategic exchange listing, guidance & go-to-market support.",
-    image: "/images/services/service-cex-dex-listing.webp",
+    image: "/images/services/bg-listing.webp",
     iconName: "ArrowLeftRight",
     tags: ["Tier-1 Introductions", "Listing Docs", "DEX Launchpads", "Advisory"],
     heroBadge: "Exchange Relations & Advisory",
@@ -167,7 +167,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Build blockchain-powered solutions, token contracts, decentralised applications and Web3 platforms with suitable development architecture.",
     shortDesc: "Smart contracts, dApps, security audits & Web3 platforms.",
-    image: "/images/services/service-blockchain-dev.webp",
+    image: "/images/services/bg-development.webp",
     iconName: "Code2",
     tags: ["Solidity / EVM", "Contract Audits", "Custom dApps", "Rust / Solana"],
     heroBadge: "Protocol Engineering & Security",
@@ -235,7 +235,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Explore liquidity strategies, market structure planning and market-making support for eligible digital asset projects.",
     shortDesc: "Liquidity architecture, spread optimization & orderbook depth.",
-    image: "/images/services/service-market-making.webp",
+    image: "/images/services/bg-liquidity.webp",
     iconName: "Coins",
     tags: ["Orderbook Depth", "Liquidity Arch", "Spread Opt", "CEX/DEX Support"],
     heroBadge: "Quantitative Market Structure",
@@ -303,7 +303,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "From token architecture and tokenomics planning to deployment strategy, support your project's technical and business foundations.",
     shortDesc: "Tokenomics modeling, vesting contracts & utility architecture.",
-    image: "/images/services/service-token-dev.webp",
+    image: "/images/services/bg-token.webp",
     iconName: "Layers3",
     tags: ["Tokenomics", "Vesting Contracts", "Utility Design", "Incentive Loops"],
     heroBadge: "Tokenomics & Economic Engineering",
@@ -371,7 +371,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Establish a strong project identity through brand strategy, pitch decks, public relations, press releases and communications.",
     shortDesc: "Brand identity, crypto media PR & institutional pitch decks.",
-    image: "/images/services/service-web3-branding.webp",
+    image: "/images/services/bg-branding.webp",
     iconName: "Rocket",
     tags: ["Crypto Media PR", "Pitch Decks", "Visual Identity", "Executive Comms"],
     heroBadge: "Brand Identity & Media Outreach",
