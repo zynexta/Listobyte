@@ -72,11 +72,10 @@ export default function Portfolio() {
   return (
     <section
       id="portfolio"
-      className="py-10 sm:py-12 lg:py-14 bg-[#050505] text-white relative overflow-hidden"
+      className="relative py-12 sm:py-16 lg:py-20 bg-[#0A0A0A] border-t border-white/5 text-white overflow-hidden"
     >
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 -left-40 w-[500px] h-[500px] bg-[#FF8A00]/5 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-40 w-[500px] h-[500px] bg-[#C13AFF]/6 rounded-full blur-[150px] pointer-events-none" />
+      {/* Background ambient lighting matching Services & About */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[900px] h-[350px] bg-[#FF8A00]/5 blur-[120px] pointer-events-none rounded-full" />
 
       {/* Main Section Container: Exactly 1440px max width */}
       <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 relative z-10">
