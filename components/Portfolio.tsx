@@ -22,13 +22,13 @@ export default function Portfolio() {
   const displayStudies = [...caseStudies, ...caseStudies.slice(0, 3)];
   const totalCards = caseStudies.length; // 6
 
-  // Auto-rotate upwards every 3.8s when not paused
+  // Auto-rotate upwards every 2.2s when not paused (Faster, smoother rotation)
   useEffect(() => {
     if (isPaused) return;
 
     const timer = setInterval(() => {
       handleNext();
-    }, 3800);
+    }, 2200);
 
     return () => clearInterval(timer);
   }, [isPaused, currentIndex]);
@@ -201,7 +201,7 @@ export default function Portfolio() {
                 transform: `translateY(-${currentIndex * CARD_PITCH}px)`,
                 transition: isJumping
                   ? "none"
-                  : "transform 0.75s cubic-bezier(0.25, 1, 0.35, 1)",
+                  : "transform 0.55s cubic-bezier(0.25, 1, 0.35, 1)",
               }}
               onTransitionEnd={handleTransitionEnd}
             >
@@ -216,16 +216,12 @@ export default function Portfolio() {
                     onMouseLeave={() => setHoveredCardId(null)}
                     style={{
                       height: `${CARD_HEIGHT}px`,
-                      filter: isHovered
-                        ? "drop-shadow(0 0 10px rgba(255, 138, 0, 0.5)) drop-shadow(0 0 10px rgba(193, 58, 255, 0.35))"
-                        : "drop-shadow(0 0 5px rgba(255, 138, 0, 0.2))",
-                      transition: "filter 0.3s ease",
                     }}
                     className="relative group shrink-0"
                   >
-                    {/* Layer 1: High-Contrast Slanted Gradient Border with Curved Corners */}
+                    {/* Layer 1: Clean Slanted Gradient Border with Curved Corners (No boxy halo) */}
                     <div
-                      className="relative p-[1.5px] portfolio-curved-card rounded-[22px] transition-all duration-300 w-full h-full overflow-hidden shadow-[0_0_15px_rgba(255,138,0,0.18)]"
+                      className="relative p-[1.5px] portfolio-curved-card rounded-[22px] transition-all duration-300 w-full h-full overflow-hidden"
                       style={{
                         background: isHovered
                           ? "linear-gradient(135deg, #FF8A00 0%, #FFA834 45%, #D84AFF 100%)"
@@ -233,7 +229,7 @@ export default function Portfolio() {
                       }}
                     >
                       {/* Layer 2: Inner Dark Black Transparent Card Fill with Smooth Curved Corners */}
-                      <div className={`relative backdrop-blur-2xl rounded-[20.5px] overflow-hidden w-full h-full flex flex-col justify-between transition-colors duration-300 ${isHovered ? "bg-[#09090E]/98" : "bg-[#07070A]/95"}`}>
+                      <div className={`relative backdrop-blur-2xl rounded-[20.5px] overflow-hidden w-full h-full flex flex-col justify-between transition-colors duration-300 ${isHovered ? "bg-[#0B0B10]" : "bg-[#07070A]/95"}`}>
                         
                         {/* 3D Artwork Illustration positioned on the Right (Counter-skewed so it stays upright) */}
                         <div className="absolute right-2 sm:right-6 top-2 bottom-2 w-[38%] sm:w-[36%] pointer-events-none flex items-center justify-end z-20 portfolio-curved-content">
