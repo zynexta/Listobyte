@@ -99,7 +99,7 @@ export default function ProjectsPage() {
           {/* ==================================================== */}
           {/* 3-COLUMN PROJECTS GRID (Exact Card Design)            */}
           {/* ==================================================== */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 items-stretch">
             {filteredProjects.map((project) => {
               const isHovered = hoveredCardId === project.id;
 
@@ -114,7 +114,7 @@ export default function ProjectsPage() {
                       : "none",
                     transition: "filter 0.3s ease",
                   }}
-                  className="relative group min-h-[460px] flex flex-col"
+                  className="relative group h-full flex flex-col"
                 >
                   {/* Layer 1: Sharp 4-Point Parallelogram Gradient Border (Single 1px line) */}
                   <div
@@ -127,14 +127,14 @@ export default function ProjectsPage() {
                   >
                     {/* Layer 2: Inner Dark Black Transparent Card Fill with Sharp Pointed Corners */}
                     <div
-                      className={`relative backdrop-blur-2xl portfolio-sharp-parallelogram overflow-hidden w-full h-full flex flex-col justify-between p-6 sm:p-7 transition-colors duration-300 flex-grow ${
+                      className={`relative backdrop-blur-2xl portfolio-sharp-parallelogram overflow-hidden w-full h-full flex flex-col justify-between pt-6 pb-5 px-10 sm:px-12 lg:px-11 xl:px-12 transition-colors duration-300 flex-grow ${
                         isHovered ? "bg-[#09090E]/98" : "bg-[#07070A]/95"
                       }`}
                     >
-                      {/* Top Half: Badges & 3D Visual */}
+                      {/* Top Section: Badges, 3D Image, Title, Description, Services */}
                       <div>
-                        {/* Badges Row */}
-                        <div className="flex flex-wrap items-center gap-2 mb-4">
+                        {/* Badges Row - indented clear of top-left diagonal cut */}
+                        <div className="flex flex-wrap items-center gap-2 mb-3.5 pl-1">
                           <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-white/[0.07] border border-white/10 text-gray-200">
                             {project.category}
                           </span>
@@ -144,7 +144,7 @@ export default function ProjectsPage() {
                         </div>
 
                         {/* 3D Visual Feature Showcase */}
-                        <div className="relative w-full h-44 mb-5 flex items-center justify-center">
+                        <div className="relative w-full h-36 sm:h-40 mb-4 flex items-center justify-center">
                           {/* Radial background ambient highlight */}
                           <div className="absolute inset-0 bg-gradient-to-b from-[#FF8A00]/5 via-transparent to-transparent rounded-2xl pointer-events-none" />
                           <div className="relative w-full h-full">
@@ -158,18 +158,18 @@ export default function ProjectsPage() {
                           </div>
                         </div>
 
-                        {/* Title */}
-                        <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug mb-2 group-hover:text-white transition-colors">
+                        {/* Title - Uniform height across all cards for perfect horizontal alignment */}
+                        <h2 className="text-base sm:text-lg lg:text-[18px] font-bold text-white tracking-tight leading-snug line-clamp-2 h-[48px] sm:h-[52px] flex items-center mb-2 group-hover:text-white transition-colors pl-1">
                           {project.name}
                         </h2>
 
-                        {/* Description */}
-                        <p className="text-xs text-gray-400 font-normal leading-relaxed mb-4 line-clamp-3">
+                        {/* Description - Uniform height across all cards */}
+                        <p className="text-[11px] sm:text-xs text-gray-400 font-normal leading-relaxed line-clamp-2 h-[34px] sm:h-[38px] flex items-center mb-3 pl-1">
                           {project.description}
                         </p>
 
-                        {/* Services Chips */}
-                        <div className="flex flex-wrap items-center gap-1.5 mb-5">
+                        {/* Services Chips - Uniform height block so 1-line and 2-line chips never misalign cards */}
+                        <div className="h-[48px] sm:h-[52px] flex flex-wrap content-start items-center gap-1.5 mb-2 pl-1 overflow-hidden">
                           <span className="text-[10px] text-gray-500 font-medium tracking-wide">
                             Services:
                           </span>
@@ -184,14 +184,14 @@ export default function ProjectsPage() {
                         </div>
                       </div>
 
-                      {/* Bottom Footer: Metric & CTA */}
-                      <div className="pt-4 border-t border-white/5 flex items-center justify-between">
+                      {/* Bottom Footer: Metric & CTA - Perfectly aligned in a single horizontal row */}
+                      <div className="pt-3.5 border-t border-white/10 flex items-center justify-between mt-auto pl-1 pr-1">
                         {project.stats ? (
                           <div className="flex flex-col">
-                            <span className="text-sm font-extrabold text-[#FF8A00] tracking-tight">
+                            <span className="text-sm sm:text-base font-extrabold text-[#FF8A00] tracking-tight leading-none">
                               {project.stats.metric}
                             </span>
-                            <span className="text-[10px] text-gray-400 font-medium">
+                            <span className="text-[10px] text-gray-400 font-medium mt-1 leading-none">
                               {project.stats.label}
                             </span>
                           </div>
@@ -204,7 +204,7 @@ export default function ProjectsPage() {
 
                         <Link
                           href="/#contact"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#FF8A00] hover:text-[#FFA033] transition-colors group/link"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FF8A00] hover:text-[#FFA033] transition-colors group/link"
                         >
                           <span>Discuss Project</span>
                           <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
@@ -258,3 +258,4 @@ export default function ProjectsPage() {
     </div>
   );
 }
+
