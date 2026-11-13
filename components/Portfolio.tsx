@@ -186,9 +186,9 @@ export default function Portfolio() {
           {/* RIGHT SHOWCASE: Upward Auto-Rotating 3-Card Carousel  */}
           {/* ==================================================== */}
           <div
-            className="w-full lg:w-[65%] xl:w-[64%] relative overflow-hidden"
+            className="w-full lg:w-[65%] xl:w-[64%] relative overflow-hidden py-1 px-2 sm:px-3"
             style={{
-              height: `${3 * CARD_HEIGHT + 2 * CARD_GAP}px`, // Exactly 538px (3 cards visible at a time)
+              height: `${3 * CARD_HEIGHT + 2 * CARD_GAP + 8}px`, // Comfortable height with padding
             }}
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
@@ -217,23 +217,23 @@ export default function Portfolio() {
                     style={{
                       height: `${CARD_HEIGHT}px`,
                       filter: isHovered
-                        ? "drop-shadow(0 0 4px rgba(255, 138, 0, 0.35)) drop-shadow(0 0 4px rgba(193, 58, 255, 0.35))"
-                        : "none",
+                        ? "drop-shadow(0 0 10px rgba(255, 138, 0, 0.5)) drop-shadow(0 0 10px rgba(193, 58, 255, 0.35))"
+                        : "drop-shadow(0 0 5px rgba(255, 138, 0, 0.2))",
                       transition: "filter 0.3s ease",
                     }}
                     className="relative group shrink-0"
                   >
-                    {/* Layer 1: Curved Parallelogram Gradient Border with Rounded Corners */}
+                    {/* Layer 1: High-Contrast Slanted Gradient Border with Curved Corners */}
                     <div
-                      className="relative p-[1px] portfolio-curved-card rounded-[20px] transition-all duration-300 w-full h-full overflow-hidden"
+                      className="relative p-[1.5px] portfolio-curved-card rounded-[22px] transition-all duration-300 w-full h-full overflow-hidden shadow-[0_0_15px_rgba(255,138,0,0.18)]"
                       style={{
                         background: isHovered
-                          ? "linear-gradient(135deg, #FF8A00 0%, #C13AFF 100%)"
-                          : "linear-gradient(135deg, rgba(255, 138, 0, 0.45) 0%, rgba(193, 58, 255, 0.45) 100%)",
+                          ? "linear-gradient(135deg, #FF8A00 0%, #FFA834 45%, #D84AFF 100%)"
+                          : "linear-gradient(135deg, #FF8A00 0%, rgba(255, 138, 0, 0.85) 45%, #C13AFF 100%)",
                       }}
                     >
                       {/* Layer 2: Inner Dark Black Transparent Card Fill with Smooth Curved Corners */}
-                      <div className={`relative backdrop-blur-2xl rounded-[19px] overflow-hidden w-full h-full flex flex-col justify-between transition-colors duration-300 ${isHovered ? "bg-[#09090E]/98" : "bg-[#07070A]/95"}`}>
+                      <div className={`relative backdrop-blur-2xl rounded-[20.5px] overflow-hidden w-full h-full flex flex-col justify-between transition-colors duration-300 ${isHovered ? "bg-[#09090E]/98" : "bg-[#07070A]/95"}`}>
                         
                         {/* 3D Artwork Illustration positioned on the Right (Counter-skewed so it stays upright) */}
                         <div className="absolute right-2 sm:right-6 top-2 bottom-2 w-[38%] sm:w-[36%] pointer-events-none flex items-center justify-end z-20 portfolio-curved-content">
@@ -250,7 +250,7 @@ export default function Portfolio() {
                         </div>
 
                         {/* Card Content (Left Side) - Counter-skewed so text is 100% level and crisp */}
-                        <div className="relative z-20 max-w-full sm:max-w-[62%] lg:max-w-[64%] pl-6 sm:pl-8 lg:pl-10 py-3.5 sm:py-4 pr-4 flex flex-col justify-between h-full portfolio-curved-content">
+                        <div className="relative z-20 max-w-full sm:max-w-[62%] lg:max-w-[64%] pl-7 sm:pl-9 lg:pl-11 py-3.5 sm:py-4 pr-4 flex flex-col justify-between h-full portfolio-curved-content">
                           <div>
                             {/* Badges Row */}
                             <div className="flex flex-wrap items-center gap-2 mb-1.5">

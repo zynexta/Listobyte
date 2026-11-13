@@ -348,21 +348,21 @@
 
 /* Curved Slanted Card Geometry for Portfolio (Smooth Rounded Corners) */
 .portfolio-curved-card {
-  transform: skewX(-3.5deg);
-  border-radius: 20px;
+  transform: skewX(-7deg);
+  border-radius: 22px;
 }
 
 .portfolio-curved-content {
-  transform: skewX(3.5deg);
+  transform: skewX(7deg);
 }
 
 @media (max-width: 639px) {
   .portfolio-curved-card {
-    transform: skewX(-2.5deg);
-    border-radius: 16px;
+    transform: skewX(-5deg);
+    border-radius: 18px;
   }
   .portfolio-curved-content {
-    transform: skewX(2.5deg);
+    transform: skewX(5deg);
   }
 }
 
