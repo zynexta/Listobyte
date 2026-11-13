@@ -10,9 +10,9 @@ export default function Portfolio() {
   const [isJumping, setIsJumping] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
 
-  const CARD_HEIGHT = 170; // px
+  const CARD_HEIGHT = 182; // px
   const CARD_GAP = 14;     // px
-  const CARD_PITCH = CARD_HEIGHT + CARD_GAP; // 184px
+  const CARD_PITCH = CARD_HEIGHT + CARD_GAP; // 196px
 
   const caseStudies = [
     {
@@ -274,10 +274,10 @@ export default function Portfolio() {
                       height: `${CARD_HEIGHT}px`,
                       filter: isHovered
                         ? "drop-shadow(-10px 0 24px rgba(255, 138, 0, 0.6)) drop-shadow(10px 0 24px rgba(193, 58, 255, 0.6))"
-                        : "drop-shadow(-6px 0 15px rgba(255, 138, 0, 0.3)) drop-shadow(6px 0 15px rgba(193, 58, 255, 0.3))",
+                        : "none",
                       transform: isHovered
-                        ? "perspective(1200px) rotateY(-0.5deg) translateX(8px) scale(1.015)"
-                        : "perspective(1200px) rotateY(-1.5deg) rotateX(0.4deg)",
+                        ? "translateX(8px) scale(1.015)"
+                        : "none",
                       transition:
                         "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease",
                     }}
@@ -309,44 +309,46 @@ export default function Portfolio() {
                         </div>
 
                         {/* Card Content (Left Side) */}
-                        <div className="relative z-20 max-w-full sm:max-w-[62%] lg:max-w-[64%] pl-10 sm:pl-14 lg:pl-16 py-4 sm:py-5 pr-4">
-                          {/* Badges Row */}
-                          <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                            <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-white/[0.07] border border-white/10 text-gray-200">
-                              {study.category}
-                            </span>
-                            <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-[#FF8A00]/10 border border-[#FF8A00]/30 text-[#FF8A00]">
-                              {study.status}
-                            </span>
-                          </div>
-
-                          {/* Title */}
-                          <h3 className="text-base sm:text-lg lg:text-[19px] font-bold text-white tracking-tight leading-tight mb-1 group-hover:text-white transition-colors">
-                            {study.name}
-                          </h3>
-
-                          {/* Description */}
-                          <p className="text-[11px] sm:text-xs text-gray-400 font-normal leading-relaxed mb-2 line-clamp-2 max-w-md">
-                            {study.description}
-                          </p>
-
-                          {/* Services Chips in ONE clean horizontal row */}
-                          <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
-                            <span className="text-[10px] text-gray-500 font-medium tracking-wide">
-                              Services:
-                            </span>
-                            {study.services.map((srv) => (
-                              <span
-                                key={srv}
-                                className="text-[10px] font-medium text-gray-300 px-2 py-0.5 bg-white/[0.04] border border-white/5"
-                              >
-                                {srv}
+                        <div className="relative z-20 max-w-full sm:max-w-[62%] lg:max-w-[64%] pl-10 sm:pl-14 lg:pl-16 py-3.5 sm:py-4 pr-4 flex flex-col justify-between h-full">
+                          <div>
+                            {/* Badges Row */}
+                            <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                              <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-white/[0.07] border border-white/10 text-gray-200">
+                                {study.category}
                               </span>
-                            ))}
+                              <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-[#FF8A00]/10 border border-[#FF8A00]/30 text-[#FF8A00]">
+                                {study.status}
+                              </span>
+                            </div>
+
+                            {/* Title */}
+                            <h3 className="text-base sm:text-lg lg:text-[18px] font-bold text-white tracking-tight leading-tight mb-1 group-hover:text-white transition-colors">
+                              {study.name}
+                            </h3>
+
+                            {/* Description */}
+                            <p className="text-[11px] sm:text-xs text-gray-400 font-normal leading-relaxed mb-1.5 line-clamp-2 max-w-md">
+                              {study.description}
+                            </p>
+
+                            {/* Services Chips in ONE clean horizontal row */}
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="text-[10px] text-gray-500 font-medium tracking-wide">
+                                Services:
+                              </span>
+                              {study.services.map((srv) => (
+                                <span
+                                  key={srv}
+                                  className="text-[10px] font-medium text-gray-300 px-2 py-0.5 bg-white/[0.04] border border-white/5"
+                                >
+                                  {srv}
+                                </span>
+                              ))}
+                            </div>
                           </div>
 
                           {/* CTA Link */}
-                          <div>
+                          <div className="pt-1">
                             <a
                               href="#contact"
                               className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-[#FF8A00] hover:text-[#FFA033] transition-colors group/link"
