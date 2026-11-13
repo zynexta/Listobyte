@@ -255,9 +255,9 @@ export default function Portfolio() {
                       : "opacity-100"
                   }`}
                 >
-                  {/* Layer 1: Sharp 4-Point Parallelogram Gradient Border */}
+                  {/* Layer 1: Sharp 4-Point Parallelogram Gradient Border (Single 1px line) */}
                   <div
-                    className="relative p-[1.2px] portfolio-sharp-parallelogram transition-all duration-300"
+                    className="relative p-[1px] portfolio-sharp-parallelogram transition-all duration-300"
                     style={{
                       background: "linear-gradient(135deg, #FF8A00 0%, #C13AFF 100%)",
                     }}
@@ -266,27 +266,6 @@ export default function Portfolio() {
                     <div
                       className="relative bg-[#07070A]/95 backdrop-blur-2xl portfolio-sharp-parallelogram overflow-hidden min-h-[160px] sm:min-h-[165px] lg:min-h-[170px] flex flex-col justify-between"
                     >
-                      {/* Precision SVG Border Stroke Layer with 4 Sharp Pointed Vertices */}
-                      <svg
-                        className="absolute inset-0 w-full h-full pointer-events-none z-30"
-                        preserveAspectRatio="none"
-                        viewBox="0 0 1000 200"
-                      >
-                        <defs>
-                          <linearGradient id={`polyBorderGrad-${index}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="#FF8A00" />
-                            <stop offset="100%" stopColor="#C13AFF" />
-                          </linearGradient>
-                        </defs>
-                        <polygon
-                          points="60,0 1000,0 940,200 0,200"
-                          fill="none"
-                          stroke={`url(#polyBorderGrad-${index})`}
-                          strokeWidth="1.2"
-                          vector-effect="non-scaling-stroke"
-                        />
-                      </svg>
-
                       {/* 3D Artwork Illustration positioned on the Right */}
                       <div className="absolute right-2 sm:right-6 top-2 bottom-2 w-[38%] sm:w-[36%] pointer-events-none flex items-center justify-end z-20">
                         <div className="relative w-full h-full">
