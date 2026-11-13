@@ -273,13 +273,9 @@ export default function Portfolio() {
                     style={{
                       height: `${CARD_HEIGHT}px`,
                       filter: isHovered
-                        ? "drop-shadow(-10px 0 24px rgba(255, 138, 0, 0.6)) drop-shadow(10px 0 24px rgba(193, 58, 255, 0.6))"
+                        ? "drop-shadow(0 0 4px rgba(255, 138, 0, 0.35)) drop-shadow(0 0 4px rgba(193, 58, 255, 0.35))"
                         : "none",
-                      transform: isHovered
-                        ? "translateX(8px) scale(1.015)"
-                        : "none",
-                      transition:
-                        "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease",
+                      transition: "filter 0.3s ease",
                     }}
                     className="relative group shrink-0"
                   >
@@ -287,12 +283,13 @@ export default function Portfolio() {
                     <div
                       className="relative p-[1px] portfolio-sharp-parallelogram transition-all duration-300 w-full h-full"
                       style={{
-                        background:
-                          "linear-gradient(135deg, #FF8A00 0%, #C13AFF 100%)",
+                        background: isHovered
+                          ? "linear-gradient(135deg, #FF8A00 0%, #C13AFF 100%)"
+                          : "linear-gradient(135deg, rgba(255, 138, 0, 0.45) 0%, rgba(193, 58, 255, 0.45) 100%)",
                       }}
                     >
                       {/* Layer 2: Inner Dark Black Transparent Card Fill with Sharp Pointed Corners */}
-                      <div className="relative bg-[#07070A]/95 backdrop-blur-2xl portfolio-sharp-parallelogram overflow-hidden w-full h-full flex flex-col justify-between">
+                      <div className={`relative backdrop-blur-2xl portfolio-sharp-parallelogram overflow-hidden w-full h-full flex flex-col justify-between transition-colors duration-300 ${isHovered ? "bg-[#09090E]/98" : "bg-[#07070A]/95"}`}>
                         
                         {/* 3D Artwork Illustration positioned on the Right */}
                         <div className="absolute right-2 sm:right-6 top-2 bottom-2 w-[38%] sm:w-[36%] pointer-events-none flex items-center justify-end z-20">
