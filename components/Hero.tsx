@@ -8,19 +8,19 @@ import PerspectiveGrid from "@/components/PerspectiveGrid";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[100svh] lg:h-[100svh] lg:min-h-0 bg-[#000000] flex items-center overflow-hidden">
+    <section className="relative min-h-[100svh] lg:h-[100svh] lg:min-h-0 bg-[#000000] flex items-start lg:items-center overflow-hidden">
       
       {/* Localized Animated Perspective Grid (Behind right-side 3D visual) */}
       <PerspectiveGrid />
 
-      <div className="max-w-[1440px] w-full mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 relative z-10 pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-14 lg:pb-0">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-4 items-center">
+      <div className="max-w-[1440px] w-full mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 relative z-10 pt-[78px] xs:pt-[82px] sm:pt-24 lg:pt-14 pb-8 sm:pb-12 lg:pb-0">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-4 items-center">
           
           {/* ================= LEFT COLUMN: HERO CONTENT ================= */}
           <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-start text-left z-20">
             
             {/* Main Headline (Exact 3-line hierarchy from reference) */}
-            <h1 className="text-[30px] xs:text-[34px] sm:text-[44px] md:text-[50px] lg:text-[42px] xl:text-[48px] 2xl:text-[54px] font-extrabold tracking-tight leading-[1.1] sm:leading-[1.12] lg:leading-[1.08] mb-4 sm:mb-5 xl:mb-6">
+            <h1 className="text-[30px] xs:text-[34px] sm:text-[44px] md:text-[50px] lg:text-[42px] xl:text-[48px] 2xl:text-[54px] font-extrabold tracking-tight leading-[1.1] sm:leading-[1.12] lg:leading-[1.08] mb-3.5 sm:mb-5 xl:mb-6">
               <span className="text-white block sm:whitespace-nowrap">
                 Building the Future
               </span>
@@ -33,7 +33,7 @@ export default function Hero() {
             </h1>
 
             {/* Mobile Static Description (Clean, readable, matching reference image) */}
-            <p className="block lg:hidden text-[#BDBDBD] text-xs xs:text-[13px] sm:text-sm leading-relaxed font-normal mb-6 max-w-lg">
+            <p className="block lg:hidden text-[#BDBDBD] text-xs xs:text-[13px] sm:text-sm leading-relaxed font-normal mb-5 sm:mb-6 max-w-lg">
               From crypto marketing and exchange listing support to blockchain development and strategic growth, we bring the expertise and connections needed to move your project forward.
             </p>
 
@@ -61,7 +61,7 @@ export default function Hero() {
             </div>
 
             {/* CTA Buttons: Side-by-side on mobile, preserved on desktop */}
-            <div className="w-full max-w-[480px] grid grid-cols-2 gap-2.5 sm:gap-4 mb-4 sm:mb-6 lg:mb-0 lg:flex lg:flex-wrap lg:items-center lg:gap-4 sm:lg:gap-5">
+            <div className="w-full max-w-[480px] grid grid-cols-2 gap-2.5 sm:gap-4 mb-3 sm:mb-6 lg:mb-0 lg:flex lg:flex-wrap lg:items-center lg:gap-4 sm:lg:gap-5">
               {/* Button 1: Contact Us */}
               <a
                 href="/#contact"
@@ -92,8 +92,8 @@ export default function Hero() {
           </div>
 
           {/* ================= RIGHT COLUMN: 3D WEB3 VISUAL ================= */}
-          <div className="lg:col-span-6 xl:col-span-6 flex items-center justify-center lg:justify-end mt-4 sm:mt-6 lg:mt-0 lg:translate-x-10 xl:translate-x-16 2xl:translate-x-24">
-            <div className="relative w-full max-w-[480px] sm:max-w-[560px] lg:max-w-[700px] xl:max-w-[800px] 2xl:max-w-[900px] aspect-[1024/682] lg:scale-105 xl:scale-110 lg:origin-right mx-auto lg:mx-0">
+          <div className="lg:col-span-6 xl:col-span-6 flex items-center justify-center lg:justify-end mt-2 xs:mt-3 sm:mt-6 lg:mt-0 lg:translate-x-10 xl:translate-x-16 2xl:translate-x-24">
+            <div className="relative w-[calc(100%+1.5rem)] -mx-3 xs:w-[calc(100%+2rem)] xs:-mx-4 sm:w-full sm:mx-auto max-w-[520px] xs:max-w-[560px] sm:max-w-[620px] lg:max-w-[700px] xl:max-w-[800px] 2xl:max-w-[900px] aspect-[1024/682] scale-[1.10] xs:scale-[1.15] sm:scale-100 lg:scale-105 xl:scale-110 origin-center lg:origin-right mx-auto lg:mx-0">
               <Image
                 src="/images/listobyte-3d-visual.png"
                 alt="Futuristic orange Web3 globe with Bitcoin, Ethereum and Listobyte emblem, floating technology panels and illuminated glass platform."
