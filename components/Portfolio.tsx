@@ -47,7 +47,7 @@ export default function Portfolio() {
     >
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 -left-40 w-[500px] h-[500px] bg-[#FF8A00]/5 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-40 w-[500px] h-[500px] bg-[#9333EA]/6 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute bottom-1/4 -right-40 w-[500px] h-[500px] bg-[#C13AFF]/6 rounded-full blur-[150px] pointer-events-none" />
 
       {/* Main Section Container: Exactly 1440px max width */}
       <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 relative z-10">
@@ -227,7 +227,7 @@ export default function Portfolio() {
           </div>
 
           {/* ==================================================== */}
-          {/* RIGHT PROJECT SHOWCASE: Asymmetric Parallelogram Cards */}
+          {/* RIGHT PROJECT SHOWCASE: Sharp Angular Parallelograms */}
           {/* ==================================================== */}
           <div className="w-full lg:w-[65%] xl:w-[calc(66%-2.5rem)] flex flex-col gap-3 sm:gap-3.5 justify-between">
             {caseStudies.map((study, index) => {
@@ -241,11 +241,11 @@ export default function Portfolio() {
                   onMouseLeave={() => setHoveredIndex(null)}
                   style={{
                     filter: isHovered
-                      ? "drop-shadow(0 0 22px rgba(255, 138, 0, 0.45)) drop-shadow(0 0 32px rgba(147, 51, 234, 0.35))"
-                      : "drop-shadow(0 0 14px rgba(255, 138, 0, 0.18)) drop-shadow(0 0 18px rgba(147, 51, 234, 0.12))",
+                      ? "drop-shadow(-10px 0 24px rgba(255, 138, 0, 0.55)) drop-shadow(10px 0 24px rgba(193, 58, 255, 0.55))"
+                      : "drop-shadow(-6px 0 14px rgba(255, 138, 0, 0.28)) drop-shadow(6px 0 14px rgba(193, 58, 255, 0.28))",
                     transform: isHovered
                       ? "perspective(1200px) rotateY(-0.5deg) translateX(8px) scale(1.015)"
-                      : "perspective(1200px) rotateY(-2deg) rotateX(0.5deg)",
+                      : "perspective(1200px) rotateY(-1.5deg) rotateX(0.4deg)",
                     transition:
                       "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease, opacity 0.35s ease",
                   }}
@@ -255,86 +255,102 @@ export default function Portfolio() {
                       : "opacity-100"
                   }`}
                 >
-                  {/* Outer Asymmetric Skewed Parallelogram / Trapezoid Background & Gradient Border Layer */}
+                  {/* Outer 1px Electric Orange to Purple Gradient Border */}
                   <div
-                    className="absolute inset-0 rounded-[26px] p-[1.5px] transition-all duration-400 sm:[transform:skew(-5deg,-0.8deg)] pointer-events-none"
+                    className="relative p-[1px] portfolio-sharp-polygon transition-all duration-300"
                     style={{
-                      background:
-                        "linear-gradient(135deg, #FF8A00 0%, rgba(255, 138, 0, 0.45) 30%, rgba(147, 51, 234, 0.4) 70%, #9333EA 100%)",
+                      background: "linear-gradient(135deg, #FF8A00 0%, #C13AFF 100%)",
                     }}
                   >
-                    {/* Inner Dark Glassmorphic Card Fill */}
-                    <div className="w-full h-full bg-[#09090D] backdrop-blur-2xl rounded-[24.5px]" />
-                  </div>
-
-                  {/* Inner Card Content (100% Undistorted, Crisp, Straight & Readable) */}
-                  <div className="relative z-10 p-4 sm:p-5 lg:py-4 lg:px-7 min-h-[160px] sm:min-h-[165px] lg:min-h-[170px] flex flex-col justify-between">
-                    
-                    {/* 3D Artwork Illustration positioned on the Right */}
-                    <div className="absolute right-2 sm:right-5 top-2 bottom-2 w-[40%] sm:w-[38%] pointer-events-none flex items-center justify-end">
-                      {/* Ambient backing glow */}
-                      <div className="absolute w-32 h-32 rounded-full bg-[#9333EA]/15 blur-2xl pointer-events-none" />
-                      <div className="relative w-full h-full">
-                        <Image
-                          src={study.image}
-                          alt={study.name}
-                          fill
-                          sizes="(max-width: 768px) 45vw, 30vw"
-                          className="object-contain object-right-center group-hover:scale-108 transition-transform duration-500 ease-out drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]"
-                          priority={index === 0}
+                    {/* Inner Dark Black Transparent Card Fill */}
+                    <div
+                      className="relative bg-[#07070A]/95 backdrop-blur-2xl portfolio-sharp-polygon overflow-hidden min-h-[160px] sm:min-h-[165px] lg:min-h-[170px] flex flex-col justify-between"
+                    >
+                      {/* Precision SVG Border Stroke Layer to guarantee exact razor-sharp 1px line across all diagonal cuts */}
+                      <svg
+                        className="absolute inset-0 w-full h-full pointer-events-none z-30"
+                        preserveAspectRatio="none"
+                        viewBox="0 0 1000 200"
+                      >
+                        <defs>
+                          <linearGradient id={`polyBorderGrad-${index}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stopColor="#FF8A00" />
+                            <stop offset="100%" stopColor="#C13AFF" />
+                          </linearGradient>
+                        </defs>
+                        <polygon
+                          points="56,0 982,0 1000,18 962,182 944,200 18,200 0,182 38,18"
+                          fill="none"
+                          stroke={`url(#polyBorderGrad-${index})`}
+                          strokeWidth="1.2"
+                          vector-effect="non-scaling-stroke"
                         />
+                      </svg>
+
+                      {/* 3D Artwork Illustration positioned on the Right */}
+                      <div className="absolute right-2 sm:right-6 top-2 bottom-2 w-[38%] sm:w-[36%] pointer-events-none flex items-center justify-end z-20">
+                        <div className="relative w-full h-full">
+                          <Image
+                            src={study.image}
+                            alt={study.name}
+                            fill
+                            sizes="(max-width: 768px) 45vw, 30vw"
+                            className="object-contain object-right-center group-hover:scale-108 transition-transform duration-500 ease-out drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]"
+                            priority={index === 0}
+                          />
+                        </div>
                       </div>
-                    </div>
 
-                    {/* Card Content (Left Side) */}
-                    <div className="relative z-20 max-w-full sm:max-w-[62%] lg:max-w-[64%]">
-                      {/* Badges Row */}
-                      <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/[0.07] border border-white/10 text-gray-200">
-                          {study.category}
-                        </span>
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#FF8A00]/10 border border-[#FF8A00]/30 text-[#FF8A00]">
-                          {study.status}
-                        </span>
-                      </div>
-
-                      {/* Title */}
-                      <h3 className="text-base sm:text-lg lg:text-[19px] font-bold text-white tracking-tight leading-tight mb-1 group-hover:text-white transition-colors">
-                        {study.name}
-                      </h3>
-
-                      {/* Description */}
-                      <p className="text-[11px] sm:text-xs text-gray-400 font-normal leading-relaxed mb-2 line-clamp-2 max-w-md">
-                        {study.description}
-                      </p>
-
-                      {/* Services Chips in ONE clean horizontal row */}
-                      <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
-                        <span className="text-[10px] text-gray-500 font-medium tracking-wide">
-                          Services:
-                        </span>
-                        {study.services.map((srv) => (
-                          <span
-                            key={srv}
-                            className="text-[10px] font-medium text-gray-300 px-2 py-0.5 rounded bg-white/[0.04] border border-white/5"
-                          >
-                            {srv}
+                      {/* Card Content (Left Side) */}
+                      <div className="relative z-20 max-w-full sm:max-w-[62%] lg:max-w-[64%] pl-9 sm:pl-12 lg:pl-14 py-4 sm:py-5 pr-4">
+                        {/* Badges Row */}
+                        <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                          <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-white/[0.07] border border-white/10 text-gray-200">
+                            {study.category}
                           </span>
-                        ))}
+                          <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-[#FF8A00]/10 border border-[#FF8A00]/30 text-[#FF8A00]">
+                            {study.status}
+                          </span>
+                        </div>
+
+                        {/* Title */}
+                        <h3 className="text-base sm:text-lg lg:text-[19px] font-bold text-white tracking-tight leading-tight mb-1 group-hover:text-white transition-colors">
+                          {study.name}
+                        </h3>
+
+                        {/* Description */}
+                        <p className="text-[11px] sm:text-xs text-gray-400 font-normal leading-relaxed mb-2 line-clamp-2 max-w-md">
+                          {study.description}
+                        </p>
+
+                        {/* Services Chips in ONE clean horizontal row */}
+                        <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
+                          <span className="text-[10px] text-gray-500 font-medium tracking-wide">
+                            Services:
+                          </span>
+                          {study.services.map((srv) => (
+                            <span
+                              key={srv}
+                              className="text-[10px] font-medium text-gray-300 px-2 py-0.5 bg-white/[0.04] border border-white/5"
+                            >
+                              {srv}
+                            </span>
+                          ))}
+                        </div>
+
+                        {/* CTA Link */}
+                        <div>
+                          <a
+                            href="#contact"
+                            className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-[#FF8A00] hover:text-[#FFA033] transition-colors group/link"
+                          >
+                            <span>Discuss Similar Project</span>
+                            <ArrowUpRight className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                          </a>
+                        </div>
                       </div>
 
-                      {/* CTA Link */}
-                      <div>
-                        <a
-                          href="#contact"
-                          className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-[#FF8A00] hover:text-[#FFA033] transition-colors group/link"
-                        >
-                          <span>Discuss Similar Project</span>
-                          <ArrowUpRight className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                        </a>
-                      </div>
                     </div>
-
                   </div>
                 </div>
               );

@@ -346,39 +346,31 @@
   box-shadow: 0 10px 30px -10px rgba(255, 121, 0, 0.12);
 }
 
-/* Asymmetric Web3 Showcase Card Silhouettes */
-.portfolio-card-clip-1 {
+/* Sharp Angular Parallelogram Card Geometry */
+.portfolio-sharp-polygon {
   clip-path: polygon(
-    36px 0%,
-    calc(100% - 14px) 0%,
-    100% 14px,
-    calc(100% - 16px) calc(100% - 10px),
-    calc(100% - 26px) 100%,
-    14px 100%,
-    0% calc(100% - 14px),
-    0% 36px
-  );
-}
-
-.portfolio-card-clip-2,
-.portfolio-card-clip-3 {
-  clip-path: polygon(
-    16px 0%,
-    calc(100% - 14px) 0%,
-    100% 14px,
-    calc(100% - 16px) calc(100% - 10px),
-    calc(100% - 26px) 100%,
-    14px 100%,
-    0% calc(100% - 14px),
-    0% 16px
+    56px 0%,
+    calc(100% - 18px) 0%,
+    100% 18px,
+    calc(100% - 38px) calc(100% - 18px),
+    calc(100% - 56px) 100%,
+    18px 100%,
+    0% calc(100% - 18px),
+    38px 18px
   );
 }
 
 @media (max-width: 639px) {
-  .portfolio-card-clip-1,
-  .portfolio-card-clip-2,
-  .portfolio-card-clip-3 {
-    clip-path: none;
-    border-radius: 1.25rem;
+  .portfolio-sharp-polygon {
+    clip-path: polygon(
+      28px 0%,
+      calc(100% - 12px) 0%,
+      100% 12px,
+      calc(100% - 20px) calc(100% - 12px),
+      calc(100% - 32px) 100%,
+      12px 100%,
+      0% calc(100% - 12px),
+      20px 12px
+    );
   }
 }
