@@ -368,19 +368,19 @@
 
 /* Futuristic Slanted Parallelogram Card for Industry Presence */
 .industry-slanted-card {
-  transform: skewX(-4.5deg);
+  transform: skewX(-5deg);
 }
 
 .industry-slanted-content {
-  transform: skewX(4.5deg);
+  transform: skewX(5deg);
 }
 
 @media (max-width: 639px) {
   .industry-slanted-card {
-    transform: skewX(-3.5deg);
+    transform: skewX(-4deg);
   }
   .industry-slanted-content {
-    transform: skewX(3.5deg);
+    transform: skewX(4deg);
   }
 }
 

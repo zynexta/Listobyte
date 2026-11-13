@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Globe, MapPin, Calendar, ArrowUpRight, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Globe, MapPin, Calendar, ArrowUpRight, X } from "lucide-react";
 
 interface IndustryCard {
   id: number;
@@ -14,7 +14,6 @@ interface IndustryCard {
 
 export default function IndustryGallery() {
   const [activeImage, setActiveImage] = useState<IndustryCard | null>(null);
-  const [activeDot, setActiveDot] = useState(0);
 
   const cards: IndustryCard[] = [
     {
@@ -83,26 +82,18 @@ export default function IndustryGallery() {
       {/* ================= 2. 5 EQUAL-SIZED CARDS IN ONE ROW ================= */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* --- DESKTOP & TABLET: 5 SLANTED CARDS IN ONE ROW WITH SIDE NAVIGATION --- */}
-        <div className="relative">
-          {/* Circular Left Arrow Button (as shown in design) */}
-          <button
-            type="button"
-            onClick={() => setActiveDot((prev) => (prev > 0 ? prev - 1 : 2))}
-            aria-label="Previous"
-            className="hidden xl:flex absolute -left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-white/20 bg-black/80 hover:border-[#FF8A00] text-gray-300 hover:text-[#FF8A00] items-center justify-center transition-all shadow-[0_0_15px_rgba(0,0,0,0.8)] backdrop-blur-md cursor-pointer hover:scale-105"
-          >
-            <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
-          </button>
-
-          {/* 5 Slanted Cards Grid */}
-          <div className="hidden md:grid md:grid-cols-3 xl:grid-cols-5 gap-3.5 lg:gap-4 xl:gap-4.5 items-stretch px-1">
-            {cards.map((card) => (
-              <div
-                key={card.id}
-                onClick={() => setActiveImage(card)}
-                className="industry-slanted-card group relative flex flex-col justify-between rounded-[22px] overflow-hidden bg-[#0A0A0A] border border-[#FF8A00]/70 hover:border-[#FF8A00] shadow-[0_0_16px_rgba(255,138,0,0.2)] hover:shadow-[0_0_35px_rgba(255,138,0,0.5)] hover:-translate-y-2 transition-all duration-300 ease-out cursor-pointer"
-              >
+        {/* --- DESKTOP & TABLET: 5 SLANTED CARDS WITH VIVID ORANGE GLOWING BORDER --- */}
+        <div className="hidden md:grid md:grid-cols-3 xl:grid-cols-5 gap-3.5 lg:gap-4 xl:gap-5 items-stretch px-1">
+          {cards.map((card) => (
+            <div
+              key={card.id}
+              onClick={() => setActiveImage(card)}
+              className="industry-slanted-card group relative p-[1.5px] rounded-[22px] transition-all duration-300 hover:-translate-y-2 cursor-pointer shadow-[0_0_20px_rgba(255,138,0,0.3)] hover:shadow-[0_0_38px_rgba(255,138,0,0.65)]"
+              style={{
+                background: "linear-gradient(135deg, #FF8A00 0%, #FFA834 45%, #FF7900 100%)",
+              }}
+            >
+              <div className="relative w-full h-full rounded-[20.5px] overflow-hidden bg-[#0A0A0A] flex flex-col justify-between">
                 {/* Top Half: Slanted Photo Container */}
                 <div className="relative w-full aspect-[16/11] overflow-hidden bg-black/60">
                   <Image
@@ -146,61 +137,56 @@ export default function IndustryGallery() {
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
-
-          {/* Circular Right Arrow Button (as shown in design) */}
-          <button
-            type="button"
-            onClick={() => setActiveDot((prev) => (prev < 2 ? prev + 1 : 0))}
-            aria-label="Next"
-            className="hidden xl:flex absolute -right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-white/20 bg-black/80 hover:border-[#FF8A00] text-gray-300 hover:text-[#FF8A00] items-center justify-center transition-all shadow-[0_0_15px_rgba(0,0,0,0.8)] backdrop-blur-md cursor-pointer hover:scale-105"
-          >
-            <ChevronRight className="w-5 h-5 stroke-[2.5]" />
-          </button>
+            </div>
+          ))}
         </div>
 
-        {/* --- MOBILE: SWIPEABLE HORIZONTAL CAROUSEL WITH SLANTED CARDS --- */}
-        <div className="md:hidden flex overflow-x-auto snap-x snap-mandatory gap-4 px-3 pb-6 pt-2 scrollbar-none">
+        {/* --- MOBILE: SWIPEABLE HORIZONTAL CAROUSEL WITH VIVID ORANGE BORDERS --- */}
+        <div className="md:hidden flex overflow-x-auto snap-x snap-mandatory gap-4 px-3 pb-4 pt-1 scrollbar-none">
           {cards.map((card) => (
             <div
               key={card.id}
               onClick={() => setActiveImage(card)}
-              className="industry-slanted-card snap-center shrink-0 w-[80vw] max-w-[285px] rounded-[20px] overflow-hidden bg-[#0A0A0A] border border-[#FF8A00]/70 shadow-[0_0_15px_rgba(255,138,0,0.25)] flex flex-col justify-between cursor-pointer active:scale-[0.98] transition-transform"
+              className="industry-slanted-card snap-center shrink-0 w-[80vw] max-w-[285px] p-[1.5px] rounded-[20px] shadow-[0_0_18px_rgba(255,138,0,0.3)] flex flex-col justify-between cursor-pointer active:scale-[0.98] transition-transform"
+              style={{
+                background: "linear-gradient(135deg, #FF8A00 0%, #FFA834 45%, #FF7900 100%)",
+              }}
             >
-              <div className="relative w-full aspect-[16/10] overflow-hidden bg-black/60">
-                <Image
-                  src={card.src}
-                  alt={card.title}
-                  fill
-                  sizes="285px"
-                  className="object-cover scale-110 industry-slanted-content"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 to-transparent pointer-events-none" />
-              </div>
-
-              <div className="p-4 flex flex-col justify-between flex-grow industry-slanted-content">
-                <div className="flex flex-col gap-1.5 mb-3">
-                  <div className="flex items-center">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-black/80 border border-[#FF8A00]/70 text-[10px] font-medium text-[#FF8A00]">
-                      <MapPin className="w-2.5 h-2.5 text-[#FF8A00] shrink-0" />
-                      <span>{card.location}</span>
-                    </span>
-                  </div>
-                  <div className="flex items-center">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#16161A]/90 border border-white/10 text-[10px] text-gray-300">
-                      <Calendar className="w-2.5 h-2.5 text-gray-400 shrink-0" />
-                      <span>{card.event}</span>
-                    </span>
-                  </div>
+              <div className="relative w-full h-full rounded-[18.5px] overflow-hidden bg-[#0A0A0A] flex flex-col justify-between">
+                <div className="relative w-full aspect-[16/10] overflow-hidden bg-black/60">
+                  <Image
+                    src={card.src}
+                    alt={card.title}
+                    fill
+                    sizes="285px"
+                    className="object-cover scale-110 industry-slanted-content"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 to-transparent pointer-events-none" />
                 </div>
 
-                <div className="flex items-end justify-between gap-2 pt-1 border-t border-white/5">
-                  <h3 className="text-xs font-bold text-white leading-snug line-clamp-2">
-                    {card.title}
-                  </h3>
-                  <div className="w-6 h-6 rounded-md border border-[#FF8A00] bg-black/60 text-[#FF8A00] flex items-center justify-center shrink-0">
-                    <ArrowUpRight className="w-3 h-3 stroke-[2.5]" />
+                <div className="p-4 flex flex-col justify-between flex-grow industry-slanted-content">
+                  <div className="flex flex-col gap-1.5 mb-3">
+                    <div className="flex items-center">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-black/80 border border-[#FF8A00]/70 text-[10px] font-medium text-[#FF8A00]">
+                        <MapPin className="w-2.5 h-2.5 text-[#FF8A00] shrink-0" />
+                        <span>{card.location}</span>
+                      </span>
+                    </div>
+                    <div className="flex items-center">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#16161A]/90 border border-white/10 text-[10px] text-gray-300">
+                        <Calendar className="w-2.5 h-2.5 text-gray-400 shrink-0" />
+                        <span>{card.event}</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-end justify-between gap-2 pt-1 border-t border-white/5">
+                    <h3 className="text-xs font-bold text-white leading-snug line-clamp-2">
+                      {card.title}
+                    </h3>
+                    <div className="w-6 h-6 rounded-md border border-[#FF8A00] bg-black/60 text-[#FF8A00] flex items-center justify-center shrink-0">
+                      <ArrowUpRight className="w-3 h-3 stroke-[2.5]" />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -208,40 +194,9 @@ export default function IndustryGallery() {
           ))}
         </div>
 
-        {/* ================= 3. BOTTOM NAVIGATION: 3 PAGINATION DOTS (PILL STYLE) ================= */}
-        <div className="flex items-center justify-center gap-2 mt-8 sm:mt-10 relative z-20">
-          <button
-            onClick={() => setActiveDot(0)}
-            aria-label="Slide 1"
-            className={`transition-all duration-300 rounded-full cursor-pointer ${
-              activeDot === 0
-                ? "w-6 h-2 bg-[#FF8A00] shadow-[0_0_10px_#FF8A00]"
-                : "w-2 h-2 bg-white/25 hover:bg-white/50"
-            }`}
-          />
-          <button
-            onClick={() => setActiveDot(1)}
-            aria-label="Slide 2"
-            className={`transition-all duration-300 rounded-full cursor-pointer ${
-              activeDot === 1
-                ? "w-6 h-2 bg-[#FF8A00] shadow-[0_0_10px_#FF8A00]"
-                : "w-2 h-2 bg-white/25 hover:bg-white/50"
-            }`}
-          />
-          <button
-            onClick={() => setActiveDot(2)}
-            aria-label="Slide 3"
-            className={`transition-all duration-300 rounded-full cursor-pointer ${
-              activeDot === 2
-                ? "w-6 h-2 bg-[#FF8A00] shadow-[0_0_10px_#FF8A00]"
-                : "w-2 h-2 bg-white/25 hover:bg-white/50"
-            }`}
-          />
-        </div>
-
       </div>
 
-      {/* ================= 4. IMAGE PREVIEW MODAL ================= */}
+      {/* ================= 3. IMAGE PREVIEW MODAL ================= */}
       {activeImage && (
         <div
           className="fixed inset-0 z-50 bg-black/90 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6"
