@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { 
   Megaphone, 
   ArrowLeftRight, 
@@ -20,57 +21,63 @@ export default function Services() {
   const services = [
     {
       number: "01",
+      slug: "crypto-web3-marketing",
+      href: "/services/crypto-web3-marketing",
       title: "Crypto & Web3 Marketing",
-      shortDesc: "Visibility, community & growth for Web3 projects.",
-      mobileDesc: "Visibility, community & growth.",
+      description:
+        "Build visibility, attract the right audience and grow your blockchain project through strategic marketing, social media, KOL campaigns, community management and growth strategies.",
       icon: Megaphone,
       image: "/images/services/service-crypto-marketing.webp",
-      tags: ["KOL Outreach", "Community Scaling", "Social Strategy"],
     },
     {
       number: "02",
+      slug: "cex-dex-listing-support",
+      href: "/services/cex-dex-listing-support",
       title: "CEX & DEX Listing Support",
-      shortDesc: "Exchange listing, guidance & go-to-market support.",
-      mobileDesc: "Exchange listing & guidance.",
+      description:
+        "Navigate the exchange listing process with strategic guidance, exchange introductions, documentation preparation and listing coordination.",
       icon: ArrowLeftRight,
       image: "/images/services/service-cex-dex-listing.webp",
-      tags: ["Tier-1 Intros", "Listing Docs", "DEX Launchpads"],
     },
     {
       number: "03",
+      slug: "blockchain-smart-contract-development",
+      href: "/services/blockchain-smart-contract-development",
       title: "Blockchain & Smart Contract Development",
-      shortDesc: "Smart contracts, dApps & Web3 platforms.",
-      mobileDesc: "Smart contracts & dApps.",
+      description:
+        "Build blockchain-powered solutions, token contracts, decentralised applications and Web3 platforms with suitable development architecture.",
       icon: Code2,
       image: "/images/services/service-blockchain-dev.webp",
-      tags: ["Solidity / EVM", "Contract Audits", "Custom dApps"],
     },
     {
       number: "04",
+      slug: "market-making-liquidity-solutions",
+      href: "/services/market-making-liquidity-solutions",
       title: "Market Making & Liquidity Solutions",
-      shortDesc: "Liquidity, market structure & trading support.",
-      mobileDesc: "Liquidity & trading support.",
+      description:
+        "Explore liquidity strategies, market structure planning and market-making support for eligible digital asset projects.",
       icon: Coins,
       image: "/images/services/service-market-making.webp",
-      tags: ["Orderbook Depth", "Liquidity Arch", "Spread Opt"],
     },
     {
       number: "05",
+      slug: "token-development-consulting",
+      href: "/services/token-development-consulting",
       title: "Token Development & Consulting",
-      shortDesc: "Tokenomics, architecture & strategic advisory.",
-      mobileDesc: "Tokenomics & advisory.",
+      description:
+        "From token architecture and tokenomics planning to deployment strategy, support your project's technical and business foundations.",
       icon: Layers3,
       image: "/images/services/service-token-dev.webp",
-      tags: ["Tokenomics", "Vesting Contracts", "Utility Design"],
     },
     {
       number: "06",
+      slug: "web3-branding-pr",
+      href: "/services/web3-branding-pr",
       title: "Web3 Branding & PR",
-      shortDesc: "Brand identity, PR & community presence.",
-      mobileDesc: "Brand identity, PR & community.",
+      description:
+        "Establish a strong project identity through brand strategy, pitch decks, public relations, press releases and communications.",
       icon: Rocket,
       image: "/images/services/service-web3-branding.webp",
-      tags: ["Crypto Media PR", "Pitch Decks", "Visual Identity"],
     },
   ];
 
@@ -96,18 +103,6 @@ export default function Services() {
       subtitle: "Exchanges, investors & partners",
     },
   ];
-
-  const handleSelectService = (serviceTitle: string) => {
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(
-        new CustomEvent("select-service", { detail: serviceTitle })
-      );
-      const contactEl = document.getElementById("contact");
-      if (contactEl) {
-        contactEl.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  };
 
   return (
     <section id="services" className="relative py-14 sm:py-18 lg:py-24 bg-[#000000] overflow-hidden select-none">
@@ -145,9 +140,10 @@ export default function Services() {
           {services.map((service) => {
             const Icon = service.icon;
             return (
-              <div
+              <Link
                 key={service.number}
-                className="group relative rounded-2xl overflow-hidden bg-[#0A0A0E]/90 hover:bg-[#111116] border border-[#FF8A00]/25 hover:border-[#FF8A00] shadow-[0_4px_20px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(255,138,0,0.25)] transition-all duration-300 hover:-translate-y-1 backdrop-blur-md p-5 sm:p-5.5 min-h-[195px] max-h-[220px] flex flex-col justify-between"
+                href={service.href}
+                className="group relative rounded-2xl overflow-hidden bg-[#0A0A0E]/90 hover:bg-[#111116] border border-[#FF8A00]/25 hover:border-[#FF8A00] shadow-[0_4px_20px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(255,138,0,0.25)] transition-all duration-300 hover:-translate-y-1 backdrop-blur-md p-5 sm:p-5.5 min-h-[220px] sm:min-h-[235px] flex flex-col justify-between"
               >
                 {/* Top Row: Icon on Left & Service Number on Right */}
                 <div className="flex items-center justify-between z-10">
@@ -159,29 +155,25 @@ export default function Services() {
                   </span>
                 </div>
 
-                {/* Content Block (constrained width so right 3D illustration breathes) */}
-                <div className="z-10 max-w-[62%] sm:max-w-[64%] my-auto pr-1">
-                  <h3 className="text-sm sm:text-[15px] lg:text-[16px] font-bold text-white mb-1.5 leading-snug group-hover:text-white transition-colors">
+                {/* Content Block (Displays the exact requested text clearly) */}
+                <div className="z-10 max-w-[65%] sm:max-w-[67%] my-auto pr-1">
+                  <h3 className="text-sm sm:text-[15px] lg:text-[16px] font-bold text-white mb-2 leading-snug group-hover:text-[#FF8A00] transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-xs text-[#9CA3AF] leading-relaxed line-clamp-2">
-                    {service.shortDesc}
+                  <p className="text-xs text-[#9CA3AF] leading-relaxed line-clamp-3 sm:line-clamp-4">
+                    {service.description}
                   </p>
                 </div>
 
-                {/* Bottom CTA: Enquire for Service Link */}
-                <div className="z-10 pt-2 border-t border-white/5 flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() => handleSelectService(service.title)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FF8A00] hover:text-[#FFA333] transition-colors cursor-pointer group/btn"
-                  >
-                    <span>Enquire for Service</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#FF8A00] transition-transform duration-300 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-0.5" />
-                  </button>
+                {/* Bottom CTA: Link to Dedicated SEO Page */}
+                <div className="z-10 pt-2.5 border-t border-white/5 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FF8A00] group-hover:text-[#FFA333] transition-colors">
+                    <span>Explore Service</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#FF8A00] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
+                  </span>
                 </div>
 
-                {/* 3D Illustration on Right Side (Screen blend mode for pure black transparency) */}
+                {/* 3D Illustration on Right Side */}
                 <div className="absolute right-0 bottom-0 w-32 h-32 sm:w-36 sm:h-36 lg:w-40 lg:h-40 pointer-events-none select-none z-0">
                   <Image
                     src={service.image}
@@ -194,7 +186,7 @@ export default function Services() {
 
                 {/* Ambient Orange Glow behind 3D art on hover */}
                 <div className="absolute right-2 bottom-2 w-24 h-24 bg-[#FF8A00]/10 rounded-full blur-2xl pointer-events-none group-hover:bg-[#FF8A00]/25 transition-all duration-300" />
-              </div>
+              </Link>
             );
           })}
         </div>
@@ -204,23 +196,23 @@ export default function Services() {
           {services.map((service) => {
             const Icon = service.icon;
             return (
-              <div
+              <Link
                 key={service.number}
-                onClick={() => handleSelectService(service.title)}
-                className="group relative h-[94px] xs:h-[100px] rounded-2xl bg-[#0A0A0E]/90 active:bg-[#13131A] border border-[#FF8A00]/30 hover:border-[#FF8A00] p-3 xs:p-3.5 flex items-center justify-between transition-all duration-200 active:scale-[0.98] cursor-pointer shadow-[0_4px_16px_rgba(0,0,0,0.5)] overflow-hidden"
+                href={service.href}
+                className="group relative min-h-[96px] rounded-2xl bg-[#0A0A0E]/90 active:bg-[#13131A] border border-[#FF8A00]/30 hover:border-[#FF8A00] p-3 xs:p-3.5 flex items-center justify-between transition-all duration-200 active:scale-[0.98] cursor-pointer shadow-[0_4px_16px_rgba(0,0,0,0.5)] overflow-hidden"
               >
                 {/* Left: Small Orange Outlined Icon */}
                 <div className="w-9 h-9 xs:w-10 xs:h-10 rounded-xl bg-[#FF8A00]/10 border border-[#FF8A00]/40 flex items-center justify-center text-[#FF8A00] shrink-0">
                   <Icon className="w-4 h-4 xs:w-5 xs:h-5 stroke-[2]" />
                 </div>
 
-                {/* Center: Service Title & 1-Line Description */}
+                {/* Center: Service Title & Description */}
                 <div className="flex-1 min-w-0 px-3 xs:px-3.5 flex flex-col justify-center text-left">
                   <h3 className="text-xs xs:text-[13px] font-bold text-white leading-tight mb-1 truncate group-hover:text-[#FF8A00] transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-[11px] text-[#8E8E93] leading-snug line-clamp-1 font-normal">
-                    {service.mobileDesc}
+                  <p className="text-[11px] text-[#8E8E93] leading-snug line-clamp-2 font-normal">
+                    {service.description}
                   </p>
                 </div>
 
@@ -237,12 +229,12 @@ export default function Services() {
                   </div>
                   <ArrowUpRight className="w-4 h-4 text-[#FF8A00] stroke-[2.5] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>
 
-        {/* ================= 4. BOTTOM CAPABILITIES STRIP (From Reference Image) ================= */}
+        {/* ================= 4. BOTTOM CAPABILITIES STRIP ================= */}
         <div className="mt-10 sm:mt-14 lg:mt-16 pt-8 sm:pt-10 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
           {capabilities.map((cap, idx) => {
             const CapIcon = cap.icon;

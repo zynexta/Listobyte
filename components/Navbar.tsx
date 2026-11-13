@@ -167,42 +167,48 @@ export default function Navbar() {
                   servicesOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-2 pointer-events-none"
                 }`}
               >
-                <a
-                  href="/#services"
+                <Link
+                  href="/services/crypto-web3-marketing"
+                  onClick={() => setServicesOpen(false)}
                   className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   Crypto & Web3 Marketing
-                </a>
-                <a
-                  href="/#services"
+                </Link>
+                <Link
+                  href="/services/cex-dex-listing-support"
+                  onClick={() => setServicesOpen(false)}
                   className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   CEX & DEX Listing Support
-                </a>
-                <a
-                  href="/#services"
+                </Link>
+                <Link
+                  href="/services/blockchain-smart-contract-development"
+                  onClick={() => setServicesOpen(false)}
                   className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   Blockchain & Smart Contracts
-                </a>
-                <a
-                  href="/#services"
+                </Link>
+                <Link
+                  href="/services/market-making-liquidity-solutions"
+                  onClick={() => setServicesOpen(false)}
                   className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   Market Making & Liquidity
-                </a>
-                <a
-                  href="/#services"
+                </Link>
+                <Link
+                  href="/services/token-development-consulting"
+                  onClick={() => setServicesOpen(false)}
                   className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   Token Development & Consulting
-                </a>
-                <a
-                  href="/#services"
+                </Link>
+                <Link
+                  href="/services/web3-branding-pr"
+                  onClick={() => setServicesOpen(false)}
                   className="block px-3 py-2 text-xs font-medium text-gray-300 hover:text-[#FF7900] hover:bg-white/5 rounded-lg transition-colors"
                 >
                   Web3 Branding & PR
-                </a>
+                </Link>
               </div>
             </div>
 
