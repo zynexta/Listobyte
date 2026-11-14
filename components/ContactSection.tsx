@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Mail, MapPin, Layers, Send, CheckCircle2, ChevronDown, Check } from "lucide-react";
+import { Mail, MapPin, Layers, Send, CheckCircle2, ChevronDown, Check, ArrowUpRight } from "lucide-react";
 
 export default function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
@@ -315,14 +315,18 @@ export default function ContactSection() {
                     />
                   </div>
 
-                  {/* Submit Button */}
-                  <div className="pt-1">
+                  {/* Submit Button: Exact Hero Signature Style */}
+                  <div className="pt-2">
                     <button
                       type="submit"
-                      className="w-full py-4 rounded-xl bg-gradient-to-r from-[#FF7900] via-[#FF8A00] to-[#FF6A00] hover:from-[#FFA033] hover:to-[#FF7900] text-sm sm:text-base font-bold text-white flex items-center justify-center gap-2.5 shadow-[0_0_25px_rgba(255,121,0,0.35)] hover:shadow-[0_0_35px_rgba(255,121,0,0.55)] transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+                      className="relative w-full py-4 rounded-xl bg-[#0E0E0E]/80 hover:bg-[#141414] border border-[#FF7900] shadow-[0_0_20px_rgba(255,121,0,0.35)] hover:shadow-[0_0_30px_rgba(255,121,0,0.55)] text-white text-sm sm:text-base font-semibold backdrop-blur-md transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] overflow-hidden group cursor-pointer flex items-center justify-center gap-3"
                     >
-                      <span className="tracking-wide">Submit Strategic Enquiry</span>
-                      <Send className="w-4 h-4 stroke-[2.5]" />
+                      {/* Sideways sliding light streak on mouse hover */}
+                      <span className="absolute inset-0 -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-[#FF7900]/30 to-transparent pointer-events-none" />
+
+                      <Send className="w-4 h-4 text-white -rotate-12 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5 relative z-10 shrink-0" />
+                      <span className="relative z-10 font-semibold tracking-wide">Submit Strategic Enquiry</span>
+                      <ArrowUpRight className="w-4 h-4 text-[#FF7900] stroke-[2.5] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 relative z-10 shrink-0" />
                     </button>
                   </div>
                 </form>

@@ -264,14 +264,18 @@ export default function BlogPreview() {
                 </div>
               </div>
 
-              {/* Action Button */}
+              {/* Action Button: Exact Hero Style with ambient orange glow & sliding light streak */}
               <div className="p-6 sm:p-8 pt-0">
                 <button
                   onClick={() => setActiveArticle(featuredArticle)}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#FF7900] to-[#FF9419] hover:from-[#FFA033] hover:to-[#FF7900] text-xs sm:text-sm font-bold text-white shadow-[0_0_20px_rgba(255,121,0,0.35)] transition-all duration-300 cursor-pointer group/btn"
+                  className="relative inline-flex items-center justify-center gap-3 px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl bg-[#0E0E0E]/80 hover:bg-[#141414] border border-[#FF7900] shadow-[0_0_20px_rgba(255,121,0,0.35)] hover:shadow-[0_0_30px_rgba(255,121,0,0.55)] text-white text-xs sm:text-sm font-semibold backdrop-blur-md transition-all duration-300 hover:scale-[1.02] active:scale-95 overflow-hidden group cursor-pointer w-full sm:w-auto"
                 >
-                  <span>Read Full Strategic Perspective</span>
-                  <ArrowUpRight className="w-4 h-4 stroke-[2.5] transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                  {/* Sideways sliding light streak on mouse hover */}
+                  <span className="absolute inset-0 -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-[#FF7900]/30 to-transparent pointer-events-none" />
+
+                  <BookOpen className="w-4 h-4 text-white transition-transform duration-300 group-hover:translate-x-0.5 relative z-10 shrink-0" />
+                  <span className="relative z-10 font-semibold tracking-wide">Read Full Strategic Perspective</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#FF7900] stroke-[2.5] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 relative z-10 shrink-0" />
                 </button>
               </div>
 
@@ -446,9 +450,11 @@ export default function BlogPreview() {
                 <a
                   href="#contact"
                   onClick={() => setActiveArticle(null)}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FF7900] to-[#FF9419] text-xs font-bold text-white text-center shadow-[0_0_15px_rgba(255,121,0,0.3)] hover:scale-[1.02] transition-all cursor-pointer"
+                  className="relative inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-[#0E0E0E]/80 hover:bg-[#141414] border border-[#FF7900] shadow-[0_0_20px_rgba(255,121,0,0.35)] hover:shadow-[0_0_30px_rgba(255,121,0,0.55)] text-white text-xs font-semibold backdrop-blur-md transition-all duration-300 hover:scale-[1.02] active:scale-95 overflow-hidden group cursor-pointer w-full sm:w-auto"
                 >
-                  Initiate Project Advisory ↗
+                  <span className="absolute inset-0 -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-[#FF7900]/30 to-transparent pointer-events-none" />
+                  <span className="relative z-10 font-semibold">Initiate Project Advisory</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#FF7900] stroke-[2.5] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 relative z-10" />
                 </a>
               </div>
 
