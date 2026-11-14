@@ -346,32 +346,16 @@
   box-shadow: 0 10px 30px -10px rgba(255, 121, 0, 0.12);
 }
 
-/* Curved Slanted Card Geometry for Portfolio (Smooth Rounded Corners & Crisp Text) */
+/* Curved Slanted Card Background Geometry for Portfolio (Smooth Rounded Corners) */
 .portfolio-curved-card {
-  transform: skewX(-7deg) translateZ(0);
+  transform: skewX(-7deg);
   border-radius: 22px;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-
-.portfolio-curved-content {
-  transform: skewX(7deg) translateZ(0);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  text-rendering: optimizeLegibility;
 }
 
 @media (max-width: 639px) {
   .portfolio-curved-card {
-    transform: skewX(-5deg) translateZ(0);
+    transform: skewX(-5deg);
     border-radius: 18px;
-  }
-  .portfolio-curved-content {
-    transform: skewX(5deg) translateZ(0);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
 }
 
