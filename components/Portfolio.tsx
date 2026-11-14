@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Layers, Users, BarChart3, ChevronUp, ChevronDown, LayoutGrid } from "lucide-react";
@@ -17,12 +17,67 @@ export default function Portfolio() {
   const CARD_PITCH = CARD_HEIGHT + CARD_GAP; // 196px
 
   const caseStudies = projectsData;
+  const totalCards = caseStudies.length; // 6
 
   // Clone first 3 cards at the end for an infinite upward slide loop
   const displayStudies = [...caseStudies, ...caseStudies.slice(0, 3)];
-  const totalCards = caseStudies.length; // 6
 
-  // Auto-rotate upwards every 2.2s when not paused (Faster, smoother rotation)
+  const handleNext = useCallback(() => {
+    setIsJumping(false);
+    setCurrentIndex((prev) => {
+      if (prev >= totalCards) {
+        return 1;
+      }
+      return prev + 1;
+    });
+  }, [totalCards]);
+
+  const handlePrev = useCallback(() => {
+    setIsJumping(false);
+    setCurrentIndex((prev) => {
+      if (prev <= 0) {
+        return totalCards - 1;
+      }
+      return prev - 1;
+    });
+  }, [totalCards]);
+
+  const goToIndex = useCallback((i: number) => {
+    setIsJumping(false);
+    setCurrentIndex(i);
+  }, []);
+
+  // Guaranteed Infinite Jump: When reaching duplicate cards (index >= totalCards),
+  // wait 550ms for the slide transition to complete, then silently snap to index 0
+  useEffect(() => {
+    if (currentIndex >= totalCards) {
+      const snapTimer = setTimeout(() => {
+        setIsJumping(true);
+        setCurrentIndex(0);
+
+        const resetTimer = setTimeout(() => {
+          setIsJumping(false);
+        }, 50);
+
+        return () => clearTimeout(resetTimer);
+      }, 550);
+
+      return () => clearTimeout(snapTimer);
+    }
+  }, [currentIndex, totalCards]);
+
+  // TransitionEnd helper for fast immediate snap
+  const handleTransitionEnd = () => {
+    if (currentIndex >= totalCards) {
+      setIsJumping(true);
+      setCurrentIndex(0);
+      setTimeout(() => {
+        setIsJumping(false);
+      }, 50);
+    }
+  };
+
+  // Continuous Auto-rotate upwards every 2.2s when not paused
   useEffect(() => {
     if (isPaused) return;
 
@@ -31,40 +86,38 @@ export default function Portfolio() {
     }, 2200);
 
     return () => clearInterval(timer);
-  }, [isPaused, currentIndex]);
+  }, [isPaused, handleNext]);
 
-  const handleNext = () => {
-    if (isJumping) return;
-    setCurrentIndex((prev) => prev + 1);
-  };
-
-  const handlePrev = () => {
-    if (isJumping) return;
-    if (currentIndex === 0) {
-      setIsJumping(true);
-      setCurrentIndex(totalCards);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
+  // Tab Visibility change listener: Pauses when user switches tab,
+  // cleanly snaps to valid index without visual drift when tab becomes active
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        setIsPaused(true);
+      } else {
+        setIsJumping(true);
+        setCurrentIndex((prev) => prev % totalCards);
+        setTimeout(() => {
           setIsJumping(false);
-          setCurrentIndex(totalCards - 1);
-        });
-      });
-    } else {
-      setCurrentIndex((prev) => prev - 1);
+          setIsPaused(false);
+        }, 60);
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
+  }, [totalCards]);
+
+  // Only pause on desktop devices with an active mouse hover
+  // (Prevents mobile touch events from permanently freezing rotation)
+  const handleMouseEnter = () => {
+    if (typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      setIsPaused(true);
     }
   };
 
-  // Seamless jump when we reach the cloned set
-  const handleTransitionEnd = () => {
-    if (currentIndex >= totalCards) {
-      setIsJumping(true);
-      setCurrentIndex(0);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setIsJumping(false);
-        });
-      });
-    }
+  const handleMouseLeave = () => {
+    setIsPaused(false);
   };
 
   const activeDotIndex = currentIndex % totalCards;
@@ -141,16 +194,13 @@ export default function Portfolio() {
               </div>
             </div>
 
-            {/* Carousel Navigation Indicators */}
+            {/* Desktop Carousel Navigation Indicators */}
             <div className="hidden lg:flex items-center gap-3 pt-2">
               <div className="flex items-center gap-1.5">
                 {caseStudies.map((_, i) => (
                   <button
                     key={i}
-                    onClick={() => {
-                      setIsJumping(false);
-                      setCurrentIndex(i);
-                    }}
+                    onClick={() => goToIndex(i)}
                     className={`h-1.5 rounded-full transition-all duration-300 ${
                       activeDotIndex === i
                         ? "w-7 bg-[#FF8A00] shadow-[0_0_10px_#FF8A00]"
@@ -160,7 +210,7 @@ export default function Portfolio() {
                   />
                 ))}
               </div>
-              <span className="text-[11px] text-gray-500 font-mono ml-2">
+              <span className="text-[11px] text-gray-400 font-mono ml-2">
                 0{activeDotIndex + 1} / 0{totalCards}
               </span>
               <div className="flex items-center gap-1 ml-auto">
@@ -185,123 +235,173 @@ export default function Portfolio() {
           {/* ==================================================== */}
           {/* RIGHT SHOWCASE: Upward Auto-Rotating 3-Card Carousel  */}
           {/* ==================================================== */}
-          <div
-            className="w-full lg:w-[65%] xl:w-[64%] relative overflow-hidden py-1 px-2 sm:px-3"
-            style={{
-              height: `${3 * CARD_HEIGHT + 2 * CARD_GAP + 8}px`, // Comfortable height with padding
-            }}
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-          >
-            {/* Sliding Track - Moves Upwards One by One */}
+          <div className="w-full lg:w-[65%] xl:w-[64%] flex flex-col">
+            
+            {/* Mobile Responsive Showcase Header & Indicator Bar */}
+            <div className="flex lg:hidden items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#0B0B10]/90 border border-white/10 backdrop-blur-md mb-3 shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+              {/* Left: Pulsing Live Indicator */}
+              <div className="flex items-center gap-2">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF8A00] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF8A00]"></span>
+                </span>
+                <span className="text-[11px] font-bold text-white tracking-wider uppercase">
+                  Featured Cases
+                </span>
+              </div>
+
+              {/* Right: Dots, Counter & Auto-Rotating Symbol Badge */}
+              <div className="flex items-center gap-2.5">
+                {/* Slide Dots */}
+                <div className="flex items-center gap-1">
+                  {caseStudies.map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => goToIndex(i)}
+                      className={`h-1 rounded-full transition-all duration-300 ${
+                        activeDotIndex === i
+                          ? "w-4 bg-[#FF8A00] shadow-[0_0_8px_#FF8A00]"
+                          : "w-1.5 bg-white/25"
+                      }`}
+                      aria-label={`Slide ${i + 1}`}
+                    />
+                  ))}
+                </div>
+                
+                {/* Numerical Counter */}
+                <span className="text-[11px] font-mono font-semibold text-gray-300">
+                  0{activeDotIndex + 1}/0{totalCards}
+                </span>
+
+                {/* Premium Upward Chevron Symbol Badge */}
+                <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FF8A00]/10 border border-[#FF8A00]/40 text-[#FF8A00] shadow-[0_0_10px_rgba(255,138,0,0.2)]">
+                  <ChevronUp className="w-3 h-3 animate-bounce stroke-[2.5]" />
+                  <span className="text-[10px] font-bold tracking-wider">AUTO</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Carousel Viewport Container */}
             <div
-              className="flex flex-col"
+              className="relative overflow-hidden py-1 px-2 sm:px-3"
               style={{
-                gap: `${CARD_GAP}px`,
-                transform: `translateY(-${currentIndex * CARD_PITCH}px)`,
-                transition: isJumping
-                  ? "none"
-                  : "transform 0.55s cubic-bezier(0.25, 1, 0.35, 1)",
+                height: `${3 * CARD_HEIGHT + 2 * CARD_GAP + 8}px`,
               }}
-              onTransitionEnd={handleTransitionEnd}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+              onTouchEnd={handleMouseLeave}
             >
-              {displayStudies.map((study, idx) => {
-                const uniqueKey = `${study.id}-${idx}`;
-                const isHovered = hoveredCardId === uniqueKey;
+              {/* Sliding Track - Moves Upwards Continuously */}
+              <div
+                className="flex flex-col"
+                style={{
+                  gap: `${CARD_GAP}px`,
+                  transform: `translateY(-${currentIndex * CARD_PITCH}px)`,
+                  transition: isJumping
+                    ? "none"
+                    : "transform 0.55s cubic-bezier(0.25, 1, 0.35, 1)",
+                }}
+                onTransitionEnd={handleTransitionEnd}
+              >
+                {displayStudies.map((study, idx) => {
+                  const uniqueKey = `${study.id}-${idx}`;
+                  const isHovered = hoveredCardId === uniqueKey;
 
-                return (
-                  <div
-                    key={uniqueKey}
-                    onMouseEnter={() => setHoveredCardId(uniqueKey)}
-                    onMouseLeave={() => setHoveredCardId(null)}
-                    style={{
-                      height: `${CARD_HEIGHT}px`,
-                    }}
-                    className="relative group shrink-0"
-                  >
-                    {/* Layer 1: Clean Slanted Gradient Border with Curved Corners (No boxy halo) */}
+                  return (
                     <div
-                      className="relative p-[1.5px] portfolio-curved-card rounded-[22px] transition-all duration-300 w-full h-full overflow-hidden"
+                      key={uniqueKey}
+                      onMouseEnter={() => setHoveredCardId(uniqueKey)}
+                      onMouseLeave={() => setHoveredCardId(null)}
                       style={{
-                        background: isHovered
-                          ? "linear-gradient(135deg, #FF8A00 0%, #FFA834 45%, #D84AFF 100%)"
-                          : "linear-gradient(135deg, #FF8A00 0%, rgba(255, 138, 0, 0.85) 45%, #C13AFF 100%)",
+                        height: `${CARD_HEIGHT}px`,
                       }}
+                      className="relative group shrink-0"
                     >
-                      {/* Layer 2: Inner Dark Black Transparent Card Fill with Smooth Curved Corners */}
-                      <div className={`relative backdrop-blur-2xl rounded-[20.5px] overflow-hidden w-full h-full flex flex-col justify-between transition-colors duration-300 ${isHovered ? "bg-[#0B0B10]" : "bg-[#07070A]/95"}`}>
-                        
-                        {/* 3D Artwork Illustration positioned on the Right (Counter-skewed so it stays upright) */}
-                        <div className="absolute right-2 sm:right-6 top-2 bottom-2 w-[38%] sm:w-[36%] pointer-events-none flex items-center justify-end z-20 portfolio-curved-content">
-                          <div className="relative w-full h-full">
-                            <Image
-                              src={study.image}
-                              alt={study.name}
-                              fill
-                              sizes="(max-width: 768px) 45vw, 30vw"
-                              className="object-contain object-right-center group-hover:scale-108 transition-transform duration-500 ease-out drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]"
-                              priority={idx < 3}
-                            />
-                          </div>
-                        </div>
-
-                        {/* Card Content (Left Side) - Counter-skewed so text is 100% level and crisp */}
-                        <div className="relative z-20 max-w-full sm:max-w-[62%] lg:max-w-[64%] pl-7 sm:pl-9 lg:pl-11 py-3.5 sm:py-4 pr-4 flex flex-col justify-between h-full portfolio-curved-content">
-                          <div>
-                            {/* Badges Row */}
-                            <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                              <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-white/[0.07] border border-white/10 text-gray-200">
-                                {study.category}
-                              </span>
-                              <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-[#FF8A00]/10 border border-[#FF8A00]/30 text-[#FF8A00]">
-                                {study.status}
-                              </span>
+                      {/* Layer 1: Slanted Curved Border (No boxy halo) */}
+                      <div
+                        className="relative p-[1.5px] portfolio-curved-card rounded-[22px] transition-all duration-300 w-full h-full overflow-hidden"
+                        style={{
+                          background: isHovered
+                            ? "linear-gradient(135deg, #FF8A00 0%, #FFA834 45%, #D84AFF 100%)"
+                            : "linear-gradient(135deg, #FF8A00 0%, rgba(255, 138, 0, 0.85) 45%, #C13AFF 100%)",
+                        }}
+                      >
+                        {/* Layer 2: Inner Dark Black Card Fill */}
+                        <div className={`relative backdrop-blur-2xl rounded-[20.5px] overflow-hidden w-full h-full flex flex-col justify-between transition-colors duration-300 ${isHovered ? "bg-[#0B0B10]" : "bg-[#07070A]/95"}`}>
+                          
+                          {/* 3D Artwork Illustration positioned on the Right (Separated column to avoid overlap) */}
+                          <div className="absolute right-1 xs:right-2 sm:right-6 top-1.5 bottom-1.5 sm:top-2 sm:bottom-2 w-[36%] xs:w-[38%] sm:w-[36%] pointer-events-none flex items-center justify-end z-20 portfolio-curved-content">
+                            <div className="relative w-full h-full">
+                              <Image
+                                src={study.image}
+                                alt={study.name}
+                                fill
+                                sizes="(max-width: 640px) 35vw, (max-width: 1024px) 32vw, 25vw"
+                                className="object-contain object-right-center group-hover:scale-105 transition-transform duration-500 ease-out drop-shadow-[0_8px_20px_rgba(0,0,0,0.6)]"
+                                priority={idx < 3}
+                              />
                             </div>
+                          </div>
 
-                            {/* Title */}
-                            <h3 className="text-base sm:text-lg lg:text-[18px] font-bold text-white tracking-tight leading-tight mb-1 group-hover:text-white transition-colors">
-                              {study.name}
-                            </h3>
-
-                            {/* Description */}
-                            <p className="text-[11px] sm:text-xs text-gray-400 font-normal leading-relaxed mb-1.5 line-clamp-2 max-w-md">
-                              {study.description}
-                            </p>
-
-                            {/* Services Chips in ONE clean horizontal row */}
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="text-[10px] text-gray-500 font-medium tracking-wide">
-                                Services:
-                              </span>
-                              {study.services.map((srv) => (
-                                <span
-                                  key={srv}
-                                  className="text-[10px] font-medium text-gray-300 px-2 py-0.5 bg-white/[0.04] border border-white/5"
-                                >
-                                  {srv}
+                          {/* Card Content (Left Side) - Constrained to 62% so it NEVER collides with 3D illustration */}
+                          <div className="relative z-20 w-[62%] xs:w-[60%] sm:max-w-[62%] lg:max-w-[64%] pl-4 xs:pl-5 sm:pl-9 lg:pl-11 py-3 sm:py-4 pr-1 sm:pr-4 flex flex-col justify-between h-full portfolio-curved-content">
+                            <div>
+                              {/* Badges Row */}
+                              <div className="flex flex-wrap items-center gap-1.5 mb-1 sm:mb-1.5">
+                                <span className="px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-semibold bg-white/[0.08] border border-white/15 text-white rounded">
+                                  {study.category}
                                 </span>
-                              ))}
+                                <span className="px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-semibold bg-[#FF8A00]/15 border border-[#FF8A00]/40 text-[#FFA834] rounded">
+                                  {study.status}
+                                </span>
+                              </div>
+
+                              {/* Title - Razor-sharp high contrast typography */}
+                              <h3 className="text-[12.5px] xs:text-[14px] sm:text-base lg:text-[18px] font-bold text-white tracking-tight leading-snug mb-1 line-clamp-2 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+                                {study.name}
+                              </h3>
+
+                              {/* Description - High contrast crisp white-gray text */}
+                              <p className="text-[10px] xs:text-[11px] sm:text-xs text-gray-200 font-normal leading-relaxed mb-1 sm:mb-1.5 line-clamp-2 drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
+                                {study.description}
+                              </p>
+
+                              {/* Services Chips */}
+                              <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
+                                <span className="text-[9px] sm:text-[10px] text-gray-300 font-semibold tracking-wide">
+                                  Services:
+                                </span>
+                                {study.services.map((srv) => (
+                                  <span
+                                    key={srv}
+                                    className="text-[8.5px] xs:text-[9.5px] sm:text-[10px] font-medium text-white px-1.5 sm:px-2 py-0.5 bg-white/[0.08] border border-white/15 rounded"
+                                  >
+                                    {srv}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+
+                            {/* CTA Link */}
+                            <div className="pt-1">
+                              <a
+                                href="#contact"
+                                className="inline-flex items-center gap-1 text-[10.5px] xs:text-[11.5px] sm:text-xs font-semibold text-[#FF8A00] hover:text-[#FFA033] transition-colors group/link"
+                              >
+                                <span>Discuss Similar Project</span>
+                                <ArrowUpRight className="w-3 h-3 text-[#FF8A00] stroke-[2.5] transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                              </a>
                             </div>
                           </div>
 
-                          {/* CTA Link */}
-                          <div className="pt-1">
-                            <a
-                              href="#contact"
-                              className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-[#FF8A00] hover:text-[#FFA033] transition-colors group/link"
-                            >
-                              <span>Discuss Similar Project</span>
-                              <ArrowUpRight className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                            </a>
-                          </div>
                         </div>
-
                       </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
+
           </div>
 
         </div>
