@@ -1,10 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Mail, MapPin, Layers, Send, CheckCircle2 } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Mail, MapPin, Layers, Send, CheckCircle2, ChevronDown, Check } from "lucide-react";
 
 export default function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -12,6 +15,37 @@ export default function ContactSection() {
     service: "Crypto & Web3 Marketing",
     description: "",
   });
+
+  const servicesList = [
+    "Crypto & Web3 Marketing",
+    "CEX & DEX Listing Support",
+    "Blockchain & Smart Contract Development",
+    "Market Making & Liquidity Solutions",
+    "Token Development & Consulting",
+    "Web3 Branding & PR",
+  ];
+
+  // Close dropdown on click outside or escape key
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   // Listen for service selection from service cards
   useEffect(() => {
@@ -203,24 +237,65 @@ export default function ContactSection() {
                       <label className="block text-xs sm:text-[13px] font-medium text-white mb-2">
                         Service Interested In *
                       </label>
-                      <div className="relative">
-                        <select
-                          value={formData.service}
-                          onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                          className="w-full px-4 py-3 sm:py-3.5 rounded-xl bg-[#0E0E12] border border-white/10 text-white text-sm focus:outline-none focus:border-[#FF8A00] transition-colors cursor-pointer appearance-none pr-10"
+                      <div ref={dropdownRef} className="relative">
+                        {/* Custom Trigger Button */}
+                        <button
+                          type="button"
+                          onClick={() => setIsDropdownOpen((prev) => !prev)}
+                          className={`w-full px-4 py-3 sm:py-3.5 rounded-xl bg-[#0E0E12] border text-left text-sm flex items-center justify-between transition-all duration-200 cursor-pointer ${
+                            isDropdownOpen
+                              ? "border-[#FF8A00] shadow-[0_0_20px_rgba(255,138,0,0.25)] ring-1 ring-[#FF8A00]/50"
+                              : "border-white/10 hover:border-white/20"
+                          }`}
                         >
-                          <option value="Crypto & Web3 Marketing" className="bg-[#0E0E12] text-white">Crypto & Web3 Marketing</option>
-                          <option value="CEX & DEX Listing Support" className="bg-[#0E0E12] text-white">CEX & DEX Listing Support</option>
-                          <option value="Blockchain & Smart Contract Development" className="bg-[#0E0E12] text-white">Blockchain & Smart Contract Development</option>
-                          <option value="Market Making & Liquidity Solutions" className="bg-[#0E0E12] text-white">Market Making & Liquidity Solutions</option>
-                          <option value="Token Development & Consulting" className="bg-[#0E0E12] text-white">Token Development & Consulting</option>
-                          <option value="Web3 Branding & PR" className="bg-[#0E0E12] text-white">Web3 Branding & PR</option>
-                        </select>
-                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
-                          <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                            <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" fillRule="evenodd" />
-                          </svg>
-                        </div>
+                          <span className="text-white font-medium truncate">
+                            {formData.service}
+                          </span>
+                          <ChevronDown
+                            className={`w-4 h-4 shrink-0 transition-transform duration-300 ml-2 ${
+                              isDropdownOpen ? "rotate-180 text-[#FF8A00]" : "text-gray-400"
+                            }`}
+                          />
+                        </button>
+
+                        {/* Custom Animated Popup Menu */}
+                        {isDropdownOpen && (
+                          <div className="absolute top-full left-0 right-0 mt-2 z-50 rounded-2xl bg-[#0C0C10] border border-white/15 p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.9),0_0_25px_rgba(255,138,0,0.15)] backdrop-blur-2xl animate-in fade-in slide-in-from-top-2 duration-150">
+                            <div className="space-y-1">
+                              {servicesList.map((service) => {
+                                const isSelected = formData.service === service;
+                                return (
+                                  <div
+                                    key={service}
+                                    onClick={() => {
+                                      setFormData((prev) => ({ ...prev, service }));
+                                      setIsDropdownOpen(false);
+                                    }}
+                                    className={`px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 flex items-center justify-between cursor-pointer group ${
+                                      isSelected
+                                        ? "bg-[#FF8A00]/15 text-[#FFA834] font-semibold border border-[#FF8A00]/40 shadow-[0_0_15px_rgba(255,138,0,0.15)]"
+                                        : "text-gray-300 hover:text-white hover:bg-white/[0.08]"
+                                    }`}
+                                  >
+                                    <div className="flex items-center gap-2.5">
+                                      <span
+                                        className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                                          isSelected
+                                            ? "bg-[#FF8A00] shadow-[0_0_8px_#FF8A00]"
+                                            : "bg-transparent group-hover:bg-white/40"
+                                        }`}
+                                      />
+                                      <span>{service}</span>
+                                    </div>
+                                    {isSelected && (
+                                      <Check className="w-4 h-4 text-[#FF8A00] stroke-[2.5]" />
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
