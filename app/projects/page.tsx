@@ -42,7 +42,7 @@ export default function ProjectsPage() {
       <main className="flex-grow pt-28 sm:pt-32 lg:pt-36 pb-20 relative overflow-hidden">
         {/* Background Ambient Glows */}
         <div className="absolute top-20 left-1/4 w-[600px] h-[600px] bg-[#FF8A00]/5 rounded-full blur-[160px] pointer-events-none" />
-        <div className="absolute top-1/2 right-10 w-[600px] h-[600px] bg-[#C13AFF]/5 rounded-full blur-[160px] pointer-events-none" />
+        <div className="absolute top-1/2 right-10 w-[600px] h-[600px] bg-[#FF7900]/5 rounded-full blur-[160px] pointer-events-none" />
 
         <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 relative z-10">
           
@@ -121,8 +121,8 @@ export default function ProjectsPage() {
                     className="relative p-[1px] portfolio-sharp-parallelogram transition-all duration-300 w-full h-full flex flex-col flex-grow"
                     style={{
                       background: isHovered
-                        ? "linear-gradient(135deg, #FF8A00 0%, #C13AFF 100%)"
-                        : "linear-gradient(135deg, rgba(255, 138, 0, 0.45) 0%, rgba(193, 58, 255, 0.45) 100%)",
+                        ? "linear-gradient(135deg, #FF8A00 0%, #FFA834 50%, #FF5500 100%)"
+                        : "linear-gradient(135deg, rgba(255, 138, 0, 0.45) 0%, rgba(255, 121, 0, 0.2) 100%)",
                     }}
                   >
                     {/* Layer 2: Inner Dark Black Transparent Card Fill with Sharp Pointed Corners */}

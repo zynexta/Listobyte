@@ -322,8 +322,8 @@ export default function Portfolio() {
                         className="absolute inset-0 p-[1.5px] portfolio-curved-card rounded-[22px] transition-all duration-300 pointer-events-none overflow-hidden"
                         style={{
                           background: isHovered
-                            ? "linear-gradient(135deg, #FF8A00 0%, #FFA834 45%, #D84AFF 100%)"
-                            : "linear-gradient(135deg, #FF8A00 0%, rgba(255, 138, 0, 0.85) 45%, #C13AFF 100%)",
+                            ? "linear-gradient(135deg, #FF8A00 0%, #FFA834 50%, #FF5500 100%)"
+                            : "linear-gradient(135deg, #FF8A00 0%, rgba(255, 138, 0, 0.6) 50%, rgba(255, 121, 0, 0.2) 100%)",
                         }}
                       >
                         <div

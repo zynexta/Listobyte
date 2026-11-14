@@ -155,7 +155,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       <main className="flex-grow pt-24 sm:pt-28 lg:pt-32 pb-20 relative overflow-hidden">
         {/* Ambient Glows */}
         <div className="absolute top-16 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-[#FF8A00]/8 blur-[140px] pointer-events-none rounded-full" />
-        <div className="absolute top-1/3 right-10 w-[500px] h-[500px] bg-[#C13AFF]/5 blur-[160px] pointer-events-none rounded-full" />
+        <div className="absolute top-1/3 right-10 w-[500px] h-[500px] bg-[#FF7900]/5 blur-[160px] pointer-events-none rounded-full" />
 
         <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 relative z-10">
           
