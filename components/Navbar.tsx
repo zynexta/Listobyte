@@ -85,7 +85,7 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="flex items-center justify-between">
+        <div className="relative flex items-center justify-between">
           
           {/* ================= 1. LEFT: LOGO & VERTICAL DIVIDER ================= */}
           <div className="flex items-center">
@@ -108,8 +108,8 @@ export default function Navbar() {
             <div className="hidden lg:block h-5 w-[1px] bg-white/20 ml-6 mr-1" />
           </div>
 
-          {/* ================= 2. CENTER: GLASS CONTAINER WITH SQUARED-ROUNDED CARDS ================= */}
-          <nav className="hidden lg:flex items-center rounded-2xl bg-[#080808]/80 backdrop-blur-2xl border border-white/10 p-1.5 gap-1.5 shadow-[0_4px_30px_rgba(0,0,0,0.6)]">
+          {/* ================= 2. CENTER: EXACT MATHEMATICAL CENTERED GLASS CONTAINER ================= */}
+          <nav className="hidden lg:flex items-center lg:absolute lg:left-1/2 lg:-translate-x-1/2 rounded-2xl bg-[#080808]/80 backdrop-blur-2xl border border-white/10 p-1.5 gap-1.5 shadow-[0_4px_30px_rgba(0,0,0,0.6)] z-20">
             
             {/* Card 1: Home (Active state: exact border radius matching CTA buttons, NO underline) */}
             <Link
@@ -184,7 +184,7 @@ export default function Navbar() {
           </nav>
 
           {/* ================= 3. RIGHT: CTA BUTTONS (Uniform Width & Increased Height) ================= */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 ml-auto">
             
             {/* CTA Button 1: Explore Services */}
             <a
