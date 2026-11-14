@@ -135,7 +135,7 @@ export default function BlogPreview() {
   const sideArticles = filteredArticles.length > 1 ? filteredArticles.slice(1) : articles.slice(1);
 
   return (
-    <section id="insights" className="relative py-16 sm:py-20 lg:py-28 bg-[#070709] border-t border-white/5 text-white overflow-hidden">
+    <section id="insights" className="relative py-12 sm:py-16 lg:py-20 bg-[#070709] border-t border-white/5 text-white overflow-hidden">
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 left-1/3 w-[650px] h-[350px] bg-[#FF8A00]/5 blur-[140px] pointer-events-none rounded-full" />
       <div className="absolute bottom-1/3 right-1/4 w-[500px] h-[300px] bg-[#FF7900]/5 blur-[130px] pointer-events-none rounded-full" />
@@ -144,23 +144,23 @@ export default function BlogPreview() {
       <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 relative z-10">
         
         {/* ==================================================== */}
-        {/* SECTION HEADER: Asymmetrical Editorial Navigation   */}
+        {/* SECTION HEADER: Compact Editorial Navigation         */}
         {/* ==================================================== */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-10 lg:mb-12">
           <div className="max-w-2xl">
             {/* Pill Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF7900]/10 border border-[#FF7900]/30 text-[#FF7900] text-xs font-semibold tracking-wider uppercase mb-4 shadow-[0_0_15px_rgba(255,121,0,0.15)]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FF7900]/10 border border-[#FF7900]/30 text-[#FF7900] text-xs font-semibold tracking-wider uppercase mb-3 shadow-[0_0_15px_rgba(255,121,0,0.15)]">
               <Sparkles className="w-3.5 h-3.5 text-[#FF7900]" />
               <span>Thought Leadership & Research</span>
             </div>
 
             {/* Main Title */}
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-white leading-[1.12] mb-3">
+            <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight text-white leading-[1.12] mb-2.5">
               Insights & <span className="text-[#FF8A00] drop-shadow-[0_0_30px_rgba(255,138,0,0.45)]">Strategic Playbooks</span>
             </h2>
 
             {/* Subtitle */}
-            <p className="text-xs sm:text-sm md:text-base text-gray-400 font-normal leading-relaxed max-w-xl">
+            <p className="text-xs sm:text-sm text-gray-400 font-normal leading-relaxed max-w-xl">
               Proprietary analysis, market observations, and execution frameworks from the Listobyte advisory desk.
             </p>
           </div>
@@ -171,7 +171,7 @@ export default function BlogPreview() {
               <button
                 key={cat}
                 onClick={() => setSelectedFilter(cat)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all duration-300 cursor-pointer ${
                   selectedFilter === cat
                     ? "bg-[#FF7900] text-white shadow-[0_0_15px_rgba(255,121,0,0.4)] scale-[1.02]"
                     : "text-gray-400 hover:text-white hover:bg-white/5"
@@ -187,17 +187,17 @@ export default function BlogPreview() {
         {/* ASYMMETRICAL EDITORIAL BENTO SHOWCASE                 */}
         {/* 7 Columns Hero Feature + 5 Columns Stacked Briefs    */}
         {/* ==================================================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
           
           {/* ================================================== */}
           {/* LEFT: HERO FEATURED STRATEGIC REPORT (Col 1-7)     */}
           {/* ================================================== */}
           <div className="lg:col-span-7 flex flex-col">
-            <div className="rounded-[24px] sm:rounded-[28px] bg-[#0A0A0E] border border-white/10 hover:border-[#FF7900]/40 transition-all duration-500 overflow-hidden group flex flex-col justify-between h-full shadow-[0_10px_35px_rgba(0,0,0,0.6)] relative">
+            <div className="rounded-[22px] sm:rounded-[26px] bg-[#0A0A0E] border border-white/10 hover:border-[#FF7900]/40 transition-all duration-500 overflow-hidden group flex flex-col justify-between h-full shadow-[0_10px_35px_rgba(0,0,0,0.6)] relative">
               
               <div>
-                {/* Hero Cinematic Cover Image */}
-                <div className="relative h-60 sm:h-72 w-full overflow-hidden bg-black/60">
+                {/* Hero Cinematic Cover Image (Balanced compact height) */}
+                <div className="relative h-44 sm:h-52 lg:h-56 w-full overflow-hidden bg-black/60">
                   <Image
                     src={featuredArticle.image}
                     alt={featuredArticle.title}
@@ -211,20 +211,20 @@ export default function BlogPreview() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0E] via-transparent to-black/30 pointer-events-none" />
 
                   {/* Top Floating Badges */}
-                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-                    <span className="px-3.5 py-1 rounded-full text-xs font-bold tracking-wide uppercase bg-black/80 backdrop-blur-md border border-[#FF7900]/50 text-[#FFA834] shadow-[0_0_15px_rgba(255,121,0,0.25)]">
+                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10">
+                    <span className="px-3 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-black/80 backdrop-blur-md border border-[#FF7900]/50 text-[#FFA834] shadow-[0_0_15px_rgba(255,121,0,0.25)]">
                       {featuredArticle.category}
                     </span>
-                    <span className="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-black/75 backdrop-blur-md border border-white/10 text-gray-300">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-black/75 backdrop-blur-md border border-white/10 text-gray-300">
                       {featuredArticle.badge}
                     </span>
                   </div>
                 </div>
 
                 {/* Hero Content Body */}
-                <div className="p-6 sm:p-8">
+                <div className="p-5 sm:p-6 lg:p-7">
                   {/* Meta Strip */}
-                  <div className="flex items-center gap-4 text-xs font-medium text-gray-400 mb-3">
+                  <div className="flex items-center gap-3.5 text-xs font-medium text-gray-400 mb-2">
                     <span className="flex items-center gap-1.5 text-gray-300">
                       <Calendar className="w-3.5 h-3.5 text-[#FF7900]" />
                       {featuredArticle.date}
@@ -236,25 +236,25 @@ export default function BlogPreview() {
                   </div>
 
                   {/* Headline */}
-                  <h3 className="text-xl sm:text-2xl lg:text-[26px] font-bold text-white tracking-tight leading-snug mb-3 group-hover:text-[#FFA834] transition-colors">
+                  <h3 className="text-lg sm:text-xl lg:text-[22px] font-bold text-white tracking-tight leading-snug mb-2 group-hover:text-[#FFA834] transition-colors">
                     {featuredArticle.title}
                   </h3>
 
                   {/* Summary */}
-                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-6 font-normal">
+                  <p className="text-xs sm:text-[13px] text-gray-300 leading-relaxed mb-3.5 font-normal line-clamp-2">
                     {featuredArticle.summary}
                   </p>
 
                   {/* Key Takeaways Pills */}
-                  <div className="space-y-2 mb-6 pt-4 border-t border-white/5">
-                    <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider block">
+                  <div className="space-y-1.5 mb-4 pt-3 border-t border-white/5">
+                    <span className="text-[10.5px] font-semibold text-gray-400 uppercase tracking-wider block">
                       Core Strategy Highlights:
                     </span>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-1.5">
                       {featuredArticle.keyPoints.map((point) => (
                         <span
                           key={point}
-                          className="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-[11px] font-medium text-gray-200"
+                          className="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/10 text-[10.5px] font-medium text-gray-200"
                         >
                           ✓ {point}
                         </span>
@@ -264,11 +264,11 @@ export default function BlogPreview() {
                 </div>
               </div>
 
-              {/* Action Button: Exact Hero Style with ambient orange glow & sliding light streak */}
-              <div className="p-6 sm:p-8 pt-0">
+              {/* Action Button: Exact Hero Style */}
+              <div className="p-5 sm:p-7 pt-0">
                 <button
                   onClick={() => setActiveArticle(featuredArticle)}
-                  className="relative inline-flex items-center justify-center gap-3 px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl bg-[#0E0E0E]/80 hover:bg-[#141414] border border-[#FF7900] shadow-[0_0_20px_rgba(255,121,0,0.35)] hover:shadow-[0_0_30px_rgba(255,121,0,0.55)] text-white text-xs sm:text-sm font-semibold backdrop-blur-md transition-all duration-300 hover:scale-[1.02] active:scale-95 overflow-hidden group cursor-pointer w-full sm:w-auto"
+                  className="relative inline-flex items-center justify-center gap-3 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#0E0E0E]/80 hover:bg-[#141414] border border-[#FF7900] shadow-[0_0_20px_rgba(255,121,0,0.35)] hover:shadow-[0_0_30px_rgba(255,121,0,0.55)] text-white text-xs sm:text-[13px] font-semibold backdrop-blur-md transition-all duration-300 hover:scale-[1.02] active:scale-95 overflow-hidden group cursor-pointer w-full sm:w-auto"
                 >
                   {/* Sideways sliding light streak on mouse hover */}
                   <span className="absolute inset-0 -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-[#FF7900]/30 to-transparent pointer-events-none" />
@@ -285,39 +285,39 @@ export default function BlogPreview() {
           {/* ================================================== */}
           {/* RIGHT: TWO SPECIALIZED INTELLIGENCE BRIEFS (Col 8-12) */}
           {/* ================================================== */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
+          <div className="lg:col-span-5 flex flex-col gap-4 sm:gap-5">
             {sideArticles.map((article) => (
               <div
                 key={article.id}
-                className="rounded-[24px] sm:rounded-[28px] bg-[#0A0A0E] border border-white/10 hover:border-[#FF7900]/40 transition-all duration-500 overflow-hidden group flex flex-col justify-between flex-1 shadow-[0_8px_30px_rgba(0,0,0,0.5)] p-5 sm:p-7 relative"
+                className="rounded-[22px] sm:rounded-[26px] bg-[#0A0A0E] border border-white/10 hover:border-[#FF7900]/40 transition-all duration-500 overflow-hidden group flex flex-col justify-between flex-1 shadow-[0_8px_30px_rgba(0,0,0,0.5)] p-4 sm:p-5 lg:p-6 relative"
               >
                 <div>
                   {/* Top Meta Strip */}
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="px-3 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wide uppercase bg-[#FF7900]/10 border border-[#FF7900]/30 text-[#FFA834]">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[10.5px] font-bold tracking-wide uppercase bg-[#FF7900]/10 border border-[#FF7900]/30 text-[#FFA834]">
                       {article.category}
                     </span>
-                    <span className="text-[11px] font-mono text-gray-400">
+                    <span className="text-[10px] font-mono text-gray-400">
                       {article.badge}
                     </span>
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug mb-2 group-hover:text-[#FFA834] transition-colors">
+                  <h3 className="text-sm sm:text-base lg:text-[17px] font-bold text-white tracking-tight leading-snug mb-1.5 group-hover:text-[#FFA834] transition-colors">
                     {article.title}
                   </h3>
 
                   {/* Summary */}
-                  <p className="text-xs text-gray-300 leading-relaxed mb-4 line-clamp-2">
+                  <p className="text-xs text-gray-300 leading-relaxed mb-2.5 line-clamp-2">
                     {article.summary}
                   </p>
 
                   {/* Key Highlights */}
-                  <div className="flex flex-wrap gap-1.5 mb-4">
+                  <div className="flex flex-wrap gap-1.5 mb-3">
                     {article.keyPoints.slice(0, 2).map((point) => (
                       <span
                         key={point}
-                        className="px-2 py-0.5 rounded-md bg-white/[0.03] border border-white/5 text-[10.5px] text-gray-300 font-medium"
+                        className="px-2 py-0.5 rounded-md bg-white/[0.03] border border-white/5 text-[10px] text-gray-300 font-medium"
                       >
                         • {point}
                       </span>
@@ -326,8 +326,8 @@ export default function BlogPreview() {
                 </div>
 
                 {/* Bottom Row: Date & Action Link */}
-                <div className="pt-3 border-t border-white/5 flex items-center justify-between">
-                  <div className="flex items-center gap-3 text-[11px] text-gray-400">
+                <div className="pt-2.5 border-t border-white/5 flex items-center justify-between">
+                  <div className="flex items-center gap-2.5 text-[11px] text-gray-400">
                     <span>{article.date}</span>
                     <span>•</span>
                     <span>{article.readTime}</span>
