@@ -44,7 +44,17 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     };
   }
 
-  const url = `https://listobyte.com/services/${service.slug}`;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+    ? (process.env.NEXT_PUBLIC_SITE_URL.startsWith("http")
+        ? process.env.NEXT_PUBLIC_SITE_URL
+        : `https://${process.env.NEXT_PUBLIC_SITE_URL}`)
+    : process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "https://listobyte-xi.vercel.app";
+
+  const url = `${siteUrl}/services/${service.slug}`;
 
   return {
     title: service.metaTitle,
@@ -96,6 +106,16 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   const ServiceIcon = iconMap[service.iconName] || Layers;
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+    ? (process.env.NEXT_PUBLIC_SITE_URL.startsWith("http")
+        ? process.env.NEXT_PUBLIC_SITE_URL
+        : `https://${process.env.NEXT_PUBLIC_SITE_URL}`)
+    : process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "https://listobyte-xi.vercel.app";
+
   // JSON-LD Structured Data for Google Rich Snippets
   const jsonLd = {
     "@context": "https://schema.org",
@@ -108,10 +128,10 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         "provider": {
           "@type": "Organization",
           "name": "Listobyte",
-          "url": "https://listobyte.com",
-          "logo": "https://listobyte.com/brand/icon.PNG"
+          "url": siteUrl,
+          "logo": `${siteUrl}/brand/icon.PNG`
         },
-        "url": `https://listobyte.com/services/${service.slug}`
+        "url": `${siteUrl}/services/${service.slug}`
       },
       {
         "@type": "BreadcrumbList",
@@ -120,19 +140,19 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://listobyte.com"
+            "item": siteUrl
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Services",
-            "item": "https://listobyte.com/#services"
+            "item": `${siteUrl}/#services`
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": service.title,
-            "item": `https://listobyte.com/services/${service.slug}`
+            "item": `${siteUrl}/services/${service.slug}`
           }
         ]
       }

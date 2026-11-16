@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+  ? (process.env.NEXT_PUBLIC_SITE_URL.startsWith("http")
+      ? process.env.NEXT_PUBLIC_SITE_URL
+      : `https://${process.env.NEXT_PUBLIC_SITE_URL}`)
+  : process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : process.env.VERCEL_URL
+  ? `https://${process.env.VERCEL_URL}`
+  : "https://listobyte-xi.vercel.app";
+
 export const metadata: Metadata = {
   title: "LISTOBYTE | AI Powered Web3 Growth Agency",
   description:
@@ -26,7 +36,7 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL("https://listobyte.com"),
+  metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "/",
   },
@@ -41,16 +51,24 @@ export const metadata: Metadata = {
     title: "LISTOBYTE | AI Powered Web3 Growth Agency",
     description:
       "Building the Future of Web3. Accelerating Your Growth. End-to-end blockchain development, marketing, exchange listings, and market making.",
-    url: "https://listobyte.com",
+    url: siteUrl,
     siteName: "LISTOBYTE",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/brand/Logo white.PNG",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "LISTOBYTE - AI Powered Web3 Growth Agency",
+        type: "image/png",
+      },
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "LISTOBYTE - AI Powered Web3 Growth Agency",
+        type: "image/jpeg",
       },
     ],
   },
@@ -59,7 +77,7 @@ export const metadata: Metadata = {
     title: "LISTOBYTE | AI Powered Web3 Growth Agency",
     description:
       "Building the Future of Web3. Accelerating Your Growth. Helping blockchain startups and Web3 businesses build, launch and scale globally.",
-    images: ["/brand/Logo white.PNG"],
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
@@ -84,10 +102,11 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://listobyte.com/#organization",
+        "@id": `${siteUrl}/#organization`,
         name: "LISTOBYTE",
-        url: "https://listobyte.com",
-        logo: "https://listobyte.com/brand/Logo%20white.PNG",
+        url: siteUrl,
+        logo: `${siteUrl}/brand/Logo%20white.PNG`,
+        image: `${siteUrl}/og-image.png`,
         description:
           "AI-powered Web3 growth agency helping blockchain startups, cryptocurrency projects and Web3 businesses build, launch and scale globally.",
         areaServed: [
@@ -116,16 +135,16 @@ export default function RootLayout({
       },
       {
         "@type": "WebSite",
-        "@id": "https://listobyte.com/#website",
-        url: "https://listobyte.com",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
         name: "LISTOBYTE",
         publisher: {
-          "@id": "https://listobyte.com/#organization",
+          "@id": `${siteUrl}/#organization`,
         },
       },
       {
         "@type": "FAQPage",
-        "@id": "https://listobyte.com/#faq",
+        "@id": `${siteUrl}/#faq`,
         mainEntity: [
           {
             "@type": "Question",
