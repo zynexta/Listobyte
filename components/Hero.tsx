@@ -95,13 +95,13 @@ export default function Hero() {
           <div className="lg:col-span-6 xl:col-span-6 flex items-center justify-center lg:justify-end mt-10 xs:mt-12 sm:mt-10 lg:mt-0 lg:translate-x-10 xl:translate-x-16 2xl:translate-x-24">
             <div className="relative w-[calc(100%+2rem)] -mx-4 xs:w-[calc(100%+2.5rem)] xs:-mx-5 sm:w-full sm:mx-auto max-w-[520px] xs:max-w-[560px] sm:max-w-[620px] lg:max-w-[700px] xl:max-w-[800px] 2xl:max-w-[900px] aspect-[1024/682] scale-[1.24] xs:scale-[1.28] sm:scale-100 lg:scale-105 xl:scale-110 translate-y-3 xs:translate-y-4 sm:translate-y-0 lg:translate-y-0 origin-center lg:origin-right mx-auto lg:mx-0">
               <Image
-                src="/images/listobyte-3d-visual.png"
+                src="/images/listobyte-3d-visual.webp"
                 alt="Futuristic orange Web3 globe with Bitcoin, Ethereum and Listobyte emblem, floating technology panels and illuminated glass platform."
                 fill
                 priority
-                quality={100}
-                sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-contain object-center lg:object-right pointer-events-none select-none drop-shadow-[0_20px_40px_rgba(255,121,0,0.15)]"
+                quality={90}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 55vw"
+                className="object-contain object-center lg:object-right pointer-events-none select-none drop-shadow-[0_20px_40px_rgba(255,121,0,0.15)] will-change-transform"
               />
             </div>
           </div>

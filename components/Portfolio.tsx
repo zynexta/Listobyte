@@ -296,10 +296,14 @@ export default function Portfolio() {
                 className="flex flex-col"
                 style={{
                   gap: `${CARD_GAP}px`,
-                  transform: `translateY(-${currentIndex * CARD_PITCH}px)`,
+                  transform: `translate3d(0, -${currentIndex * CARD_PITCH}px, 0)`,
+                  WebkitTransform: `translate3d(0, -${currentIndex * CARD_PITCH}px, 0)`,
+                  willChange: "transform",
+                  WebkitBackfaceVisibility: "hidden",
+                  backfaceVisibility: "hidden",
                   transition: isJumping
                     ? "none"
-                    : "transform 0.55s cubic-bezier(0.25, 1, 0.35, 1)",
+                    : "transform 0.55s cubic-bezier(0.25, 1, 0.35, 1), -webkit-transform 0.55s cubic-bezier(0.25, 1, 0.35, 1)",
                 }}
                 onTransitionEnd={handleTransitionEnd}
               >

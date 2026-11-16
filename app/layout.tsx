@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-plus-jakarta",
+});
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
   ? (process.env.NEXT_PUBLIC_SITE_URL.startsWith("http")
@@ -215,7 +223,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-[#080808] text-white antialiased selection:bg-[#FF7900] selection:text-white min-h-screen">
+      <body className={`${plusJakartaSans.className} ${plusJakartaSans.variable} bg-[#080808] text-white antialiased selection:bg-[#FF7900] selection:text-white min-h-screen`}>
         {children}
       </body>
     </html>

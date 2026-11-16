@@ -4,7 +4,12 @@ export default function PerspectiveGrid() {
   return (
     <div 
       aria-hidden="true"
-      className="absolute inset-0 pointer-events-none z-0 overflow-hidden select-none"
+      className="absolute inset-0 pointer-events-none z-0 overflow-hidden select-none gpu-accelerated"
+      style={{
+        transform: "translate3d(0, 0, 0)",
+        WebkitTransform: "translate3d(0, 0, 0)",
+        willChange: "transform",
+      }}
     >
       <svg
         className="w-full h-full object-cover"
