@@ -242,7 +242,7 @@ export default function ProjectsPage() {
 
             {/* Hero-Style CTA Button */}
             <a
-              href="https://t.me/Rafikc"
+              href="https://calendly.com/rafi-listobyte"
               target="_blank"
               rel="noopener noreferrer"
               className="relative inline-flex items-center gap-3 px-8 sm:px-9 py-4 rounded-xl bg-[#0E0E0E]/80 hover:bg-[#141414] border border-[#FF7900] shadow-[0_0_20px_rgba(255,121,0,0.35)] hover:shadow-[0_0_30px_rgba(255,121,0,0.55)] text-white text-sm sm:text-[15px] font-semibold backdrop-blur-md transition-all duration-300 hover:scale-[1.02] overflow-hidden group cursor-pointer relative z-10"

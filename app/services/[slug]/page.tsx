@@ -396,7 +396,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             </p>
 
             <a
-              href="https://t.me/Rafikc"
+              href="https://calendly.com/rafi-listobyte"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-[#FF8A00] hover:bg-[#FF7900] text-black font-bold text-sm shadow-[0_0_30px_rgba(255,138,0,0.5)] transition-all duration-300 hover:scale-105 active:scale-95 relative z-10"
