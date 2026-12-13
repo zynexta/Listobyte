@@ -79,7 +79,9 @@ export default function Hero() {
 
               {/* Button 2: Our Services */}
               <a
-                href="/#services"
+                href="https://listobyte.com/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="relative inline-flex items-center justify-between px-3 xs:px-4 sm:px-6 lg:px-7 py-3 sm:py-3.5 lg:py-4 rounded-xl bg-[#0E0E0E]/80 hover:bg-[#141414] border border-white/20 hover:border-[#FF7900]/70 text-white text-xs xs:text-sm font-semibold backdrop-blur-md transition-all duration-300 hover:scale-[1.02] active:scale-95 shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:shadow-[0_0_25px_rgba(255,121,0,0.3)] overflow-hidden group w-full lg:w-auto"
               >
                 {/* Sideways sliding light streak on mouse hover */}
