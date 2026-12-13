@@ -128,9 +128,10 @@ export default function ContactSection() {
           {/* RIGHT COLUMN: Modern Direct Access & Advisory Hub    */}
           {/* ==================================================== */}
           <div className="lg:col-span-7">
-            <div className="rounded-[24px] sm:rounded-[28px] bg-[#0A0A0D]/95 border border-white/10 p-6 sm:p-8 lg:p-9 shadow-[0_10px_40px_rgba(0,0,0,0.6)] relative overflow-hidden">
-              {/* Subtle top-right orange ambient glow */}
-              <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#FF8A00]/10 rounded-full blur-[90px] pointer-events-none" />
+            <div className="rounded-[24px] sm:rounded-[28px] bg-gradient-to-br from-[#231105]/95 via-[#130A05]/95 to-[#0A0705]/98 border border-[#FF7900]/30 p-6 sm:p-8 lg:p-9 shadow-[0_12px_50px_rgba(255,121,0,0.14)] relative overflow-hidden">
+              {/* Warm orange ambient glows */}
+              <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#FF8A00]/20 rounded-full blur-[95px] pointer-events-none" />
+              <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-[#FF7900]/12 rounded-full blur-[90px] pointer-events-none" />
 
               {/* Header + Live Online Status */}
               <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-white/10">
@@ -183,7 +184,7 @@ export default function ContactSection() {
               <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 py-6">
                 
                 {/* Card 1: Book Strategy Call (Calendly) */}
-                <div className="rounded-2xl bg-[#0E0E12]/90 border border-white/10 hover:border-[#FF7900]/50 p-5 flex flex-col justify-between transition-all duration-300 group/card hover:shadow-[0_0_25px_rgba(255,121,0,0.12)]">
+                <div className="rounded-2xl bg-gradient-to-b from-[#1A0D05]/90 to-[#0C0806]/95 border border-[#FF7900]/25 hover:border-[#FF7900]/60 p-5 flex flex-col justify-between transition-all duration-300 group/card hover:shadow-[0_0_25px_rgba(255,121,0,0.18)]">
                   <div>
                     <div className="w-11 h-11 rounded-xl bg-[#FF7900]/10 border border-[#FF7900]/30 flex items-center justify-center text-[#FF8A00] mb-4 group-hover/card:scale-105 transition-transform">
                       <Calendar className="w-5 h-5" />
@@ -209,7 +210,7 @@ export default function ContactSection() {
                 </div>
 
                 {/* Card 2: Direct Telegram Desk */}
-                <div className="rounded-2xl bg-[#0E0E12]/90 border border-white/10 hover:border-[#FF7900]/50 p-5 flex flex-col justify-between transition-all duration-300 group/card hover:shadow-[0_0_25px_rgba(255,121,0,0.12)]">
+                <div className="rounded-2xl bg-gradient-to-b from-[#1A0D05]/90 to-[#0C0806]/95 border border-[#FF7900]/25 hover:border-[#FF7900]/60 p-5 flex flex-col justify-between transition-all duration-300 group/card hover:shadow-[0_0_25px_rgba(255,121,0,0.18)]">
                   <div>
                     <div className="w-11 h-11 rounded-xl bg-[#FF7900]/10 border border-[#FF7900]/30 flex items-center justify-center text-[#FF8A00] mb-4 group-hover/card:scale-105 transition-transform">
                       <Send className="w-5 h-5 -rotate-12" />
