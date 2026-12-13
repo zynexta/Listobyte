@@ -134,23 +134,23 @@ export default function ContactSection() {
               <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-[#FF7900]/12 rounded-full blur-[90px] pointer-events-none" />
 
               {/* Header + Live Online Status */}
-              <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-white/10">
-                <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF7900]/10 border border-[#FF7900]/30 text-[#FF8A00] text-[11px] font-semibold tracking-wider uppercase mb-2.5">
+              <div className="relative z-10 pb-5 sm:pb-6 border-b border-white/10">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF7900]/10 border border-[#FF7900]/30 text-[#FF8A00] text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase">
                     <span className="relative flex h-2 w-2">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF7900] opacity-75" />
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF7900]" />
                     </span>
                     <span>Advisory Desk Online</span>
                   </div>
-                  <h3 className="text-2xl sm:text-[28px] font-bold text-white tracking-tight">
-                    Direct Partner Access
-                  </h3>
+                  <div className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs text-gray-300 bg-[#0E0E12]/90 border border-white/10 px-3 py-1.5 rounded-xl">
+                    <Clock className="w-3.5 h-3.5 text-[#FF8A00] shrink-0" />
+                    <span className="whitespace-nowrap">Avg. Response: &lt; 2h</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-xs text-gray-400 bg-[#0E0E12] border border-white/10 px-3.5 py-2 rounded-xl self-start sm:self-center">
-                  <Clock className="w-3.5 h-3.5 text-[#FF8A00]" />
-                  <span>Avg. Response: &lt; 2 Hours</span>
-                </div>
+                <h3 className="text-2xl sm:text-[28px] font-bold text-white tracking-tight">
+                  Direct Partner Access
+                </h3>
               </div>
 
               {/* Interactive Focus Track Selector */}
@@ -159,7 +159,7 @@ export default function ContactSection() {
                   <Sparkles className="w-3.5 h-3.5 text-[#FF8A00]" />
                   <span>Select Your Focus Area</span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5">
                   {FOCUS_TRACKS.map((track) => {
                     const isActive = selectedTrack === track;
                     return (
@@ -167,10 +167,10 @@ export default function ContactSection() {
                         key={track}
                         type="button"
                         onClick={() => setSelectedTrack(track)}
-                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer border ${
+                        className={`px-2.5 py-2.5 sm:px-3 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-semibold transition-all duration-200 cursor-pointer border text-center flex items-center justify-center leading-snug ${
                           isActive
                             ? "bg-[#FF7900]/15 text-[#FF8A00] border-[#FF7900]/60 shadow-[0_0_15px_rgba(255,121,0,0.2)]"
-                            : "bg-[#0E0E12] text-gray-400 border-white/10 hover:border-white/25 hover:text-white"
+                            : "bg-[#0E0E12]/90 text-gray-400 border-white/10 hover:border-white/25 hover:text-white"
                         }`}
                       >
                         {track}
