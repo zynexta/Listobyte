@@ -19,15 +19,15 @@ export default function Hero() {
           {/* ================= LEFT COLUMN: HERO CONTENT ================= */}
           <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-start text-left z-20">
             
-            {/* Main Headline (Exact 3-line hierarchy from reference) */}
-            <h1 className="text-[30px] xs:text-[34px] sm:text-[44px] md:text-[50px] lg:text-[42px] xl:text-[48px] 2xl:text-[54px] font-extrabold tracking-tight leading-[1.1] sm:leading-[1.12] lg:leading-[1.08] mb-3.5 sm:mb-5 xl:mb-6">
-              <span className="text-white block sm:whitespace-nowrap">
+            {/* Main Headline (Primary: Building the Future of Web3. | Secondary: Accelerating Your Growth.) */}
+            <h1 className="font-extrabold tracking-tight mb-3.5 sm:mb-5 xl:mb-6">
+              <span className="text-white block text-[34px] xs:text-[38px] sm:text-[50px] md:text-[56px] lg:text-[50px] xl:text-[58px] 2xl:text-[66px] leading-[1.06] sm:leading-[1.08] lg:leading-[1.05] sm:whitespace-nowrap">
                 Building the Future
               </span>
-              <span className="text-white block sm:whitespace-nowrap">
+              <span className="text-white block text-[34px] xs:text-[38px] sm:text-[50px] md:text-[56px] lg:text-[50px] xl:text-[58px] 2xl:text-[66px] leading-[1.06] sm:leading-[1.08] lg:leading-[1.05] sm:whitespace-nowrap">
                 of Web3.
               </span>
-              <span className="text-[#FF7900] block sm:whitespace-nowrap drop-shadow-[0_0_35px_rgba(255,121,0,0.35)]">
+              <span className="text-[#FF7900] block text-[21px] xs:text-[24px] sm:text-[30px] md:text-[34px] lg:text-[30px] xl:text-[36px] 2xl:text-[40px] font-bold leading-[1.2] mt-1.5 sm:mt-2 lg:mt-2.5 sm:whitespace-nowrap drop-shadow-[0_0_35px_rgba(255,121,0,0.35)]">
                 Accelerating Your Growth.
               </span>
             </h1>
