@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight, Layers, Users, BarChart3, ChevronUp, ChevronDown, LayoutGrid } from "lucide-react";
 import { projectsData } from "@/data/projects";
 
@@ -161,8 +160,10 @@ export default function Portfolio() {
 
               {/* Hero-Style CTA Button: Explore Projects */}
               <div className="mb-8">
-                <Link
-                  href="/projects"
+                <a
+                  href="https://listobyte.com/portfolio/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="relative inline-flex items-center gap-3 px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl bg-[#0E0E0E]/80 hover:bg-[#141414] border border-[#FF7900] shadow-[0_0_20px_rgba(255,121,0,0.35)] hover:shadow-[0_0_30px_rgba(255,121,0,0.55)] text-white text-xs sm:text-sm font-semibold backdrop-blur-md transition-all duration-300 hover:scale-[1.02] overflow-hidden group cursor-pointer"
                 >
                   {/* Sideways sliding light streak on mouse hover */}
@@ -171,7 +172,7 @@ export default function Portfolio() {
                   <LayoutGrid className="w-4 h-4 text-white transition-transform duration-300 group-hover:translate-x-0.5 relative z-10" />
                   <span className="relative z-10 font-semibold tracking-wide">Explore Projects</span>
                   <ArrowUpRight className="w-4 h-4 text-[#FF7900] stroke-[2.5] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 relative z-10" />
-                </Link>
+                </a>
               </div>
 
               {/* Three Stat Cards in a row */}
