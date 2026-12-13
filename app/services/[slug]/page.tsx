@@ -230,7 +230,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               {/* CTA Buttons */}
               <div className="flex flex-wrap items-center gap-3.5 w-full sm:w-auto">
                 <a
-                  href="/#contact"
+                  href="https://t.me/Rafikc"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-xl bg-[#FF8A00] hover:bg-[#FF7900] text-black text-sm font-bold shadow-[0_0_25px_rgba(255,138,0,0.4)] hover:shadow-[0_0_35px_rgba(255,138,0,0.6)] transition-all duration-300 hover:scale-[1.02] active:scale-95 w-full sm:w-auto"
                 >
                   <span>Discuss Your Project</span>
@@ -394,7 +396,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             </p>
 
             <a
-              href="/#contact"
+              href="https://t.me/Rafikc"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-[#FF8A00] hover:bg-[#FF7900] text-black font-bold text-sm shadow-[0_0_30px_rgba(255,138,0,0.5)] transition-all duration-300 hover:scale-105 active:scale-95 relative z-10"
             >
               <span>Schedule Strategy Call</span>

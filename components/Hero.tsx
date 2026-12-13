@@ -64,7 +64,9 @@ export default function Hero() {
             <div className="w-full max-w-[480px] grid grid-cols-2 gap-2.5 sm:gap-4 mb-4 sm:mb-6 lg:mb-0 lg:flex lg:flex-wrap lg:items-center lg:gap-4 sm:lg:gap-5">
               {/* Button 1: Contact Us */}
               <a
-                href="/#contact"
+                href="https://t.me/Rafikc"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="relative inline-flex items-center justify-between px-3 xs:px-4 sm:px-6 lg:px-7 py-3 sm:py-3.5 lg:py-4 rounded-xl bg-[#0E0E0E]/80 hover:bg-[#141414] border border-[#FF7900] shadow-[0_0_20px_rgba(255,121,0,0.35)] hover:shadow-[0_0_30px_rgba(255,121,0,0.55)] text-white text-xs xs:text-sm font-semibold backdrop-blur-md transition-all duration-300 hover:scale-[1.02] active:scale-95 overflow-hidden group w-full lg:w-auto"
               >
                 {/* Sideways sliding light streak on mouse hover */}

@@ -235,7 +235,9 @@ export default function Navbar() {
 
             {/* CTA Button 2: Contact Us (Same width & height as Button 1) */}
             <a
-              href="/#contact"
+              href="https://t.me/Rafikc"
+              target="_blank"
+              rel="noopener noreferrer"
               className="relative inline-flex items-center justify-center w-[166px] xl:w-[174px] h-[42px] xl:h-[44px] p-[1px] rounded-xl overflow-hidden group transition-all duration-300 hover:scale-[1.02] shadow-[0_0_20px_rgba(255,121,0,0.18)] hover:shadow-[0_0_30px_rgba(255,121,0,0.45)] shrink-0"
             >
               {/* Continuous rotating orange border streak */}
@@ -305,7 +307,9 @@ export default function Navbar() {
             {/* Control 2: Contact Us */}
             <div className="relative group">
               <a
-                href="/#contact"
+                href="https://t.me/Rafikc"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={(e) => handleMobileControlClick("contact", e)}
                 className="w-10 h-10 xs:w-[42px] xs:h-[42px] rounded-xl sm:rounded-2xl bg-[#0B0B0E]/90 hover:bg-[#15151A] border border-[#FF8A00] shadow-[0_0_12px_rgba(255,138,0,0.3)] hover:shadow-[0_0_20px_rgba(255,138,0,0.55)] flex items-center justify-center text-white transition-all duration-300 active:scale-95 cursor-pointer backdrop-blur-md"
                 aria-label="Contact Us"
@@ -432,7 +436,9 @@ export default function Navbar() {
               </a>
 
               <a
-                href="/#contact"
+                href="https://t.me/Rafikc"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setIsOpen(false)}
                 className="relative inline-flex items-center justify-center p-[1px] rounded-xl overflow-hidden group shadow-[0_0_20px_rgba(255,121,0,0.18)]"
               >

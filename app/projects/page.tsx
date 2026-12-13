@@ -202,13 +202,15 @@ export default function ProjectsPage() {
                           </div>
                         )}
 
-                        <Link
-                          href="/#contact"
+                        <a
+                          href="https://t.me/Rafikc"
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FF8A00] hover:text-[#FFA033] transition-colors group/link"
                         >
                           <span>Discuss Project</span>
                           <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                        </Link>
+                        </a>
                       </div>
 
                     </div>
@@ -240,7 +242,9 @@ export default function ProjectsPage() {
 
             {/* Hero-Style CTA Button */}
             <a
-              href="/#contact"
+              href="https://t.me/Rafikc"
+              target="_blank"
+              rel="noopener noreferrer"
               className="relative inline-flex items-center gap-3 px-8 sm:px-9 py-4 rounded-xl bg-[#0E0E0E]/80 hover:bg-[#141414] border border-[#FF7900] shadow-[0_0_20px_rgba(255,121,0,0.35)] hover:shadow-[0_0_30px_rgba(255,121,0,0.55)] text-white text-sm sm:text-[15px] font-semibold backdrop-blur-md transition-all duration-300 hover:scale-[1.02] overflow-hidden group cursor-pointer relative z-10"
             >
               <span className="absolute inset-0 -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-[#FF7900]/30 to-transparent pointer-events-none" />

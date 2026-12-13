@@ -395,7 +395,9 @@ export default function Portfolio() {
                           {/* CTA Link - Prominent & clean */}
                           <div className="pt-1">
                             <a
-                              href="#contact"
+                              href="https://t.me/Rafikc"
+                              target="_blank"
+                              rel="noopener noreferrer"
                               className="inline-flex items-center gap-1.5 text-[11px] xs:text-xs sm:text-xs font-semibold text-[#FF8A00] hover:text-[#FFA033] transition-colors group/link"
                             >
                               <span>Discuss Similar Project</span>

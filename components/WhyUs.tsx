@@ -343,7 +343,9 @@ export default function WhyUs() {
         {/* ================= 4. BOTTOM CTA BUTTON (Exact Hero CTA Style) ================= */}
         <div className="text-center mt-12 sm:mt-14 lg:mt-16 flex justify-center">
           <a
-            href="#contact"
+            href="https://t.me/Rafikc"
+            target="_blank"
+            rel="noopener noreferrer"
             className="relative inline-flex items-center gap-3 px-7 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-[#0E0E0E]/80 hover:bg-[#141414] border border-[#FF7900] shadow-[0_0_20px_rgba(255,121,0,0.35)] hover:shadow-[0_0_30px_rgba(255,121,0,0.55)] text-white text-sm sm:text-[15px] font-semibold backdrop-blur-md transition-all duration-300 hover:scale-[1.02] overflow-hidden group cursor-pointer"
           >
             {/* Sideways sliding light streak on mouse hover */}

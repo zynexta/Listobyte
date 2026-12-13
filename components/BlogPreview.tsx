@@ -448,7 +448,9 @@ export default function BlogPreview() {
                   <p className="text-xs text-gray-400">Direct consultation with Listobyte senior strategists.</p>
                 </div>
                 <a
-                  href="#contact"
+                  href="https://t.me/Rafikc"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setActiveArticle(null)}
                   className="relative inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-[#0E0E0E]/80 hover:bg-[#141414] border border-[#FF7900] shadow-[0_0_20px_rgba(255,121,0,0.35)] hover:shadow-[0_0_30px_rgba(255,121,0,0.55)] text-white text-xs font-semibold backdrop-blur-md transition-all duration-300 hover:scale-[1.02] active:scale-95 overflow-hidden group cursor-pointer w-full sm:w-auto"
                 >

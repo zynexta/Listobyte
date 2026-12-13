@@ -360,7 +360,9 @@ export default function Services() {
             {/* 3. Modal Footer Actions */}
             <div className="p-3 sm:p-4 border-t border-white/10 bg-[#09090C] flex items-center gap-2.5 shrink-0">
               <a
-                href="/#contact"
+                href="https://t.me/Rafikc"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setSelectedService(null)}
                 className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#FF7900] to-[#FFA333] text-black font-bold text-xs sm:text-sm text-center shadow-[0_0_20px_rgba(255,121,0,0.35)] hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5"
               >
