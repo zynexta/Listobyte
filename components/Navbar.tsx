@@ -9,18 +9,29 @@ import {
   Layers,
   LayoutGrid,
   FileText,
-  Boxes,
   Mail,
   ArrowUpRight, 
   Menu, 
   X 
 } from "lucide-react";
 
+function XLogo({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className={`${className} fill-current`}
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const [activeTooltip, setActiveTooltip] = useState<"services" | "contact" | null>(null);
+  const [activeTooltip, setActiveTooltip] = useState<"twitter" | "contact" | null>(null);
 
   // Close mobile tooltips on outside touch or click
   useEffect(() => {
@@ -33,7 +44,7 @@ export default function Navbar() {
   }, [activeTooltip]);
 
   const handleMobileControlClick = (
-    control: "services" | "contact",
+    control: "twitter" | "contact",
     e: React.MouseEvent<HTMLAnchorElement>
   ) => {
     // On touch devices (no hover pointer), first tap shows the tooltip, second tap navigates
@@ -186,9 +197,12 @@ export default function Navbar() {
           {/* ================= 3. RIGHT: CTA BUTTONS (Uniform Width & Increased Height) ================= */}
           <div className="hidden lg:flex items-center gap-3 ml-auto">
             
-            {/* CTA Button 1: Explore Services */}
+            {/* CTA Button 1: Twitter / X */}
             <a
-              href="/#services"
+              href="https://x.com/listobyte"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow Listobyte on Twitter (X)"
               className="relative inline-flex items-center justify-center w-[166px] xl:w-[174px] h-[42px] xl:h-[44px] p-[1px] rounded-xl overflow-hidden group transition-all duration-300 hover:scale-[1.02] shadow-[0_0_20px_rgba(255,121,0,0.18)] hover:shadow-[0_0_30px_rgba(255,121,0,0.45)] shrink-0"
             >
               {/* Continuous rotating orange border streak */}
@@ -207,10 +221,10 @@ export default function Navbar() {
                 <span className="absolute inset-0 -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-[#FF7900]/30 to-transparent pointer-events-none z-10" />
 
                 {/* Left: Icon & Label */}
-                <div className="flex items-center gap-2 relative z-20">
-                  <Boxes className="w-4 h-4 text-white transition-transform duration-300 group-hover:translate-x-0.5" />
+                <div className="flex items-center gap-2.5 relative z-20">
+                  <XLogo className="w-3.5 h-3.5 text-white transition-transform duration-300 group-hover:translate-x-0.5" />
                   <span className="text-white text-xs font-semibold tracking-wide">
-                    Explore Services
+                    Twitter
                   </span>
                 </div>
 
@@ -257,21 +271,23 @@ export default function Navbar() {
           {/* ================= MOBILE / TABLET 3 COMPACT CONTROLS ================= */}
           <div className="flex lg:hidden items-center gap-2 xs:gap-2.5 sm:gap-3">
             
-            {/* Control 1: Explore Services */}
+            {/* Control 1: Twitter / X */}
             <div className="relative group">
               <a
-                href="/#services"
-                onClick={(e) => handleMobileControlClick("services", e)}
+                href="https://x.com/listobyte"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => handleMobileControlClick("twitter", e)}
                 className="w-10 h-10 xs:w-[42px] xs:h-[42px] rounded-xl sm:rounded-2xl bg-[#0B0B0E]/90 hover:bg-[#15151A] border border-[#FF8A00] shadow-[0_0_12px_rgba(255,138,0,0.3)] hover:shadow-[0_0_20px_rgba(255,138,0,0.55)] flex items-center justify-center text-white transition-all duration-300 active:scale-95 cursor-pointer backdrop-blur-md"
-                aria-label="Explore Services"
+                aria-label="Follow Listobyte on Twitter (X)"
               >
-                <Layers className="w-4 h-4 xs:w-[18px] xs:h-[18px] text-white transition-transform group-hover:scale-105" />
+                <XLogo className="w-4 h-4 xs:w-[17px] xs:h-[17px] text-white transition-transform group-hover:scale-105" />
               </a>
 
               {/* Speech-Bubble Tooltip with Upward Pointer */}
               <div
                 className={`absolute top-full mt-2.5 left-1/2 -translate-x-1/2 z-50 transition-all duration-200 pointer-events-none ${
-                  activeTooltip === "services"
+                  activeTooltip === "twitter"
                     ? "opacity-100 visible translate-y-0"
                     : "opacity-0 invisible -translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0"
                 }`}
@@ -281,7 +297,7 @@ export default function Navbar() {
 
                 {/* Pill Body */}
                 <div className="relative bg-[#0D0D10]/95 backdrop-blur-md border border-[#FF8A00] text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full shadow-[0_4px_16px_rgba(255,138,0,0.35)] whitespace-nowrap">
-                  Explore Services
+                  Twitter
                 </div>
               </div>
             </div>
@@ -400,15 +416,17 @@ export default function Navbar() {
             {/* Mobile Animated Buttons */}
             <div className="pt-3 flex flex-col gap-3">
               <a
-                href="/#services"
+                href="https://x.com/listobyte"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setIsOpen(false)}
                 className="relative inline-flex items-center justify-center p-[1px] rounded-xl overflow-hidden group shadow-[0_0_20px_rgba(255,121,0,0.18)]"
               >
                 <div className="border-beam-streak opacity-90" />
                 <div className="relative z-10 w-full h-full rounded-[11px] bg-[#0A0A0A] px-4 py-3 flex items-center justify-center gap-2.5 overflow-hidden">
                   <span className="absolute inset-0 -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-[#FF7900]/30 to-transparent pointer-events-none" />
-                  <Boxes className="w-4 h-4 text-white" />
-                  <span className="text-white text-sm font-semibold">Explore Services</span>
+                  <XLogo className="w-4 h-4 text-white" />
+                  <span className="text-white text-sm font-semibold">Twitter</span>
                   <ArrowUpRight className="w-4 h-4 text-[#FF7900]" />
                 </div>
               </a>
