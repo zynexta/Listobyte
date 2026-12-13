@@ -13,27 +13,27 @@ export default function Hero() {
       {/* Localized Animated Perspective Grid (Behind right-side 3D visual) */}
       <PerspectiveGrid />
 
-      <div className="max-w-[1440px] w-full mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 relative z-10 pt-[100px] xs:pt-[106px] sm:pt-28 lg:pt-14 pb-12 sm:pb-16 lg:pb-0">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xs:gap-9 sm:gap-10 lg:gap-4 items-center">
+      <div className="max-w-[1440px] w-full mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 relative z-10 pt-[112px] xs:pt-[120px] sm:pt-32 lg:pt-14 pb-12 sm:pb-16 lg:pb-0">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xs:gap-12 sm:gap-12 lg:gap-4 items-center">
           
           {/* ================= LEFT COLUMN: HERO CONTENT ================= */}
           <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-start text-left z-20">
             
             {/* Main Headline (Primary: Building the Future of Web3. | Secondary: Accelerating Your Growth.) */}
-            <h1 className="font-extrabold tracking-tight mb-3.5 sm:mb-5 xl:mb-6">
-              <span className="text-white block text-[34px] xs:text-[38px] sm:text-[50px] md:text-[56px] lg:text-[50px] xl:text-[58px] 2xl:text-[66px] leading-[1.06] sm:leading-[1.08] lg:leading-[1.05] sm:whitespace-nowrap">
+            <h1 className="font-extrabold tracking-tight mb-5 xs:mb-6 sm:mb-7 xl:mb-6">
+              <span className="text-white block text-[34px] xs:text-[38px] sm:text-[50px] md:text-[56px] lg:text-[50px] xl:text-[58px] 2xl:text-[66px] leading-[1.08] sm:leading-[1.08] lg:leading-[1.05] sm:whitespace-nowrap">
                 Building the Future
               </span>
-              <span className="text-white block text-[34px] xs:text-[38px] sm:text-[50px] md:text-[56px] lg:text-[50px] xl:text-[58px] 2xl:text-[66px] leading-[1.06] sm:leading-[1.08] lg:leading-[1.05] sm:whitespace-nowrap">
+              <span className="text-white block text-[34px] xs:text-[38px] sm:text-[50px] md:text-[56px] lg:text-[50px] xl:text-[58px] 2xl:text-[66px] leading-[1.08] sm:leading-[1.08] lg:leading-[1.05] sm:whitespace-nowrap">
                 of Web3.
               </span>
-              <span className="text-[#FF7900] block text-[21px] xs:text-[24px] sm:text-[30px] md:text-[34px] lg:text-[30px] xl:text-[36px] 2xl:text-[40px] font-bold leading-[1.2] mt-1.5 sm:mt-2 lg:mt-2.5 sm:whitespace-nowrap drop-shadow-[0_0_35px_rgba(255,121,0,0.35)]">
+              <span className="text-[#FF7900] block text-[21px] xs:text-[24px] sm:text-[30px] md:text-[34px] lg:text-[30px] xl:text-[36px] 2xl:text-[40px] font-bold leading-[1.2] mt-2 sm:mt-2.5 lg:mt-2.5 sm:whitespace-nowrap drop-shadow-[0_0_35px_rgba(255,121,0,0.35)]">
                 Accelerating Your Growth.
               </span>
             </h1>
 
             {/* Mobile Static Description (Clean, readable, matching reference image) */}
-            <p className="block lg:hidden text-[#BDBDBD] text-xs xs:text-[13px] sm:text-sm leading-relaxed font-normal mb-5 sm:mb-6 max-w-lg">
+            <p className="block lg:hidden text-[#BDBDBD] text-xs xs:text-[13.5px] sm:text-sm leading-[1.65] font-normal mb-7 xs:mb-8 sm:mb-8 max-w-lg">
               From crypto marketing and exchange listing support to blockchain development and strategic growth, we bring the expertise and connections needed to move your project forward.
             </p>
 
@@ -96,8 +96,8 @@ export default function Hero() {
           </div>
 
           {/* ================= RIGHT COLUMN: 3D WEB3 VISUAL ================= */}
-          <div className="lg:col-span-6 xl:col-span-6 flex items-center justify-center lg:justify-end mt-10 xs:mt-12 sm:mt-10 lg:mt-0 lg:translate-x-10 xl:translate-x-16 2xl:translate-x-24">
-            <div className="relative w-[calc(100%+2rem)] -mx-4 xs:w-[calc(100%+2.5rem)] xs:-mx-5 sm:w-full sm:mx-auto max-w-[520px] xs:max-w-[560px] sm:max-w-[620px] lg:max-w-[700px] xl:max-w-[800px] 2xl:max-w-[900px] aspect-[1024/682] scale-[1.24] xs:scale-[1.28] sm:scale-100 lg:scale-105 xl:scale-110 translate-y-3 xs:translate-y-4 sm:translate-y-0 lg:translate-y-0 origin-center lg:origin-right mx-auto lg:mx-0">
+          <div className="lg:col-span-6 xl:col-span-6 flex items-center justify-center lg:justify-end mt-12 xs:mt-14 sm:mt-12 lg:mt-0 lg:translate-x-10 xl:translate-x-16 2xl:translate-x-24">
+            <div className="relative w-[calc(100%+2rem)] -mx-4 xs:w-[calc(100%+2.5rem)] xs:-mx-5 sm:w-full sm:mx-auto max-w-[520px] xs:max-w-[560px] sm:max-w-[620px] lg:max-w-[700px] xl:max-w-[800px] 2xl:max-w-[900px] aspect-[1024/682] scale-[1.24] xs:scale-[1.28] sm:scale-100 lg:scale-105 xl:scale-110 translate-y-4 xs:translate-y-5 sm:translate-y-0 lg:translate-y-0 origin-center lg:origin-right mx-auto lg:mx-0">
               <Image
                 src="/images/listobyte-3d-visual.webp"
                 alt="Futuristic orange Web3 globe with Bitcoin, Ethereum and Listobyte emblem, floating technology panels and illuminated glass platform."
