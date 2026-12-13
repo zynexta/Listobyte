@@ -5,8 +5,6 @@ import {
   Layers, 
   Network, 
   Rocket, 
-  TrendingUp, 
-  ArrowRight,
   PhoneCall,
   ArrowUpRight 
 } from "lucide-react";

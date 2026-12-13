@@ -4,16 +4,11 @@ import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { servicesData, ServiceItem } from "@/data/services";
+import { servicesData } from "@/data/services";
 import { 
-  ArrowLeft, 
   ArrowUpRight, 
   CheckCircle2, 
-  Sparkles, 
   Layers, 
-  ShieldCheck, 
-  Zap, 
-  Globe,
   Megaphone,
   ArrowLeftRight,
   Code2,

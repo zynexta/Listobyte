@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Calendar, Clock, Sparkles, BookOpen, X, Check, Share2, Layers } from "lucide-react";
+import { ArrowUpRight, Calendar, Clock, Sparkles, BookOpen, X } from "lucide-react";
 
 interface Article {
   id: string;

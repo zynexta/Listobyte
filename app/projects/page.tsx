@@ -5,14 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { projectsData, Project } from "@/data/projects";
+import { projectsData } from "@/data/projects";
 import { 
   ArrowUpRight, 
   Layers, 
   ArrowLeft, 
   PhoneCall, 
   Sparkles,
-  TrendingUp,
   ShieldCheck
 } from "lucide-react";
 

@@ -36,7 +36,7 @@ export default function Navbar() {
   // Close mobile tooltips on outside touch or click
   useEffect(() => {
     if (!activeTooltip) return;
-    const handleOutsideClick = (e: MouseEvent) => {
+    const handleOutsideClick = () => {
       setActiveTooltip(null);
     };
     window.addEventListener("click", handleOutsideClick);

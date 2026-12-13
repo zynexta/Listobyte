@@ -43,57 +43,13 @@
 /* Hardware GPU Acceleration & Compositing for Safari / iOS WebKit & Low-End Devices */
 .gpu-accelerated,
 .portfolio-curved-card,
-.border-beam-streak,
-.animate-subtle-float,
-.animate-pulse-glow {
+.border-beam-streak {
   -webkit-transform: translate3d(0, 0, 0);
   transform: translate3d(0, 0, 0);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   -webkit-perspective: 1000px;
   perspective: 1000px;
-}
-
-/* Animations */
-@keyframes subtle-float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.7;
-    transform: scale(1.05);
-  }
-}
-
-.animate-subtle-float {
-  animation: subtle-float 6s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 4s ease-in-out infinite;
-}
-
-/* Web3 Utilities */
-.orange-glow-btn {
-  background-color: #FF7900;
-  box-shadow: 0 0 25px rgba(255, 121, 0, 0.45);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.orange-glow-btn:hover {
-  background-color: #ff891a;
-  box-shadow: 0 0 35px rgba(255, 121, 0, 0.65);
-  transform: translateY(-2px);
 }
 
 /* Auto-scrolling Hero Text Ticker */
@@ -341,19 +297,6 @@
   transform-box: fill-box;
   transform-origin: center;
   animation: node-pulse-subtle 5s ease-in-out 3s infinite;
-}
-
-.glass-pill {
-  background: rgba(14, 14, 14, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: all 0.3s ease;
-}
-
-.glass-pill:hover {
-  border-color: rgba(255, 255, 255, 0.35);
-  transform: translateY(-2px);
 }
 
 .glass-card {
