@@ -81,7 +81,7 @@ export default function ContactSection() {
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-white mb-1">
-                      Dubai, UAE Business Presence
+                      Business Bay, Dubai, UAE
                     </h3>
                     <p className="text-xs sm:text-[13px] text-gray-400 leading-relaxed max-w-sm">
                       Strategic client coordination, exchange introductions, and Middle East Web3 market expansion.
@@ -89,18 +89,21 @@ export default function ContactSection() {
                   </div>
                 </div>
 
-                {/* 2. Direct Communication */}
+                {/* 2. Contact Email */}
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-xl bg-[#0E0E12] border border-white/10 flex items-center justify-center text-[#FF8A00] shrink-0 mt-0.5 shadow-sm">
                     <Mail className="w-5 h-5 text-[#FF8A00]" />
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-white mb-1">
-                      Direct Communication
+                      Contact
                     </h3>
-                    <p className="text-xs sm:text-[13px] text-gray-400 leading-relaxed max-w-sm">
-                      Prompt evaluation for founders, protocols, and institutional Web3 partners.
-                    </p>
+                    <a
+                      href="mailto:contact@listobyte.com"
+                      className="text-xs sm:text-[13px] text-gray-300 hover:text-[#FF8A00] transition-colors font-medium inline-block"
+                    >
+                      contact@listobyte.com
+                    </a>
                   </div>
                 </div>
 
