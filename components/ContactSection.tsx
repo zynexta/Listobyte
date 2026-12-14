@@ -4,7 +4,6 @@ import { useState } from "react";
 import {
   Mail,
   MapPin,
-  Layers,
   Send,
   Calendar,
   ArrowUpRight,
@@ -90,22 +89,7 @@ export default function ContactSection() {
                   </div>
                 </div>
 
-                {/* 2. India Presence */}
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#0E0E12] border border-white/10 flex items-center justify-center text-[#FF8A00] shrink-0 mt-0.5 shadow-sm">
-                    <Layers className="w-5 h-5 text-[#FF8A00]" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-white mb-1">
-                      India Business Presence
-                    </h3>
-                    <p className="text-xs sm:text-[13px] text-gray-400 leading-relaxed max-w-sm">
-                      Blockchain engineering, smart contract development, AI workflows, and campaign execution hub.
-                    </p>
-                  </div>
-                </div>
-
-                {/* 3. Direct Communication */}
+                {/* 2. Direct Communication */}
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-xl bg-[#0E0E12] border border-white/10 flex items-center justify-center text-[#FF8A00] shrink-0 mt-0.5 shadow-sm">
                     <Mail className="w-5 h-5 text-[#FF8A00]" />
